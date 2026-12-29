@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Akshara Quest — Word, Mythology & Blitz</title>
+  <title>Akshara Quest — 3-in-1 Game Hub</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="top-bar">
-      <div class="brand" id="home-btn" title="Back to Home">
+      <div class="brand" id="home-btn" role="button" tabindex="0" title="Back to Home">
         <span class="brand-icon">✦</span>
         <span class="brand-text">Akshara Quest</span>
       </div>
@@ -21,47 +21,68 @@
     </header>
 
     <main id="app-main">
-      <!-- HOME HUB -->
-      <section id="view-home" class="view active">
-        <div class="hero-card">
-          <h1 data-en="Play, Discover & Conquer" data-te="ఆడండి, తెలుసుకోండి & గెలవండి">Play, Discover & Conquer</h1>
-          <p data-en="Three focused brain & culture challenges for kids and adults." data-te="పిల్లలు మరియు పెద్దల కోసం మూడు అద్భుతమైన మేధస్సు & సంస్కృతి ఆటలు.">Three focused brain & culture challenges for kids and adults.</p>
+      <!-- HOME HUB: CENTERED TRIANGLE DASHBOARD -->
+      <section id="view-home" class="view active home-centered">
+        <div class="hub-heading">
+          <h1 data-en="Choose Your Game" data-te="మీ ఆటను ఎంచుకోండి">Choose Your Game</h1>
+          <p data-en="Play, Discover & Conquer" data-te="ఆడండి, తెలుసుకోండి & గెలవండి">Play, Discover & Conquer</p>
         </div>
 
-        <div class="mode-grid">
-          <button class="mode-card word" data-view="wordquest">
-            <div class="mode-icon">🔤</div>
-            <div class="mode-body">
-              <h2 data-en="Akshara Quest" data-te="అక్షర క్వెస్ట్">Akshara Quest</h2>
-              <p data-en="Build words from scrambled tiles with bilingual hints." data-te="ఇంగ్లీష్ & తెలుగు ఆధారాలతో పదాలను నిర్మించండి.">Build words from scrambled tiles with bilingual hints.</p>
+        <div class="triangle-hub" aria-label="Game Dashboard">
+          <!-- Subtle connecting triangle lines -->
+          <svg class="triangle-lines" viewBox="0 0 320 280" aria-hidden="true">
+            <polygon points="160,52 62,216 258,216" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2" stroke-dasharray="6 6" />
+          </svg>
+
+          <!-- TOP NODE: AKSHARA QUEST (Word Game Logo) -->
+          <button type="button" class="game-node node-top word" data-view="wordquest">
+            <div class="logo-circle logo-word">
+              <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                <rect x="8" y="10" width="24" height="24" rx="6" fill="#38bdf8" />
+                <text x="20" y="28" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="system-ui">A</text>
+                <rect x="32" y="30" width="24" height="24" rx="6" fill="#e0f2fe" />
+                <text x="44" y="48" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="system-ui">అ</text>
+              </svg>
             </div>
-            <span class="mode-arrow">→</span>
+            <span class="node-title" data-en="Akshara Quest" data-te="అక్షర క్వెస్ట్">Akshara Quest</span>
+            <span class="node-tag" data-en="Word Builder" data-te="పదాల ఆట">Word Builder</span>
           </button>
 
-          <button class="mode-card myth" data-view="mythology">
-            <div class="mode-icon">📜</div>
-            <div class="mode-body">
-              <h2 data-en="Mythology Arena" data-te="పురాణ లోకం">Mythology Arena</h2>
-              <p data-en="Order epic timelines & match heroes to their relics." data-te="సంఘటనలను వరుసలో పెట్టండి & వీరుల ఆయుధాలను జతచేయండి.">Order epic timelines & match heroes to their relics.</p>
-            </div>
-            <span class="mode-arrow">→</span>
-          </button>
+          <!-- BOTTOM ROW -->
+          <div class="triangle-bottom">
+            <!-- BOTTOM LEFT: MYTHOLOGY ARENA (Sacred Lamp / Temple Logo) -->
+            <button type="button" class="game-node node-left myth" data-view="mythology">
+              <div class="logo-circle logo-myth">
+                <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                  <path d="M32 10 L40 24 L24 24 Z" fill="#fde68a" />
+                  <path d="M32 12 C27 18, 27 25, 32 28 C37 25, 37 18, 32 12 Z" fill="#f59e0b" />
+                  <path d="M12 34 Q32 48 52 34 L46 46 Q32 54 18 46 Z" fill="#fbbf24" />
+                  <rect x="26" y="48" width="12" height="5" rx="2" fill="#d97706" />
+                </svg>
+              </div>
+              <span class="node-title" data-en="Mythology" data-te="పురాణ లోకం">Mythology</span>
+              <span class="node-tag" data-en="Timelines & Match" data-te="కాలక్రమం & జతలు">Timelines & Match</span>
+            </button>
 
-          <button class="mode-card comp" data-view="competitive">
-            <div class="mode-icon">⚡</div>
-            <div class="mode-body">
-              <h2 data-en="Competitive Blitz" data-te="వేగవంతమైన పోటీ">Competitive Blitz</h2>
-              <p data-en="Beat the Boss HP bar with rapid True / False strikes." data-te="వేగంగా సత్యం / అసత్యం సమాధానాలతో బాస్‌ను ఓడించండి.">Beat the Boss HP bar with rapid True / False strikes.</p>
-            </div>
-            <span class="mode-arrow">→</span>
-          </button>
+            <!-- BOTTOM RIGHT: COMPETITIVE BLITZ (Lightning Shield Logo) -->
+            <button type="button" class="game-node node-right comp" data-view="competitive">
+              <div class="logo-circle logo-comp">
+                <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+                  <path d="M32 6 L52 14 V30 C52 44 43 52 32 58 C21 52 12 44 12 30 V14 Z" fill="#dc2626" />
+                  <path d="M35 16 L22 34 H32 L29 48 L42 30 H32 Z" fill="#fef08a" />
+                </svg>
+              </div>
+              <span class="node-title" data-en="Blitz Arena" data-te="పోటీ ఆట">Blitz Arena</span>
+              <span class="node-tag" data-en="Boss Battle" data-te="బాస్ ఫైట్">Boss Battle</span>
+            </button>
+          </div>
         </div>
       </section>
 
       <!-- WORDQUEST VIEW -->
       <section id="view-wordquest" class="view">
         <div class="view-header">
-          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <button type="button" class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
           <div class="stat-pill" id="wq-progress">1 / 6</div>
         </div>
         <div class="game-card">
@@ -70,8 +91,8 @@
           <div class="answer-slots" id="wq-slots"></div>
           <div class="letter-pool" id="wq-pool"></div>
           <div class="action-row">
-            <button class="secondary-btn" id="wq-clear" data-en="Clear" data-te="తొలగించు">Clear</button>
-            <button class="primary-btn" id="wq-next" style="display:none;" data-en="Next Word" data-te="తదుపరి పదం">Next Word</button>
+            <button type="button" class="secondary-btn" id="wq-clear" data-en="Clear" data-te="తొలగించు">Clear</button>
+            <button type="button" class="primary-btn" id="wq-next" style="display:none;" data-en="Next Word" data-te="తదుపరి పదం">Next Word</button>
           </div>
           <div class="feedback" id="wq-feedback"></div>
         </div>
@@ -80,10 +101,10 @@
       <!-- MYTHOLOGY VIEW -->
       <section id="view-mythology" class="view">
         <div class="view-header">
-          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <button type="button" class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
           <div class="tab-group">
-            <button class="tab-btn active" id="tab-timeline" data-en="Timeline" data-te="కాలక్రమం">Timeline</button>
-            <button class="tab-btn" id="tab-match" data-en="Match" data-te="జతపరచు">Match</button>
+            <button type="button" class="tab-btn active" id="tab-timeline" data-en="Timeline" data-te="కాలక్రమం">Timeline</button>
+            <button type="button" class="tab-btn" id="tab-match" data-en="Match" data-te="జతపరచు">Match</button>
           </div>
         </div>
 
@@ -92,8 +113,8 @@
           <p class="sub-info" data-en="Tap events in the correct chronological order (1 → 4)." data-te="సంఘటనలను సరైన కాలక్రమంలో (1 → 4) తాకండి.">Tap events in the correct chronological order (1 → 4).</p>
           <div class="timeline-list" id="tl-list"></div>
           <div class="action-row">
-            <button class="secondary-btn" id="tl-reset" data-en="Reset" data-te="మళ్ళీ">Reset</button>
-            <button class="primary-btn" id="tl-switch" data-en="Next Epic" data-te="తదుపరి ఇతిహాసం">Next Epic</button>
+            <button type="button" class="secondary-btn" id="tl-reset" data-en="Reset" data-te="మళ్ళీ">Reset</button>
+            <button type="button" class="primary-btn" id="tl-switch" data-en="Next Epic" data-te="తదుపరి ఇతిహాసం">Next Epic</button>
           </div>
           <div class="feedback" id="tl-feedback"></div>
         </div>
@@ -106,7 +127,7 @@
             <div class="match-col" id="mt-right"></div>
           </div>
           <div class="action-row">
-            <button class="secondary-btn" id="mt-reset" data-en="Reset Board" data-te="మళ్ళీ ఆడు">Reset Board</button>
+            <button type="button" class="secondary-btn" id="mt-reset" data-en="Reset Board" data-te="మళ్ళీ ఆడు">Reset Board</button>
           </div>
           <div class="feedback" id="mt-feedback"></div>
         </div>
@@ -115,7 +136,7 @@
       <!-- COMPETITIVE BLITZ VIEW -->
       <section id="view-competitive" class="view">
         <div class="view-header">
-          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <button type="button" class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
           <div class="stat-pill">🔥 <span id="comp-combo">x1</span></div>
         </div>
         <div class="game-card">
@@ -132,13 +153,13 @@
           <h2 class="blitz-statement" id="comp-statement"></h2>
 
           <div class="blitz-actions">
-            <button class="blitz-btn false-btn" id="btn-false" data-en="✕ FALSE" data-te="✕ అసత్యం">✕ FALSE</button>
-            <button class="blitz-btn true-btn" id="btn-true" data-en="✓ TRUE" data-te="✓ సత్యం">✓ TRUE</button>
+            <button type="button" class="blitz-btn false-btn" id="btn-false" data-en="✕ FALSE" data-te="✕ అసత్యం">✕ FALSE</button>
+            <button type="button" class="blitz-btn true-btn" id="btn-true" data-en="✓ TRUE" data-te="✓ సత్యం">✓ TRUE</button>
           </div>
 
           <div class="feedback" id="comp-feedback"></div>
           <div class="action-row">
-            <button class="primary-btn" id="comp-restart" style="display:none;" data-en="Play Again" data-te="మళ్ళీ ఆడు">Play Again</button>
+            <button type="button" class="primary-btn" id="comp-restart" style="display:none;" data-en="Play Again" data-te="మళ్ళీ ఆడు">Play Again</button>
           </div>
         </div>
       </section>

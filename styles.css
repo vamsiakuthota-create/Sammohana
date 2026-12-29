@@ -8,7 +8,7 @@
   --accent-2: #38bdf8;
   --success: #10b981;
   --danger: #ef4444;
-  --radius: 16px;
+  --radius: 18px;
 }
 
 * {
@@ -20,7 +20,7 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Telugu", sans-serif;
-  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+  background: radial-gradient(circle at top, #1e293b 0%, #0f172a 72%);
   color: var(--text);
   min-height: 100vh;
   display: flex;
@@ -34,7 +34,6 @@ body {
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
 .top-bar {
@@ -42,6 +41,13 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 12px;
+}
+
+#app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .brand {
@@ -53,9 +59,7 @@ body {
   cursor: pointer;
 }
 
-.brand-icon {
-  color: var(--accent);
-}
+.brand-icon { color: var(--accent); }
 
 .top-controls {
   display: flex;
@@ -89,81 +93,135 @@ body {
   display: flex;
 }
 
-.hero-card {
-  background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius);
-  padding: 20px;
+/* CENTERED TRIANGLE DASHBOARD */
+.home-centered.active {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 28px;
 }
 
-.hero-card h1 {
-  font-size: 1.35rem;
-  margin-bottom: 6px;
+.hub-heading {
+  text-align: center;
+  margin-bottom: 12px;
 }
 
-.hero-card p {
+.hub-heading h1 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+}
+
+.hub-heading p {
+  font-size: 0.9rem;
   color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.45;
+  margin-top: 4px;
 }
 
-.mode-grid {
+.triangle-hub {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 28px;
+  padding: 10px 0;
 }
 
-.mode-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
+.triangle-lines {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius);
-  padding: 16px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.triangle-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.game-node {
+  position: relative;
+  z-index: 1;
+  width: 146px;
+  background: rgba(30, 41, 59, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 16px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   color: var(--text);
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.mode-card:active {
-  transform: scale(0.98);
+.game-node:hover, .game-node:active {
+  transform: translateY(-4px) scale(1.03);
 }
 
-.mode-card.word:hover { border-color: var(--accent-2); }
-.mode-card.myth:hover { border-color: var(--accent); }
-.mode-card.comp:hover { border-color: var(--danger); }
+.game-node.word:hover {
+  border-color: var(--accent-2);
+  box-shadow: 0 14px 30px rgba(56, 189, 248, 0.25);
+}
 
-.mode-icon {
-  font-size: 1.7rem;
-  width: 46px;
-  height: 46px;
+.game-node.myth:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.28);
+}
+
+.game-node.comp:hover {
+  border-color: var(--danger);
+  box-shadow: 0 14px 30px rgba(239, 68, 68, 0.28);
+}
+
+.logo-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
-  flex-shrink: 0;
+  margin-bottom: 2px;
 }
 
-.mode-body h2 {
-  font-size: 1.05rem;
-  margin-bottom: 4px;
+.logo-word {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.1));
+  border: 1px solid rgba(56, 189, 248, 0.45);
 }
 
-.mode-body p {
+.logo-myth {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.logo-comp {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(220, 38, 38, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.node-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.node-tag {
+  font-size: 0.72rem;
   color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.35;
+  text-align: center;
 }
 
-.mode-arrow {
-  margin-left: auto;
-  font-size: 1.2rem;
-  color: var(--muted);
-}
-
+/* GAME VIEWS */
 .view-header {
   display: flex;
   align-items: center;
