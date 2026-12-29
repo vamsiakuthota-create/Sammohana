@@ -115,6 +115,48 @@
             { en: 'Renounce all responsibilities and abandon allies', te: 'బాధ్యతలను వదిలేసి మిత్రులను విడిచిపెట్టడం' }
           ],
           answerIndex: 0
+        },
+        {
+          contentId: 'iy-ram-05-discover',
+          id: 'ram-dandaka-clues',
+          chapter: 'dandakaranya',
+          category: 'Hidden Clue Discovery',
+          type: 'discover',
+          icon: '🌲',
+          art: 'assets/art/it-dandakaranya.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Hermitages of Dandakaranya', te: 'దండకారణ్య ఆశ్రమాలు' },
+          desc: { en: 'Gather three forest-exile details from the sages’ trail.', te: 'ఋషుల మార్గంలోని మూడు వనవాస వివరాలను సేకరించండి.' },
+          hint: { en: 'Look for the river bend, austere vows, and forest hospitality.', te: 'నదీ మలుపు, తపోనియమాలు, అరణ్య ఆతిథ్యాన్ని చూడండి.' },
+          explanation: { en: 'Dandakaranya marks the shift from courtly life to austere forest fellowship.', te: 'దండకారణ్యం రాజసభ జీవితం నుంచి తపోవన సహవాసానికి మలుపు.' },
+          traditionNote: { en: 'Sage itineraries vary slightly between Valmiki and regional retellings.', te: 'వాల్మీకి, ప్రాంతీయ కథలలో ఋషి ఆశ్రమాల క్రమంలో స్వల్ప భేదాలు ఉన్నాయి.' },
+          clues: [
+            { id: 'hermitage', en: 'Forest hermitages', te: 'తపోవనాలు', hint: { en: 'Quiet dwellings where sages guided travellers.', te: 'బాటసారులకు ఋషులు మార్గం చూపిన నిలయాలు.' } },
+            { id: 'bow-vow', en: 'Promise of protection', te: 'రక్షణ వాగ్దానం', hint: { en: 'Rama pledges peace for forest ascetics.', te: 'తపస్వులకు రాముడు అభయం ఇస్తాడు.' } },
+            { id: 'path', en: 'Southward trail', te: 'దక్షిణ మార్గం', hint: { en: 'The route leading deeper toward Panchavati.', te: 'పంచవటి వైపు సాగే బాట.' } }
+          ]
+        },
+        {
+          contentId: 'iy-ram-06-wisdom',
+          id: 'ram-panchavati-counsel',
+          chapter: 'panchavati',
+          category: 'Wisdom Quest',
+          type: 'wisdom',
+          icon: '🍃',
+          art: 'assets/art/it-panchavati.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Counsel at Panchavati', te: 'పంచవటిలో వివేకం' },
+          desc: { en: 'Choose the most discerning response amid forest alliances and traps.', te: 'అరణ్య మైత్రులు, కుట్రల మధ్య అత్యంత వివేకవంతమైన స్పందనను ఎంచుకోండి.' },
+          hint: { en: 'Notice what happens when vigilance and courtesy are balanced.', te: 'జాగ్రత్త, మర్యాద సమతుల్యంగా ఉన్నప్పుడు ఏమి జరుగుతుందో గమనించండి.' },
+          explanation: { en: 'At Panchavati, the trio’s warmth toward guests is paired with constant watchfulness.', te: 'పంచవటిలో అతిథి మర్యాదతో పాటు నిరంతర అప్రమత్తత కూడా ఉంటుంది.' },
+          traditionNote: { en: 'Panchavati’s exact grove location is traditionally linked to the Godavari basin.', te: 'పంచవటిని సంప్రదాయబద్ధంగా గోదావరి పరివాహకంతో అనుసంధానిస్తారు.' },
+          prompt: { en: 'In Aranya Kanda, how does Jatayu embody noble companionship?', te: 'అరణ్యకాండలో జటాయువు ఉదాత్త స్నేహాన్ని ఎలా నిరూపిస్తాడు?' },
+          options: [
+            { en: 'By standing up for a friend’s honour even against overwhelming odds', te: 'అసమాన శక్తి ఎదురైనా మిత్రుని గౌరవం కోసం నిలబడటం ద్వారా' },
+            { en: 'By staying silent to avoid any conflict', te: 'సంఘర్షణ తప్పించుకోవడానికి మౌనంగా ఉండటం ద్వారా' },
+            { en: 'By bargaining for territory in exchange for news', te: 'వార్త చెప్పడానికి ప్రతిఫలంగా భూమిని కోరడం ద్వారా' }
+          ],
+          answerIndex: 0
         }
       ]
     },
@@ -209,6 +251,49 @@
             { en: 'Equanimity and adherence to truth', te: 'సమత్వం మరియు సత్యనిష్ఠ' },
             { en: 'Impulsive retaliation', te: 'తక్షణ ప్రతీకారం' },
             { en: 'Ignoring counsel from peers', te: 'సహచరుల సలహాలను విస్మరించడం' }
+          ],
+          answerIndex: 0
+        },
+        {
+          contentId: 'iy-maha-05-match',
+          id: 'maha-sabha-roles',
+          chapter: 'dyuta-sabha',
+          category: 'Character Matching',
+          type: 'match',
+          icon: '⚖️',
+          art: 'assets/art/it-sabha.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Voices of the Sabha', te: 'సభలోని స్వరాలు' },
+          desc: { en: 'Match each court figure with their role in the assembly.', te: 'సభలో ప్రతి పాత్రకు చెందిన స్థానాన్ని జతపరచండి.' },
+          hint: { en: 'Pair elders, counsel, and royal claimants.', te: 'పెద్దలు, సలహా, రాజ్యాధికార పాత్రలను కలపండి.' },
+          explanation: { en: 'Sabha Parva highlights the tension between law, lineage, and courage.', te: 'సభా పర్వం ధర్మం, వంశం, ధైర్యాల మధ్య సంఘర్షణను చూపుతుంది.' },
+          traditionNote: { en: 'Dialogue emphasis differs slightly between Kuru and Andhra retellings.', te: 'ఆంధ్ర, సంస్కృత భారతంలలో సంభాషణల ప్రాధాన్యంలో స్వల్ప తేడాలు ఉన్నాయి.' },
+          pairs: [
+            { a: { en: 'Yudhishthira', te: 'ధర్మరాజు' }, b: { en: 'Eldest Pandava', te: 'అగ్రజుడు' } },
+            { a: { en: 'Vidura', te: 'విదురుడు' }, b: { en: 'Wise minister', te: 'నీతిమంతుడు' } },
+            { a: { en: 'Bhishma', te: 'భీష్ముడు' }, b: { en: 'Grand-uncle of the Kuru line', te: 'కురు వంశ పితామహుడు' } },
+            { a: { en: 'Karna', te: 'కర్ణుడు' }, b: { en: 'Anga ruler', te: 'అంగరాజు' } }
+          ]
+        },
+        {
+          contentId: 'iy-maha-06-wisdom',
+          id: 'maha-peace-envoy',
+          chapter: 'virata',
+          category: 'Wisdom Quest',
+          type: 'wisdom',
+          icon: '🕊️',
+          art: 'assets/art/it-virata.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'The Peace Envoy', te: 'శాంతి రాయబారం' },
+          desc: { en: 'Evaluate diplomacy before the armies assemble on the plain.', te: 'సేనలు మోహరించక ముందు జరిగిన రాయబార ఉద్దేశాన్ని పరిశీలించండి.' },
+          hint: { en: 'Recall the modest request made to avert war.', te: 'యుద్ధాన్ని నివారించడానికి చేసిన నిరాడంబరమైన అభ్యర్థనను గుర్తుచేసుకోండి.' },
+          explanation: { en: 'Udyoga Parva records repeated efforts for a negotiated settlement before Kurukshetra.', te: 'కురుక్షేత్రానికి ముందు శాంతి కోసం జరిగిన ప్రయత్నాలను ఉద్యోగ పర్వం వివరిస్తుంది.' },
+          traditionNote: { en: 'Known in Telugu traditions as Rayabaram.', te: 'తెలుగు సంప్రదాయంలో ఇది రాయబార ఘట్టంగా ప్రసిద్ధి.' },
+          prompt: { en: 'Why did the peace mission seek even a minimal settlement first?', te: 'శాంతి రాయబారం కనీస పరిష్కారానికైనా ఎందుకు ప్రయత్నించింది?' },
+          options: [
+            { en: 'To exhaust every non-violent path before risking lives', te: 'ప్రాణనష్టం జరగకముందే శాంతియుత మార్గాలన్నింటినీ పరీక్షించడానికి' },
+            { en: 'To delay preparations without any intention of peace', te: 'శాంతి ఉద్దేశం లేకుండా కాలయాపన చేయడానికి' },
+            { en: 'To surrender all ancestral claims permanently', te: 'వంశపారంపర్య హక్కులను శాశ్వతంగా వదులుకోవడానికి' }
           ],
           answerIndex: 0
         }
