@@ -6,7 +6,7 @@ Automated checks completed:
 - Word Quest validator passed: 8 chapters, 6 modes, 365 levels, 60-word bank; 0 errors, 0 warnings.
 - HTML parsed successfully; 60 unique IDs and no duplicate IDs.
 - CSS parser reported 0 top-level parse errors in styles.css and sammohana.css.
-- Local SVG assets are included in assets/.
+- Local SVG assets are included in .
 
 Please perform this final smoke test after publishing on GitHub Pages:
 1. Open the home page on Android and desktop.

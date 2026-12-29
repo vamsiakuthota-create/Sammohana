@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a173b"/><stop offset=".55" stop-color="#713b36"/><stop offset="1" stop-color="#e5a34a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1b8"/><stop offset=".5" stop-color="#d99a38"/><stop offset="1" stop-color="#7b3f19"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4c77a"/><stop offset="1" stop-color="#4a6377"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="900" height="520" rx="38" fill="url(#sky)"/>
+<circle cx="680" cy="125" r="78" fill="#ffd98a" opacity=".7" filter="url(#soft)"/><circle cx="680" cy="125" r="48" fill="#ffe8b0"/>
+<path d="M0 310 L110 170 205 290 330 135 460 300 570 175 700 305 810 185 900 300 V520 H0Z" fill="#322b3d" opacity=".65"/>
+<path d="M0 360 Q160 290 310 355 T620 350 T900 340 V520 H0Z" fill="#201d32"/>
+<path d="M0 430 Q210 375 400 430 T900 415 V520 H0Z" fill="url(#water)" opacity=".85"/>
+<!-- temple palace silhouette -->
+<g transform="translate(230 150)">
+ <path d="M0 105 L190 20 380 105Z" fill="url(#gold)" stroke="#ffe7a3" stroke-width="5"/>
+ <rect x="28" y="105" width="324" height="150" fill="#9a5b2a" stroke="#f8d68b" stroke-width="5"/>
+ <path d="M70 255V145Q95 95 120 145V255M170 255V145Q195 95 220 145V255M270 255V145Q295 95 320 145V255" fill="#39273a" stroke="#f6d18a" stroke-width="7"/>
+ <path d="M145 20L190 -38 235 20Z" fill="#e6b85e" stroke="#fff0bd" stroke-width="4"/>
+ <circle cx="190" cy="3" r="12" fill="#fff1bd"/>
+</g>
+<!-- trees and lamp -->
+<g fill="#172f2d"><path d="M80 390l35-150 35 150z"/><path d="M55 355l60-90 60 90z"/><path d="M740 405l42-170 42 170z"/><path d="M710 360l72-100 72 100z"/></g>
+<g transform="translate(95 345)"><path d="M0 36Q38 8 76 36Q38 62 0 36Z" fill="#e6a33e"/><path d="M38 29Q20 0 38 -18Q56 0 38 29Z" fill="#ffd978"/><path d="M30 42h16v25H30z" fill="#b46c2c"/></g>
+<g fill="#ffe7aa" opacity=".8"><circle cx="190" cy="105" r="3"/><circle cx="520" cy="90" r="4"/><circle cx="820" cy="150" r="3"/><circle cx="150" cy="280" r="3"/></g>
+</svg>
