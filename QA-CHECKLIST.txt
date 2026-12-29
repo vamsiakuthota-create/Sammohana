@@ -1,0 +1,20 @@
+SAMMOHANA BUILD QA
+=================
+
+Automated checks completed:
+- JavaScript syntax checks passed for app.js, word-quest.js, word-quest-data.js, itihasa-yatra.js, mindsprint.js and sammohana.js.
+- Word Quest validator passed: 8 chapters, 6 modes, 365 levels, 60-word bank; 0 errors, 0 warnings.
+- HTML parsed successfully; 60 unique IDs and no duplicate IDs.
+- CSS parser reported 0 top-level parse errors in styles.css and sammohana.css.
+- Local SVG assets are included in assets/.
+
+Please perform this final smoke test after publishing on GitHub Pages:
+1. Open the home page on Android and desktop.
+2. Open Word Quest, complete/replay a level, and verify prior progress remains.
+3. Open Itihasa Yatra; switch epics and language; complete one timeline, one matching and one clue mission.
+4. Open MindSprint; try all five modes, switch language during a question, and finish a round.
+5. Refresh the page and verify each game's saved progress and language preference.
+6. Test daily reward, daily challenge, avatar, achievements and settings.
+7. Check the browser console for any environment-specific errors.
+
+The automated checks are not a substitute for testing on the target GitHub Pages URL and real mobile devices.

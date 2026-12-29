@@ -1,579 +1,600 @@
-// Built-in fallback so all 3 games work even if opened locally via file://
-const DEFAULT_DATA = {
-  "wordquest": [
-    {
-      "word": "LIGHT",
-      "hint": {
-        "en": "It removes darkness",
-        "te": "చీకటిని తొలగించేది (వెలుగు)"
-      },
-      "difficulty": "easy"
-    },
-    {
-      "word": "WATER",
-      "hint": {
-        "en": "Essential for life",
-        "te": "జీవనానికి అవసరమైనది (నీరు)"
-      },
-      "difficulty": "easy"
-    },
-    {
-      "word": "DHARMA",
-      "hint": {
-        "en": "Righteous duty and moral order",
-        "te": "సత్యం మరియు నీతి మార్గం (ధర్మం)"
-      },
-      "difficulty": "medium"
-    },
-    {
-      "word": "TEMPLE",
-      "hint": {
-        "en": "A sacred place of worship",
-        "te": "పవిత్రమైన ఆరాధనా స్థలం (దేవాలయం)"
-      },
-      "difficulty": "easy"
-    },
-    {
-      "word": "WISDOM",
-      "hint": {
-        "en": "Deep knowledge and good judgment",
-        "te": "మంచి ఆలోచన మరియు జ్ఞానం (వివేకం)"
-      },
-      "difficulty": "medium"
-    },
-    {
-      "word": "SHIELD",
-      "hint": {
-        "en": "Used for protection in battle",
-        "te": "యుద్ధంలో రక్షణ కోసం వాడేది (డాలు)"
-      },
-      "difficulty": "medium"
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'CK_WQ_APP_STATE_V2';
+  const LEGACY_KEYS = ['CK_WQ_APP_STATE_V1', 'crazy_kitchen_word_quest_state', 'CK_WQ_STATE'];
+  const $ = (id) => document.getElementById(id);
+
+  const BADGES = [
+    { id: 'first_win', name: 'First Spark', desc: 'Complete your first Word Quest level' },
+    { id: 'mode_trio', name: 'Mode Hopper', desc: 'Play at least 3 puzzle modes' },
+    { id: 'explorer_25', name: 'Trailblazer', desc: 'Complete 25 levels' },
+    { id: 'notebook_10', name: 'Lexicon Keeper', desc: 'Save 10 words to your notebook' },
+    { id: 'streak_7', name: 'Week Flame', desc: 'Reach a 7-day streak' },
+    { id: 'stars_30', name: 'Star Collector', desc: 'Earn 30 total stars' },
+    { id: 'chapter_1', name: 'Valley Champion', desc: 'Claim a chapter bonus' },
+    { id: 'legend_365', name: 'Arena Legend', desc: 'Complete all 365 levels' }
+  ];
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function defaultState() {
+    return {
+      version: 2,
+      storageNotice: 'local-only',
+      playerName: 'Player 1',
+      xp: 0,
+      coins: 100,
+      streak: 1,
+      bestStreak: 1,
+      lastLoginDate: todayStr(),
+      lastDailyRewardDate: '',
+      dailyChallenge: { date: '', completed: false, score: 0, claimed: false },
+      unlockedLevel: 1,
+      levelStars: {},
+      bestScores: {},
+      levelRewardsClaimed: {},
+      chapterBonusesClaimed: {},
+      learnedWords: [],
+      favouriteWords: [],
+      wrongReview: [],
+      badges: [],
+      modesPlayed: {},
+      modeCounts: {},
+      attemptsTotal: 0,
+      attemptsCorrect: 0,
+      soundEnabled: true,
+      reducedMotion: false
+    };
+  }
+
+  function loadState() {
+    let parsed = null;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
+      if (raw) parsed = JSON.parse(raw);
+    } catch (_) {}
+    const st = Object.assign(defaultState(), parsed && typeof parsed === 'object' ? parsed : {});
+    if (!parsed && localStorage.getItem('aq_xp')) st.xp = Math.max(0, Number(localStorage.getItem('aq_xp')) || 0);
+    if (!parsed && localStorage.getItem('aq_sound') === 'off') st.soundEnabled = false;
+    st.levelStars = st.levelStars && typeof st.levelStars === 'object' ? st.levelStars : {};
+    st.bestScores = st.bestScores && typeof st.bestScores === 'object' ? st.bestScores : {};
+    st.levelRewardsClaimed = st.levelRewardsClaimed && typeof st.levelRewardsClaimed === 'object' ? st.levelRewardsClaimed : {};
+    st.chapterBonusesClaimed = st.chapterBonusesClaimed && typeof st.chapterBonusesClaimed === 'object' ? st.chapterBonusesClaimed : {};
+    st.learnedWords = Array.isArray(st.learnedWords) ? st.learnedWords : [];
+    st.favouriteWords = Array.isArray(st.favouriteWords) ? st.favouriteWords : [];
+    st.wrongReview = Array.isArray(st.wrongReview) ? st.wrongReview : [];
+    st.badges = Array.isArray(st.badges) ? st.badges : [];
+    st.modesPlayed = st.modesPlayed && typeof st.modesPlayed === 'object' ? st.modesPlayed : {};
+    st.modeCounts = st.modeCounts && typeof st.modeCounts === 'object' ? st.modeCounts : {};
+    st.xp = Math.max(0, Number(st.xp) || 0);
+    st.coins = Math.max(0, Number(st.coins) || 100);
+    st.unlockedLevel = Math.max(1, Math.min(365, parseInt(st.unlockedLevel, 10) || 1));
+
+    const today = todayStr();
+    if (st.lastLoginDate && st.lastLoginDate !== today) {
+      const diff = Math.round((new Date(today + 'T00:00:00') - new Date(st.lastLoginDate + 'T00:00:00')) / 86400000);
+      st.streak = diff === 1 ? (st.streak || 1) + 1 : 1;
+      st.lastLoginDate = today;
     }
-  ],
-  "mythology": {
-    "timelines": [
-      {
-        "id": "ramayana-key-events",
-        "title": {
-          "en": "Ramayana: Key Journey",
-          "te": "రామాయణం: ముఖ్య ఘట్టాలు"
-        },
-        "events": [
-          {
-            "id": 1,
-            "en": "Sita Swayamvaram (Breaking Shiva's Bow)",
-            "te": "సీతా స్వయంవరం (శివధనస్సు భంగం)"
-          },
-          {
-            "id": 2,
-            "en": "Chasing the Golden Deer",
-            "te": "మాయలేడిని వెంబడించడం"
-          },
-          {
-            "id": 3,
-            "en": "Lanka Dahanam by Hanuman",
-            "te": "హనుమంతుని లంకాదహనం"
-          },
-          {
-            "id": 4,
-            "en": "Building the Ram Setu Bridge",
-            "te": "రామసేతు నిర్మాణం"
-          }
-        ]
-      },
-      {
-        "id": "mahabharata-key-events",
-        "title": {
-          "en": "Mahabharata: Road to Kurukshetra",
-          "te": "మహాభారతం: కురుక్షేత్రానికి దారి"
-        },
-        "events": [
-          {
-            "id": 1,
-            "en": "Draupadi Swayamvaram",
-            "te": "ద్రౌపదీ స్వయంవరం"
-          },
-          {
-            "id": 2,
-            "en": "The Game of Dice in Hastinapura",
-            "te": "హస్తినాపురంలో ద్యూతక్రీడ"
-          },
-          {
-            "id": 3,
-            "en": "Krishna's Bhagavad Gita Discourse",
-            "te": "శ్రీకృష్ణుని భగవద్గీత ఉపదేశం"
-          },
-          {
-            "id": 4,
-            "en": "Victory of the Pandavas",
-            "te": "పాండవుల విజయం"
-          }
-        ]
-      }
-    ],
-    "matches": [
-      {
-        "id": "heroes-and-relics",
-        "title": {
-          "en": "Who Wields What?",
-          "te": "ఎవరి ఆయుధం / సంపద ఏది?"
-        },
-        "pairs": [
-          {
-            "left": {
-              "en": "Arjuna",
-              "te": "అర్జునుడు"
-            },
-            "right": {
-              "en": "Gandiva Bow",
-              "te": "గాండీవ ధనస్సు"
-            }
-          },
-          {
-            "left": {
-              "en": "Lord Shiva",
-              "te": "శివుడు"
-            },
-            "right": {
-              "en": "Trishula & Nandi",
-              "te": "త్రిశూలం & నంది"
-            }
-          },
-          {
-            "left": {
-              "en": "Hanuman",
-              "te": "హనుమంతుడు"
-            },
-            "right": {
-              "en": "Sanjeevani Hill",
-              "te": "సంజీవని పర్వతం"
-            }
-          },
-          {
-            "left": {
-              "en": "Lord Vishnu",
-              "te": "విష్ణుమూర్తి"
-            },
-            "right": {
-              "en": "Sudarshana Chakra",
-              "te": "సుదర్శన చక్రం"
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "competitive": [
-    {
-      "en": "Arjuna was the third of the five Pandava brothers.",
-      "te": "ఐదుగురు పాండవులలో అర్జునుడు మూడవవాడు.",
-      "answer": true,
-      "fact": {
-        "en": "Yudhishthira, Bhima, Arjuna, Nakula, and Sahadeva.",
-        "te": "ధర్మరాజు, భీముడు, అర్జునుడు, నకులుడు, సహదేవుడు."
-      }
-    },
-    {
-      "en": "Lakshmana accompanied Rama alone, while Sita stayed in Ayodhya.",
-      "te": "రామునితో లక్ష్మణుడు మాత్రమే అడవికి వెళ్లాడు, సీత అయోధ్యలోనే ఉండిపోయింది.",
-      "answer": false,
-      "fact": {
-        "en": "Sita insisted on accompanying Rama and Lakshmana during the 14-year exile.",
-        "te": "14 ఏళ్ల వనవాసంలో సీతాదేవి కూడా రాముడు, లక్ష్మణునితో కలిసి వెళ్లింది."
-      }
-    },
-    {
-      "en": "The Bhagavad Gita has 18 chapters.",
-      "te": "భగవద్గీతలో మొత్తం 18 అధ్యాయాలు ఉన్నాయి.",
-      "answer": true,
-      "fact": {
-        "en": "It is part of the Bhishma Parva of the Mahabharata.",
-        "te": "ఇది మహాభారతంలోని భీష్మపర్వంలో భాగం."
-      }
-    },
-    {
-      "en": "Hanuman leaped across the ocean from the northern Himalayas.",
-      "te": "హనుమంతుడు ఉత్తర హిమాలయాల నుండి సముద్రాన్ని దాటాడు.",
-      "answer": false,
-      "fact": {
-        "en": "Hanuman leaped to Lanka from the Mahendra mountain on the southern coast.",
-        "te": "హనుమంతుడు దక్షిణ తీరంలోని మహేంద్ర పర్వతం నుండి లంకకు లంఘించాడు."
-      }
-    },
-    {
-      "en": "Karna was known for his unwavering generosity (Danaveera).",
-      "te": "కర్ణుడు తన అపారమైన దానగుణానికి (దానవీర శూరకర్ణ) ప్రసిద్ధి చెందాడు.",
-      "answer": true,
-      "fact": {
-        "en": "He even parted with his divine armor (Kavacha) and earrings (Kundala).",
-        "te": "అతను తన కవచ కుండలాలను కూడా దానంగా ఇచ్చాడు."
-      }
-    },
-    {
-      "en": "Ravana ruled over the kingdom of Kishkindha.",
-      "te": "రావణుడు కిష్కింధ రాజ్యాన్ని పాలించాడు.",
-      "answer": false,
-      "fact": {
-        "en": "Ravana ruled Lanka, while Vali and later Sugriva ruled Kishkindha.",
-        "te": "రావణుడు లంకను పాలించాడు; వాలి, సుగ్రీవులు కిష్కింధను పాలించారు."
-      }
+    st.bestStreak = Math.max(st.bestStreak || 1, st.streak || 1);
+    return st;
+  }
+
+  window.APP_STATE = loadState();
+  window.saveAppState = function () {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(window.APP_STATE)); } catch (_) {}
+  };
+
+  window.playSfx = function (kind) {
+    const st = window.APP_STATE;
+    if (!st || !st.soundEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!window.__wqAudio) window.__wqAudio = new Ctx();
+      const ctx = window.__wqAudio;
+      if (ctx.state === 'suspended') ctx.resume();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+      const freq = { ok: [620, 880], bad: [240, 160], win: [523, 784], click: [420, 480] }[kind] || [420, 480];
+      osc.type = kind === 'bad' ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq[0], now);
+      osc.frequency.exponentialRampToValueAtTime(freq[1], now + 0.14);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    } catch (_) {}
+  };
+
+  window.launchConfetti = function () {
+    const st = window.APP_STATE;
+    if (st && st.reducedMotion) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#22d3ee', '#8b5cf6', '#facc15', '#34d399'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+      el.style.setProperty('--dur', (1.1 + Math.random() * 0.7) + 's');
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2000);
     }
-  ]
-};
+  };
 
-let DATA = DEFAULT_DATA;
-let lang = localStorage.getItem("aq_lang") || "en";
-let soundOn = localStorage.getItem("aq_sound") !== "off";
-let xp = Number(localStorage.getItem("aq_xp") || 0);
-
-// Audio helper (no external files required)
-let audioCtx = null;
-function beep(freq = 520, duration = 0.08) {
-  if (!soundOn) return;
-  try {
-    if (!audioCtx && typeof AudioContext !== "undefined") {
-      audioCtx = new AudioContext();
+  window.recordVocabOutcome = function (word, ok) {
+    if (!word) return;
+    const st = window.APP_STATE;
+    st.attemptsTotal = (st.attemptsTotal || 0) + 1;
+    if (ok) {
+      st.attemptsCorrect = (st.attemptsCorrect || 0) + 1;
+      if (!st.learnedWords.includes(word)) st.learnedWords.push(word);
+      st.wrongReview = st.wrongReview.filter((w) => w !== word);
+    } else if (!st.wrongReview.includes(word)) {
+      st.wrongReview.push(word);
     }
-    if (!audioCtx) return;
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.frequency.value = freq;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    gain.gain.value = 0.08;
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-  } catch (_) {}
-}
+    window.saveAppState();
+  };
 
-function addXP(points) {
-  xp += points;
-  localStorage.setItem("aq_xp", String(xp));
-  const el = document.getElementById("xp-count");
-  if (el) el.textContent = xp;
-}
+  window.toggleFavouriteWord = function (word) {
+    const st = window.APP_STATE;
+    const idx = st.favouriteWords.indexOf(word);
+    if (idx >= 0) st.favouriteWords.splice(idx, 1);
+    else st.favouriteWords.push(word);
+    window.saveAppState();
+  };
 
-function applyLang() {
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = el.dataset[lang] || el.dataset.en;
-  });
-  const langBtn = document.getElementById("lang-toggle");
-  if (langBtn) langBtn.textContent = lang === "en" ? "EN / తె" : "తె / EN";
-  renderWordQuest();
-  renderTimeline();
-  renderMatch();
-  renderCompQuestion();
-}
-
-function switchView(name) {
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  const target = document.getElementById(`view-${name}`);
-  if (target) target.classList.add("active");
-  if (name === "wordquest") renderWordQuest();
-  if (name === "mythology") {
-    renderTimeline();
-    renderMatch();
-  }
-  if (name === "competitive") renderCompQuestion();
-}
-
-function shuffle(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-// --- WORDQUEST ---
-let wqIndex = 0;
-let wqBuilt = [];
-let wqPoolLetters = [];
-
-function renderWordQuest() {
-  if (!DATA || !DATA.wordquest || !DATA.wordquest.length) return;
-  const item = DATA.wordquest[wqIndex];
-  document.getElementById("wq-progress").textContent = `${wqIndex + 1} / ${DATA.wordquest.length}`;
-  document.getElementById("wq-hint").textContent = item.hint[lang];
-  document.getElementById("wq-feedback").textContent = "";
-  document.getElementById("wq-next").style.display = "none";
-
-  wqBuilt = [];
-  wqPoolLetters = shuffle(item.word.split("").map((ch, idx) => ({ ch, idx, used: false })));
-  drawWordQuestTiles(item.word);
-}
-
-function drawWordQuestTiles(targetWord) {
-  const slots = document.getElementById("wq-slots");
-  const pool = document.getElementById("wq-pool");
-  slots.innerHTML = "";
-  pool.innerHTML = "";
-
-  for (let i = 0; i < targetWord.length; i++) {
-    const s = document.createElement("div");
-    s.className = "slot";
-    s.textContent = wqBuilt[i] || "";
-    slots.appendChild(s);
+  function evaluateBadges() {
+    const st = window.APP_STATE;
+    const starsArr = Object.values(st.levelStars).map((v) => +v || 0);
+    const done = starsArr.filter((v) => v > 0).length;
+    const totalStars = starsArr.reduce((a, b) => a + b, 0);
+    const modesCount = Object.keys(st.modesPlayed || {}).length;
+    const nbCount = new Set([...st.learnedWords, ...st.favouriteWords]).size;
+    const grant = (id) => { if (!st.badges.includes(id)) st.badges.push(id); };
+    if (done >= 1) grant('first_win');
+    if (modesCount >= 3) grant('mode_trio');
+    if (done >= 25) grant('explorer_25');
+    if (nbCount >= 10) grant('notebook_10');
+    if ((st.streak || 0) >= 7) grant('streak_7');
+    if (totalStars >= 30) grant('stars_30');
+    if (Object.keys(st.chapterBonusesClaimed).length >= 1) grant('chapter_1');
+    if (done >= 365) grant('legend_365');
   }
 
-  wqPoolLetters.forEach(tile => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `tile ${tile.used ? "used" : ""}`;
-    btn.textContent = tile.ch;
-    btn.onclick = () => {
-      if (tile.used || wqBuilt.length >= targetWord.length) return;
-      tile.used = true;
-      wqBuilt.push(tile.ch);
-      beep(620, 0.05);
-      drawWordQuestTiles(targetWord);
+  function rankForXp(xp) {
+    const ranks = ['Word Apprentice', 'Clue Scout', 'Phrase Crafter', 'Lexicon Knight', 'Puzzle Sage', 'Grand Master'];
+    const idx = Math.min(ranks.length - 1, Math.floor(xp / 250));
+    const curFloor = idx * 250;
+    return { name: ranks[idx], cur: xp - curFloor, span: 250 };
+  }
 
-      if (wqBuilt.length === targetWord.length) {
-        const guess = wqBuilt.join("");
-        if (guess === targetWord) {
-          addXP(20);
-          beep(880, 0.14);
-          document.getElementById("wq-feedback").textContent =
-            lang === "en" ? "✓ Correct! +20 XP" : "✓ సరైన సమాధానం! +20 XP";
-          document.getElementById("wq-next").style.display = "inline-block";
-        } else {
-          beep(220, 0.15);
-          document.getElementById("wq-feedback").textContent =
-            lang === "en" ? "Not quite — tap Clear and try again." : "మళ్ళీ ప్రయత్నించండి — Clear నొక్కండి.";
+  window.refreshDashboard = function () {
+    evaluateBadges();
+    window.saveAppState();
+    const st = window.APP_STATE;
+    const starsArr = Object.values(st.levelStars).map((v) => +v || 0);
+    const done = starsArr.filter((v) => v > 0).length;
+    const totalStars = starsArr.reduce((a, b) => a + b, 0);
+    const rank = rankForXp(st.xp);
+    const ch = (window.WQ2_CHAPTERS || []).find((c) => st.unlockedLevel >= c.range[0] && st.unlockedLevel <= c.range[1]) || { id: 1, name: 'Vocabulary Valley' };
+
+    if ($('profile-name')) $('profile-name').textContent = st.playerName || 'Player 1';
+    if ($('player-avatar') && !avatarCache.dataUrl) {
+      $('player-avatar').textContent = (st.playerName || 'P1').slice(0, 2).toUpperCase();
+    }
+    if ($('profile-badges')) $('profile-badges').textContent = `${done}/365 levels • ${totalStars} ★ • ${st.badges.length}/${BADGES.length} badges`;
+    if ($('streak-chip')) $('streak-chip').textContent = `${st.streak || 1}-day streak`;
+    if ($('dash-xp')) $('dash-xp').textContent = `${st.xp} XP`;
+    if ($('dash-coins')) $('dash-coins').textContent = `${st.coins}`;
+    if ($('dash-level')) $('dash-level').textContent = `Lv. ${st.unlockedLevel}`;
+    if ($('xp-rank-label')) $('xp-rank-label').textContent = `Rank: ${rank.name}`;
+    if ($('xp-next-label')) $('xp-next-label').textContent = `${rank.cur} / ${rank.span} XP`;
+    if ($('dash-xp-bar')) $('dash-xp-bar').style.width = `${Math.min(100, Math.round((rank.cur / rank.span) * 100))}%`;
+    if ($('dash-wq-chapter')) $('dash-wq-chapter').textContent = `Chapter ${ch.id} • ${ch.name} • 6 Puzzle Modes`;
+    if ($('wq-prog-text')) $('wq-prog-text').textContent = `${done} / 365`;
+    if ($('wq-prog-bar')) $('wq-prog-bar').style.width = `${(done / 365) * 100}%`;
+    if ($('wq-stars')) $('wq-stars').textContent = `${totalStars} ★`;
+    if ($('wq-coins')) $('wq-coins').textContent = `${st.coins}`;
+  };
+
+  window.openModal = function (title, html) {
+    if (!$('modal-title') || !$('modal-body') || !$('modal-backdrop')) return;
+    $('modal-title').textContent = title;
+    $('modal-body').innerHTML = html;
+    $('modal-backdrop').classList.add('open');
+  };
+
+  function closeModal() {
+    if ($('modal-backdrop')) $('modal-backdrop').classList.remove('open');
+  }
+
+  function showView(id) {
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+    if ($(id)) $(id).classList.add('active');
+    window.playSfx('click');
+  }
+
+  window.openDailyChallengeModal = function () {
+    const st = window.APP_STATE;
+    const today = todayStr();
+    if (st.dailyChallenge.date !== today) {
+      st.dailyChallenge = { date: today, completed: false, score: 0, claimed: false };
+      window.saveAppState();
+    }
+    if (st.dailyChallenge.completed && st.dailyChallenge.claimed) {
+      window.openModal('Daily 5-Question Challenge', `<p>Completed for today with <strong>${st.dailyChallenge.score}/5</strong>. Come back tomorrow for new riddles.</p>`);
+      return;
+    }
+    const qs = typeof window.getWQ2DailyQuestions === 'function' ? window.getWQ2DailyQuestions(today) : [];
+    let idx = 0, score = 0;
+    const renderQ = () => {
+      const q = qs[idx];
+      if (!q) {
+        st.dailyChallenge.completed = true;
+        st.dailyChallenge.score = score;
+        const xpGain = 50 + score * 15;
+        const coinGain = 30 + score * 10;
+        if (!st.dailyChallenge.claimed) {
+          st.dailyChallenge.claimed = true;
+          st.xp += xpGain;
+          st.coins += coinGain;
         }
+        window.playSfx('win');
+        window.launchConfetti();
+        window.refreshDashboard();
+        window.openModal('Daily Challenge Complete', `<p>Score: <strong>${score}/5</strong></p><p>Earned <strong>+${xpGain} XP</strong> and <strong>+${coinGain} coins</strong>.</p>`);
+        return;
       }
+      window.openModal(`Daily Challenge (${idx + 1}/5)`, `
+        <p><strong>${q.prompt}</strong></p>
+        <div class="choice-grid">
+          ${q.options.map((o) => {
+            const safe = String(o).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+            return `<button class="choice-btn dc-opt" data-o="${safe}">${safe}</button>`;
+          }).join('')}
+        </div>
+      `);
+      document.querySelectorAll('.dc-opt').forEach((btn) => {
+        btn.onclick = () => {
+          const ok = btn.dataset.o === q.answer;
+          if (ok) { score += 1; window.playSfx('ok'); } else { window.playSfx('bad'); }
+          window.recordVocabOutcome(q.entry.word, ok);
+          idx += 1;
+          renderQ();
+        };
+      });
     };
-    pool.appendChild(btn);
-  });
-}
+    renderQ();
+  };
 
-// --- MYTHOLOGY: TIMELINE ---
-let tlIndex = 0;
-let tlStep = 1;
+  function bindEvents() {
+    $('btn-play-kitchen').onclick = () => showView('view-kitchen');
+    $('btn-kitchen-back').onclick = () => { showView('view-dashboard'); window.refreshDashboard(); };
+    $('btn-play-word').onclick = () => {
+      showView('view-word');
+      if (typeof window.renderWQ2Home === 'function') window.renderWQ2Home();
+    };
+    $('btn-word-back').onclick = () => { showView('view-dashboard'); window.refreshDashboard(); };
+    $('btn-daily-challenge').onclick = window.openDailyChallengeModal;
 
-function renderTimeline() {
-  if (!DATA || !DATA.mythology || !DATA.mythology.timelines.length) return;
-  const set = DATA.mythology.timelines[tlIndex];
-  document.getElementById("tl-title").textContent = set.title[lang];
-  document.getElementById("tl-feedback").textContent = "";
-  tlStep = 1;
+    $('btn-daily-reward').onclick = () => {
+      const st = window.APP_STATE;
+      const today = todayStr();
+      if (st.lastDailyRewardDate === today) {
+        window.openModal('Daily Reward', `<p>Already claimed today. Streak: <strong>${st.streak} days</strong>.</p>`);
+        return;
+      }
+      const bonus = st.streak % 7 === 0 ? 120 : 0;
+      const coins = 50 + Math.min(80, st.streak * 10) + bonus;
+      const xp = 35 + (bonus ? 40 : 0);
+      st.lastDailyRewardDate = today;
+      st.coins += coins;
+      st.xp += xp;
+      window.playSfx('win');
+      window.launchConfetti();
+      window.refreshDashboard();
+      window.openModal('Daily Reward Claimed', `<p>Earned <strong>+${coins} coins</strong> and <strong>+${xp} XP</strong>.</p>`);
+    };
 
-  const list = document.getElementById("tl-list");
-  list.innerHTML = "";
-  shuffle(set.events).forEach(ev => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "tl-item";
-    btn.textContent = ev[lang];
-    btn.onclick = () => {
-      if (ev.id === tlStep) {
-        btn.classList.add("correct");
-        btn.textContent = `${tlStep}. ${ev[lang]}`;
-        tlStep++;
-        beep(700, 0.07);
-        if (tlStep > set.events.length) {
-          addXP(30);
-          document.getElementById("tl-feedback").textContent =
-            lang === "en" ? "🎉 Perfect order! +30 XP" : "🎉 అద్భుతం! సరైన క్రమం! +30 XP";
+    $('btn-profile').onclick = () => {
+      const st = window.APP_STATE;
+      const done = Object.values(st.levelStars).filter((v) => (+v || 0) > 0).length;
+      const acc = st.attemptsTotal > 0 ? Math.round((st.attemptsCorrect / st.attemptsTotal) * 100) : 100;
+      window.openModal('Player Statistics', `
+        <div class="stat-grid">
+          <div class="stat-box"><strong>${st.xp}</strong><span>XP</span></div>
+          <div class="stat-box"><strong>${st.coins}</strong><span>Coins</span></div>
+          <div class="stat-box"><strong>${done}/365</strong><span>Levels</span></div>
+          <div class="stat-box"><strong>${st.streak}d</strong><span>Streak</span></div>
+          <div class="stat-box"><strong>${acc}%</strong><span>Accuracy</span></div>
+          <div class="stat-box"><strong>${new Set([...st.learnedWords, ...st.favouriteWords]).size}</strong><span>Notebook</span></div>
+        </div>
+        <p class="muted">Progress is stored locally in this browser (localStorage). No online leaderboard or cloud sync is active.</p>
+      `);
+    };
+
+    $('btn-achievements').onclick = () => {
+      const st = window.APP_STATE;
+      window.openModal('Achievements', `
+        <div class="badge-grid">
+          ${BADGES.map((b) => `<div class="badge-card ${st.badges.includes(b.id) ? '' : 'locked'}"><strong>${b.name}</strong><div class="muted">${b.desc}</div></div>`).join('')}
+        </div>
+      `);
+    };
+
+    $('btn-settings').onclick = () => {
+      const st = window.APP_STATE;
+      window.openModal('Settings', `
+        <label>Player Name</label>
+        <input id="set-name" type="text" value="${(st.playerName || 'Player 1').replace(/"/g, '&quot;')}" style="width:100%;padding:10px;border-radius:10px;border:1px solid #475569;background:#0b1224;color:#fff;margin:6px 0 12px" />
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input id="set-sfx" type="checkbox" ${st.soundEnabled ? 'checked' : ''} /> Sound Effects</label>
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input id="set-motion" type="checkbox" ${st.reducedMotion ? 'checked' : ''} /> Reduced Motion</label>
+        <div class="action-row">
+          <button id="set-save" class="btn-gold">Save</button>
+          <button id="set-reset" class="btn-ghost">Reset Local Progress</button>
+        </div>
+      `);
+      $('set-save').onclick = () => {
+        st.playerName = ($('set-name').value || 'Player 1').trim().slice(0, 24);
+        st.soundEnabled = $('set-sfx').checked;
+        st.reducedMotion = $('set-motion').checked;
+        window.refreshDashboard();
+        if ($('view-word') && $('view-word').classList.contains('active') && typeof window.renderWQ2Home === 'function') {
+          window.renderWQ2Home();
         }
-      } else {
-        btn.classList.add("wrong");
-        beep(200, 0.12);
-        setTimeout(() => btn.classList.remove("wrong"), 350);
-      }
+        closeModal();
+      };
+      $('set-reset').onclick = () => {
+        if (!window.confirm('Reset all local XP, coins, stars, and notebook data?')) return;
+        window.APP_STATE = defaultState();
+        window.saveAppState();
+        window.refreshDashboard();
+        closeModal();
+      };
     };
-    list.appendChild(btn);
-  });
-}
 
-// --- MYTHOLOGY: MATCH ---
-let selectedLeft = null;
-let matchedCount = 0;
-
-function renderMatch() {
-  if (!DATA || !DATA.mythology || !DATA.mythology.matches.length) return;
-  const set = DATA.mythology.matches[0];
-  document.getElementById("mt-title").textContent = set.title[lang];
-  document.getElementById("mt-feedback").textContent = "";
-  selectedLeft = null;
-  matchedCount = 0;
-
-  const leftCol = document.getElementById("mt-left");
-  const rightCol = document.getElementById("mt-right");
-  leftCol.innerHTML = "";
-  rightCol.innerHTML = "";
-
-  set.pairs.forEach((pair, idx) => {
-    const lb = document.createElement("button");
-    lb.type = "button";
-    lb.className = "match-btn";
-    lb.textContent = pair.left[lang];
-    lb.onclick = () => {
-      document.querySelectorAll("#mt-left .match-btn").forEach(b => b.classList.remove("selected"));
-      lb.classList.add("selected");
-      selectedLeft = { idx, el: lb };
-      beep(500, 0.05);
+    $('btn-help').onclick = () => {
+      window.openModal('How to Play', `
+        <p><strong>Itihasa Yatra:</strong> Explore epic stories through interactive missions, timelines, matching and hidden clues.</p>
+        <p><strong>MindSprint:</strong> Five knowledge arcade modes covering geography, history, science, maths, reasoning and English.</p>
+        <p><strong>Word Quest:</strong> 365 levels across 8 chapters and 6 puzzle modes: Crossword Quest, Word Hunter, Word Connect, Word Detective, Sentence Master, and Word Categories.</p>
+      `);
     };
-    leftCol.appendChild(lb);
-  });
 
-  shuffle(set.pairs.map((p, idx) => ({ text: p.right[lang], idx }))).forEach(item => {
-    const rb = document.createElement("button");
-    rb.type = "button";
-    rb.className = "match-btn";
-    rb.textContent = item.text;
-    rb.onclick = () => {
-      if (!selectedLeft) return;
-      if (selectedLeft.idx === item.idx) {
-        selectedLeft.el.classList.remove("selected");
-        selectedLeft.el.classList.add("matched");
-        rb.classList.add("matched");
-        selectedLeft = null;
-        matchedCount++;
-        beep(780, 0.08);
-        if (matchedCount === set.pairs.length) {
-          addXP(25);
-          document.getElementById("mt-feedback").textContent =
-            lang === "en" ? "✓ All matched! +25 XP" : "✓ అన్నీ సరిగ్గా జతచేశారు! +25 XP";
-        }
-      } else {
-        beep(200, 0.12);
-        document.getElementById("mt-feedback").textContent =
-          lang === "en" ? "Try a different match!" : "వేరే జతను ప్రయత్నించండి!";
-      }
-    };
-    rightCol.appendChild(rb);
-  });
-}
-
-// --- COMPETITIVE BLITZ ---
-let compIndex = 0;
-let bossHP = 100;
-let combo = 1;
-
-function renderCompQuestion() {
-  if (!DATA || !DATA.competitive || !DATA.competitive.length) return;
-  const fill = document.getElementById("boss-hp-fill");
-  const hpText = document.getElementById("boss-hp-text");
-  fill.style.width = `${Math.max(0, bossHP)}%`;
-  hpText.textContent = `${Math.max(0, bossHP)}%`;
-  document.getElementById("comp-combo").textContent = `x${combo}`;
-
-  if (bossHP <= 0) {
-    document.getElementById("comp-statement").textContent =
-      lang === "en" ? "🏆 Rival Defeated! You mastered the Blitz!" : "🏆 ప్రత్యర్థి ఓడిపోయాడు! మీరు విజయం సాధించారు!";
-    document.getElementById("btn-true").disabled = true;
-    document.getElementById("btn-false").disabled = true;
-    document.getElementById("comp-restart").style.display = "inline-block";
-    return;
+    $('modal-close').onclick = closeModal;
+    $('modal-backdrop').onclick = (e) => { if (e.target === $('modal-backdrop')) closeModal(); };
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('modal-backdrop').classList.contains('open')) closeModal(); });
   }
 
-  document.getElementById("btn-true").disabled = false;
-  document.getElementById("btn-false").disabled = false;
-  document.getElementById("comp-restart").style.display = "none";
-
-  const q = DATA.competitive[compIndex % DATA.competitive.length];
-  document.getElementById("comp-statement").textContent = q[lang];
-}
-
-function answerComp(choice) {
-  const q = DATA.competitive[compIndex % DATA.competitive.length];
-  if (choice === q.answer) {
-    const dmg = 20 * combo;
-    bossHP = Math.max(0, bossHP - dmg);
-    addXP(10 * combo);
-    combo = Math.min(4, combo + 1);
-    beep(840, 0.09);
-    document.getElementById("comp-feedback").textContent = `✓ -${dmg}% HP • ${q.fact[lang]}`;
+  function initApp() {
+    if (window.__wqAppInited) return;
+    window.__wqAppInited = true;
+    bindEvents();
+    if ($('btn-avatar')) $('btn-avatar').onclick = window.openAvatarModal;
+    if ($('btn-avatar-edit')) $('btn-avatar-edit').onclick = window.openAvatarModal;
+    window.refreshDashboard();
+  }
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initApp);
   } else {
-    combo = 1;
-    bossHP = Math.min(100, bossHP + 10);
-    beep(210, 0.14);
-    document.getElementById("comp-feedback").textContent = `✕ ${q.fact[lang]}`;
+    initApp();
   }
-  compIndex++;
-  renderCompQuestion();
-}
 
-// --- INIT: Bind controls FIRST so buttons always work immediately ---
-document.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("xp-count").textContent = xp;
-  document.getElementById("sound-toggle").textContent = soundOn ? "🔊" : "🔇";
+  // IndexedDB local-first avatar storage (never bloats localStorage)
+  const AVATAR_DB = 'CK_WQ_AVATAR_DB';
+  const AVATAR_STORE = 'avatars';
+  const AVATAR_KEY = 'shared_avatar_v1';
+  let avatarCache = { dataUrl: '', style: 'default', hat: 'none', frame: 'default', updatedAt: '' };
 
-  document.getElementById("home-btn").onclick = () => switchView("home");
-  document.querySelectorAll("[data-view]").forEach(btn => {
-    btn.addEventListener("click", () => switchView(btn.dataset.view));
-  });
+  function openAvatarDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+      const req = indexedDB.open(AVATAR_DB, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(AVATAR_STORE)) req.result.createObjectStore(AVATAR_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
 
-  document.getElementById("lang-toggle").onclick = () => {
-    lang = lang === "en" ? "te" : "en";
-    localStorage.setItem("aq_lang", lang);
-    applyLang();
-  };
+  async function loadAvatarFromDb() {
+    try {
+      const db = await openAvatarDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(AVATAR_STORE, 'readonly');
+        const req = tx.objectStore(AVATAR_STORE).get(AVATAR_KEY);
+        req.onsuccess = () => resolve(req.result || avatarCache);
+        req.onerror = () => resolve(avatarCache);
+      });
+    } catch (_) { return avatarCache; }
+  }
 
-  document.getElementById("sound-toggle").onclick = () => {
-    soundOn = !soundOn;
-    localStorage.setItem("aq_sound", soundOn ? "on" : "off");
-    document.getElementById("sound-toggle").textContent = soundOn ? "🔊" : "🔇";
-  };
+  async function saveAvatarToDb(payload) {
+    avatarCache = Object.assign({}, avatarCache, payload, { updatedAt: new Date().toISOString() });
+    try {
+      const db = await openAvatarDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(AVATAR_STORE, 'readwrite');
+        tx.objectStore(AVATAR_STORE).put(avatarCache, AVATAR_KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (_) {}
+  }
 
-  document.getElementById("wq-clear").onclick = () => {
-    const item = DATA.wordquest[wqIndex];
-    wqBuilt = [];
-    wqPoolLetters.forEach(t => (t.used = false));
-    document.getElementById("wq-feedback").textContent = "";
-    drawWordQuestTiles(item.word);
-  };
+  async function deleteAvatarFromDb() {
+    avatarCache = { dataUrl: '', style: 'default', hat: 'none', frame: 'default', updatedAt: '' };
+    try {
+      const db = await openAvatarDb();
+      await new Promise((resolve) => {
+        const tx = db.transaction(AVATAR_STORE, 'readwrite');
+        tx.objectStore(AVATAR_STORE).delete(AVATAR_KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = () => resolve();
+      });
+    } catch (_) {}
+  }
 
-  document.getElementById("wq-next").onclick = () => {
-    wqIndex = (wqIndex + 1) % DATA.wordquest.length;
-    renderWordQuest();
-  };
+  window.getSharedAvatar = function () { return avatarCache; };
 
-  document.getElementById("tab-timeline").onclick = () => {
-    document.getElementById("tab-timeline").classList.add("active");
-    document.getElementById("tab-match").classList.remove("active");
-    document.getElementById("myth-timeline-panel").style.display = "flex";
-    document.getElementById("myth-match-panel").style.display = "none";
-  };
+  function renderFrame(el, role) {
+    if (!el) return;
+    const av = avatarCache;
+    const st = window.APP_STATE || {};
+    const hatMap = { chef: '👨‍🍳', explorer: '🧭', crown: '👑', none: '' };
+    const hatGlyph = role === 'kitchen' ? '👨‍🍳' : (role === 'wq' ? '🧭' : hatMap[av.hat] || '');
+    el.className = 'avatar-frame ' + (el.id === 'avatar-stage-dash' ? '' : 'avatar-frame-sm ') +
+      (role === 'kitchen' ? 'frame-chef ' : role === 'wq' ? 'frame-explorer ' : 'frame-default ') +
+      (av.style && av.style !== 'default' ? 'style-' + av.style : '');
+    const initials = (st.playerName || 'P1').slice(0, 2).toUpperCase();
+    const safeUrl = /^data:image\/(jpeg|png|webp|gif);base64,/i.test(av.dataUrl || '') ? av.dataUrl : '';
+    const imgHtml = safeUrl
+      ? `<img src="${safeUrl}" alt="Player avatar" />`
+      : `<div class="${el.id === 'avatar-stage-dash' ? 'avatar-ring' : 'avatar-ring-sm'}">${initials}</div>`;
+    const badgeHtml = el.id === 'avatar-stage-dash' ? `<span class="avatar-badge">${role === 'kitchen' ? 'CHEF' : 'HUB'}</span>` : '';
+    const hatHtml = hatGlyph ? `<span class="avatar-hat">${hatGlyph}</span>` : '';
+    el.innerHTML = hatHtml + imgHtml + badgeHtml;
+  }
 
-  document.getElementById("tab-match").onclick = () => {
-    document.getElementById("tab-match").classList.add("active");
-    document.getElementById("tab-timeline").classList.remove("active");
-    document.getElementById("myth-timeline-panel").style.display = "none";
-    document.getElementById("myth-match-panel").style.display = "flex";
-  };
-
-  document.getElementById("tl-reset").onclick = renderTimeline;
-  document.getElementById("tl-switch").onclick = () => {
-    tlIndex = (tlIndex + 1) % DATA.mythology.timelines.length;
-    renderTimeline();
-  };
-  document.getElementById("mt-reset").onclick = renderMatch;
-
-  document.getElementById("btn-true").onclick = () => answerComp(true);
-  document.getElementById("btn-false").onclick = () => answerComp(false);
-  document.getElementById("comp-restart").onclick = () => {
-    bossHP = 100;
-    combo = 1;
-    compIndex = 0;
-    document.getElementById("comp-feedback").textContent = "";
-    renderCompQuestion();
-  };
-
-  // Render immediately with embedded fallback data
-  applyLang();
-
-  // Optional: refresh from external JSON when served over HTTP / GitHub Pages
-  try {
-    const res = await fetch("data/game-data.json");
-    if (res.ok) {
-      DATA = await res.json();
-      applyLang();
+  window.refreshAvatars = function () {
+    renderFrame($('avatar-stage-dash'), 'hub');
+    renderFrame($('avatar-stage-wq'), 'wq');
+    renderFrame($('avatar-stage-kitchen'), 'kitchen');
+    if ($('avatar-style-chip')) {
+      const label = avatarCache.dataUrl ? `Photo • ${avatarCache.style}` : 'Default Avatar';
+      $('avatar-style-chip').textContent = label;
     }
-  } catch (_) {
-    // Safe fallback already active
+    if ($('kitchen-avatar-chip')) {
+      $('kitchen-avatar-chip').textContent = avatarCache.dataUrl ? 'Chef Photo Active' : 'Chef Hat Ready';
+    }
+  };
+
+  window.openAvatarModal = function () {
+    const av = avatarCache;
+    window.openModal('My Game Avatar (Local-First)', `
+      <p class="muted">Optional photo stays on your device in IndexedDB. No external upload or face recognition.</p>
+      <div class="avatar-preview-stage">
+        <div id="av-preview-box" class="avatar-frame avatar-preview-card"></div>
+        <div style="flex:1;min-width:200px">
+          <label class="btn-ghost" style="display:inline-block;cursor:pointer;margin-bottom:8px">
+            Upload / Selfie Photo
+            <input id="av-file-input" type="file" accept="image/*" capture="user" style="display:none" />
+          </label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <select id="av-style" style="padding:8px;border-radius:10px;background:#0b1224;color:#fff;border:1px solid #475569">
+              <option value="default" ${av.style === 'default' ? 'selected' : ''}>Natural</option>
+              <option value="neon" ${av.style === 'neon' ? 'selected' : ''}>Neon Arcade</option>
+              <option value="vintage" ${av.style === 'vintage' ? 'selected' : ''}>Explorer Sepia</option>
+              <option value="comic" ${av.style === 'comic' ? 'selected' : ''}>Comic Ink</option>
+            </select>
+            <select id="av-hat" style="padding:8px;border-radius:10px;background:#0b1224;color:#fff;border:1px solid #475569">
+              <option value="none" ${av.hat === 'none' ? 'selected' : ''}>No Accessory</option>
+              <option value="chef" ${av.hat === 'chef' ? 'selected' : ''}>Chef Hat</option>
+              <option value="explorer" ${av.hat === 'explorer' ? 'selected' : ''}>Explorer Compass</option>
+              <option value="crown" ${av.hat === 'crown' ? 'selected' : ''}>Arena Crown</option>
+            </select>
+          </div>
+          <div class="action-row" style="justify-content:flex-start">
+            <button id="av-save" class="btn-gold" type="button">Save Avatar</button>
+            <button id="av-delete" class="btn-ghost" type="button">Delete Photo</button>
+          </div>
+        </div>
+      </div>
+    `);
+    let draftUrl = av.dataUrl || '';
+    const syncPreview = () => {
+      const box = $('av-preview-box');
+      if (!box) return;
+      const stVal = $('av-style').value;
+      const hatVal = $('av-hat').value;
+      const prev = avatarCache;
+      avatarCache = Object.assign({}, prev, { dataUrl: draftUrl, style: stVal, hat: hatVal });
+      renderFrame(box, 'hub');
+      avatarCache = prev;
+    };
+    syncPreview();
+    $('av-style').onchange = syncPreview;
+    $('av-hat').onchange = syncPreview;
+    $('av-file-input').onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!/^image\/(png|jpe?g|webp|gif)$/i.test(file.type || '')) {
+        window.openModal('Invalid File', '<p>Please choose a PNG, JPG, WEBP, or GIF image.</p>');
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        window.openModal('File Too Large', '<p>Please choose an image smaller than 8 MB.</p>');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256; canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+          draftUrl = canvas.toDataURL('image/jpeg', 0.84);
+          syncPreview();
+        };
+        img.onerror = () => {
+          window.openModal('Image Error', '<p>Could not read that image. Try another photo.</p>');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    $('av-save').onclick = async () => {
+      await saveAvatarToDb({ dataUrl: draftUrl, style: $('av-style').value, hat: $('av-hat').value });
+      window.refreshAvatars();
+      closeModal();
+    };
+    $('av-delete').onclick = async () => {
+      await deleteAvatarFromDb();
+      draftUrl = '';
+      window.refreshAvatars();
+      closeModal();
+    };
+  };
+
+  const origRefresh = window.refreshDashboard;
+  window.refreshDashboard = function () {
+    if (origRefresh) origRefresh();
+    window.refreshAvatars();
+  };
+
+  async function initAvatar() {
+    if ($('btn-avatar')) $('btn-avatar').onclick = window.openAvatarModal;
+    if ($('btn-avatar-edit')) $('btn-avatar-edit').onclick = window.openAvatarModal;
+    avatarCache = await loadAvatarFromDb();
+    window.refreshAvatars();
   }
-});
+  // Event delegation fallback so Avatar buttons always work
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('#btn-avatar, #btn-avatar-edit') : null;
+    if (t && typeof window.openAvatarModal === 'function') {
+      e.preventDefault();
+      window.openAvatarModal();
+    }
+  });
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initAvatar);
+  } else {
+    initAvatar();
+  }
+
+})();
