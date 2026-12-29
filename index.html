@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akshara Quest — Word, Mythology & Blitz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand" id="home-btn" title="Back to Home">
+        <span class="brand-icon">✦</span>
+        <span class="brand-text">Akshara Quest</span>
+      </div>
+      <div class="top-controls">
+        <button class="pill-btn" id="lang-toggle" aria-label="Toggle Language">EN / తె</button>
+        <button class="pill-btn" id="sound-toggle" aria-label="Toggle Sound">🔊</button>
+        <div class="xp-badge">⭐ <span id="xp-count">0</span></div>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <!-- HOME HUB -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <h1 data-en="Play, Discover & Conquer" data-te="ఆడండి, తెలుసుకోండి & గెలవండి">Play, Discover & Conquer</h1>
+          <p data-en="Three focused brain & culture challenges for kids and adults." data-te="పిల్లలు మరియు పెద్దల కోసం మూడు అద్భుతమైన మేధస్సు & సంస్కృతి ఆటలు.">Three focused brain & culture challenges for kids and adults.</p>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card word" data-view="wordquest">
+            <div class="mode-icon">🔤</div>
+            <div class="mode-body">
+              <h2 data-en="Akshara Quest" data-te="అక్షర క్వెస్ట్">Akshara Quest</h2>
+              <p data-en="Build words from scrambled tiles with bilingual hints." data-te="ఇంగ్లీష్ & తెలుగు ఆధారాలతో పదాలను నిర్మించండి.">Build words from scrambled tiles with bilingual hints.</p>
+            </div>
+            <span class="mode-arrow">→</span>
+          </button>
+
+          <button class="mode-card myth" data-view="mythology">
+            <div class="mode-icon">📜</div>
+            <div class="mode-body">
+              <h2 data-en="Mythology Arena" data-te="పురాణ లోకం">Mythology Arena</h2>
+              <p data-en="Order epic timelines & match heroes to their relics." data-te="సంఘటనలను వరుసలో పెట్టండి & వీరుల ఆయుధాలను జతచేయండి.">Order epic timelines & match heroes to their relics.</p>
+            </div>
+            <span class="mode-arrow">→</span>
+          </button>
+
+          <button class="mode-card comp" data-view="competitive">
+            <div class="mode-icon">⚡</div>
+            <div class="mode-body">
+              <h2 data-en="Competitive Blitz" data-te="వేగవంతమైన పోటీ">Competitive Blitz</h2>
+              <p data-en="Beat the Boss HP bar with rapid True / False strikes." data-te="వేగంగా సత్యం / అసత్యం సమాధానాలతో బాస్‌ను ఓడించండి.">Beat the Boss HP bar with rapid True / False strikes.</p>
+            </div>
+            <span class="mode-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- WORDQUEST VIEW -->
+      <section id="view-wordquest" class="view">
+        <div class="view-header">
+          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <div class="stat-pill" id="wq-progress">1 / 6</div>
+        </div>
+        <div class="game-card">
+          <p class="hint-label" data-en="CLUE" data-te="ఆధారం">CLUE</p>
+          <h2 class="hint-text" id="wq-hint"></h2>
+          <div class="answer-slots" id="wq-slots"></div>
+          <div class="letter-pool" id="wq-pool"></div>
+          <div class="action-row">
+            <button class="secondary-btn" id="wq-clear" data-en="Clear" data-te="తొలగించు">Clear</button>
+            <button class="primary-btn" id="wq-next" style="display:none;" data-en="Next Word" data-te="తదుపరి పదం">Next Word</button>
+          </div>
+          <div class="feedback" id="wq-feedback"></div>
+        </div>
+      </section>
+
+      <!-- MYTHOLOGY VIEW -->
+      <section id="view-mythology" class="view">
+        <div class="view-header">
+          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <div class="tab-group">
+            <button class="tab-btn active" id="tab-timeline" data-en="Timeline" data-te="కాలక్రమం">Timeline</button>
+            <button class="tab-btn" id="tab-match" data-en="Match" data-te="జతపరచు">Match</button>
+          </div>
+        </div>
+
+        <div class="game-card" id="myth-timeline-panel">
+          <h2 id="tl-title"></h2>
+          <p class="sub-info" data-en="Tap events in the correct chronological order (1 → 4)." data-te="సంఘటనలను సరైన కాలక్రమంలో (1 → 4) తాకండి.">Tap events in the correct chronological order (1 → 4).</p>
+          <div class="timeline-list" id="tl-list"></div>
+          <div class="action-row">
+            <button class="secondary-btn" id="tl-reset" data-en="Reset" data-te="మళ్ళీ">Reset</button>
+            <button class="primary-btn" id="tl-switch" data-en="Next Epic" data-te="తదుపరి ఇతిహాసం">Next Epic</button>
+          </div>
+          <div class="feedback" id="tl-feedback"></div>
+        </div>
+
+        <div class="game-card" id="myth-match-panel" style="display:none;">
+          <h2 id="mt-title"></h2>
+          <p class="sub-info" data-en="Tap a hero on the left, then their relic on the right." data-te="ఎడమవైపు వీరుడిని, ఆపై కుడివైపు వారి ఆయుధాన్ని తాకండి.">Tap a hero on the left, then their relic on the right.</p>
+          <div class="match-grid">
+            <div class="match-col" id="mt-left"></div>
+            <div class="match-col" id="mt-right"></div>
+          </div>
+          <div class="action-row">
+            <button class="secondary-btn" id="mt-reset" data-en="Reset Board" data-te="మళ్ళీ ఆడు">Reset Board</button>
+          </div>
+          <div class="feedback" id="mt-feedback"></div>
+        </div>
+      </section>
+
+      <!-- COMPETITIVE BLITZ VIEW -->
+      <section id="view-competitive" class="view">
+        <div class="view-header">
+          <button class="back-btn" data-view="home">← <span data-en="Hub" data-te="హోమ్">Hub</span></button>
+          <div class="stat-pill">🔥 <span id="comp-combo">x1</span></div>
+        </div>
+        <div class="game-card">
+          <div class="boss-bar-wrap">
+            <div class="boss-label">
+              <span data-en="RIVAL BOSS HP" data-te="ప్రత్యర్థి బలం">RIVAL BOSS HP</span>
+              <span id="boss-hp-text">100%</span>
+            </div>
+            <div class="boss-bar-track">
+              <div class="boss-bar-fill" id="boss-hp-fill"></div>
+            </div>
+          </div>
+
+          <h2 class="blitz-statement" id="comp-statement"></h2>
+
+          <div class="blitz-actions">
+            <button class="blitz-btn false-btn" id="btn-false" data-en="✕ FALSE" data-te="✕ అసత్యం">✕ FALSE</button>
+            <button class="blitz-btn true-btn" id="btn-true" data-en="✓ TRUE" data-te="✓ సత్యం">✓ TRUE</button>
+          </div>
+
+          <div class="feedback" id="comp-feedback"></div>
+          <div class="action-row">
+            <button class="primary-btn" id="comp-restart" style="display:none;" data-en="Play Again" data-te="మళ్ళీ ఆడు">Play Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
