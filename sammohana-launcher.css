@@ -1,0 +1,139 @@
+/* Compact icon-first Sammohana launcher */
+.sam-launcher-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px clamp(12px, 3vw, 28px) 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sam-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sam-launcher-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--sam-text);
+  background: linear-gradient(180deg, rgba(19, 30, 54, 0.98), rgba(10, 17, 34, 0.98));
+  border: 1px solid rgba(160, 180, 220, 0.22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sam-launcher-tile:hover,
+.sam-launcher-tile:focus-visible {
+  transform: translateY(-4px);
+  outline: 2px solid var(--sam-cyan);
+  outline-offset: 2px;
+}
+
+.sam-launcher-art {
+  position: relative;
+  height: clamp(132px, 22vh, 210px);
+  overflow: hidden;
+  background: #0d172d;
+}
+
+.sam-launcher-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sam-launcher-art::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(8, 13, 29, 0.78));
+  pointer-events: none;
+}
+
+.sam-launcher-meta {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sam-launcher-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sam-launcher-title-row strong {
+  font: 800 clamp(1rem, 1.6vw, 1.25rem) "Outfit", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.sam-launcher-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--sam-muted);
+}
+
+.sam-launcher-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--sam-line);
+  background: rgba(12, 20, 40, 0.88);
+}
+
+.sam-launcher-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sam-launcher-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Full-screen game transition hook */
+.view.sam-entering {
+  animation: samViewIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes samViewIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 780px) {
+  .sam-launcher-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sam-launcher-art {
+    height: clamp(98px, 15vh, 132px);
+  }
+  .sam-launcher-meta {
+    padding: 9px 12px 11px;
+  }
+}

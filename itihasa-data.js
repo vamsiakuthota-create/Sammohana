@@ -1,0 +1,220 @@
+(function () {
+  'use strict';
+
+  const CHAPTERS = {
+    ram: [
+      { id: 'mithila', order: 1, title: { en: 'Mithila', te: 'మిథిల' }, art: 'assets/art/it-mithila.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'ayodhya', order: 2, title: { en: 'Ayodhya', te: 'అయోధ్య' }, art: 'assets/art/it-ayodhya.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'dandakaranya', order: 3, title: { en: 'Dandakaranya', te: 'దండకారణ్యం' }, art: 'assets/art/it-dandakaranya.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'panchavati', order: 4, title: { en: 'Panchavati', te: 'పంచవటి' }, art: 'assets/art/it-panchavati.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'kishkindha', order: 5, title: { en: 'Kishkindha', te: 'కిష్కింధ' }, art: 'assets/art/it-kishkindha.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'ashoka-vatika', order: 6, title: { en: 'Ashoka Vatika', te: 'అశోకవనం' }, art: 'assets/art/it-ashoka.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'lanka', order: 7, title: { en: 'Lanka', te: 'లంక' }, art: 'assets/art/it-lanka.webp', fallback: 'itihasa-yatra-hero.svg' }
+    ],
+    maha: [
+      { id: 'hastinapura', order: 1, title: { en: 'Hastinapura', te: 'హస్తినాపురం' }, art: 'assets/art/it-hastinapura.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'indraprastha', order: 2, title: { en: 'Indraprastha', te: 'ఇంద్రప్రస్థం' }, art: 'assets/art/it-indraprastha.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'dyuta-sabha', order: 3, title: { en: 'Royal Sabha', te: 'రాజసభ' }, art: 'assets/art/it-sabha.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'vanaparva', order: 4, title: { en: 'Forest Exile', te: 'వనపర్వం' }, art: 'assets/art/it-vanaparva.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'virata', order: 5, title: { en: 'Matsya & Diplomacy', te: 'మత్స్య & సంధి' }, art: 'assets/art/it-virata.webp', fallback: 'itihasa-yatra-hero.svg' },
+      { id: 'kurukshetra', order: 6, title: { en: 'Kurukshetra', te: 'కురుక్షేత్రం' }, art: 'assets/art/it-kurukshetra.webp', fallback: 'itihasa-yatra-hero.svg' }
+    ]
+  };
+
+  const EPICS = [
+    {
+      id: 'ram',
+      targetCount: 25,
+      glyph: '🏹',
+      title: { en: 'Ramayana', te: 'రామాయణం' },
+      desc: {
+        en: 'Follow Rama, Sita and Hanuman through Mithila, forests, kingdoms and Lanka.',
+        te: 'మిథిల, అరణ్యాలు, రాజ్యాలు మరియు లంక వరకు రామసీతహనుమంతుల యాత్ర.'
+      },
+      missions: [
+        {
+          contentId: 'iy-ram-01-timeline',
+          id: 'ram-order',
+          chapter: 'mithila',
+          category: 'Timeline Challenge',
+          type: 'timeline',
+          icon: '⌛',
+          art: 'assets/art/it-mithila.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'The Forest Trail', te: 'అరణ్య మార్గం' },
+          desc: { en: 'Arrange four familiar episodes from the journey.', te: 'యాత్రలోని నాలుగు ప్రసిద్ధ ఘట్టాలను క్రమంలో అమర్చండి.' },
+          hint: { en: 'Start with Mithila, then exile, then Lanka and Ashoka Vatika.', te: 'ముందు మిథిల, తర్వాత వనవాసం, లంక, అశోకవనం.' },
+          explanation: { en: 'Most retellings place the Mithila alliance before exile and Hanuman’s search in Ashoka Vatika.', te: 'చాలా సంప్రదాయాలలో వివాహం తర్వాత వనవాసం, ఆపై అశోకవన అన్వేషణ వస్తాయి.' },
+          traditionNote: { en: 'Episode ordering can vary in regional folk ballads.', te: 'ప్రాంతీయ జానపద కథలలో ఘట్టాల క్రమంలో చిన్న మార్పులు ఉండవచ్చు.' },
+          events: [
+            { id: 1, en: 'Rama and Sita’s wedding at Mithila', te: 'మిథిలలో రామసీతల వివాహం' },
+            { id: 2, en: 'Rama, Sita and Lakshmana begin their forest exile', te: 'రాముడు, సీత, లక్ష్మణుడు వనవాసానికి బయలుదేరడం' },
+            { id: 3, en: 'Sita is taken to Lanka by Ravana', te: 'రావణుడు సీతను లంకకు తీసుకెళ్లడం' },
+            { id: 4, en: 'Hanuman finds Sita in Ashoka Vatika', te: 'అశోకవనంలో హనుమంతుడు సీతను కనుగొనడం' }
+          ]
+        },
+        {
+          contentId: 'iy-ram-02-match',
+          id: 'ram-match',
+          chapter: 'kishkindha',
+          category: 'Character Matching',
+          type: 'match',
+          icon: '🪷',
+          art: 'assets/art/it-kishkindha.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Symbols of the Epic', te: 'ఇతిహాసంలోని చిహ్నాలు' },
+          desc: { en: 'Connect each character with a well-known association.', te: 'ప్రతి పాత్రను దానికి ప్రసిద్ధమైన అనుబంధంతో జతపరచండి.' },
+          hint: { en: 'Pair bows, medicine hills and sanctuaries with their figures.', te: 'ధనుస్సులు, సంజీవని, వనాలను సరైన పాత్రలతో కలపండి.' },
+          explanation: { en: 'Each emblem anchors a pivotal arc in the Ramayana.', te: 'ప్రతి గుర్తు రామాయణంలోని ముఖ్య ఘట్టాన్ని సూచిస్తుంది.' },
+          traditionNote: { en: 'Secondary epithets differ across Sanskrit and Telugu kavyas.', te: 'సంస్కృత, తెలుగు కావ్యాలలో బిరుదులు మారవచ్చు.' },
+          pairs: [
+            { a: { en: 'Rama', te: 'రాముడు' }, b: { en: 'Kodanda bow', te: 'కోదండం' } },
+            { a: { en: 'Hanuman', te: 'హనుమంతుడు' }, b: { en: 'Sanjeevani episode', te: 'సంజీవని ఘట్టం' } },
+            { a: { en: 'Sita', te: 'సీత' }, b: { en: 'Ashoka Vatika', te: 'అశోకవనం' } },
+            { a: { en: 'Lakshmana', te: 'లక్ష్మణుడు' }, b: { en: 'Rama’s devoted brother', te: 'రాముని అనుజుడు' } }
+          ]
+        },
+        {
+          contentId: 'iy-ram-03-discover',
+          id: 'ram-find',
+          chapter: 'ashoka-vatika',
+          category: 'Hidden Clue Discovery',
+          type: 'discover',
+          icon: '🔍',
+          art: 'assets/art/it-ashoka.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'The Ashoka Vatika Clues', te: 'అశోకవనంలోని ఆధారాలు' },
+          desc: { en: 'Search the garden for three story clues.', te: 'తోటలో మూడు కథా ఆధారాలను వెతకండి.' },
+          hint: { en: 'Check the grove, the token, and the reassurance.', te: 'చెట్టు, గుర్తు, సందేశాన్ని పరిశీలించండి.' },
+          explanation: { en: 'The signet ring and message establish trust before the crossing to Lanka.', te: 'ముద్రిక మరియు సందేశం నమ్మకాన్ని నిలబెడతాయి.' },
+          traditionNote: { en: 'Exact tokens vary slightly in later adaptations.', te: 'అనంతర గాథలలో గుర్తుల వివరాలు కొద్దిగా మారతాయి.' },
+          clues: [
+            { id: 'ring', en: 'Rama’s ring', te: 'రాముని ఉంగరం', hint: { en: 'A small token carried by Hanuman.', te: 'హనుమంతుడు తీసుకువచ్చిన చిన్న గుర్తు.' } },
+            { id: 'tree', en: 'The Ashoka tree', te: 'అశోక వృక్షం', hint: { en: 'A place associated with Sita in Lanka.', te: 'లంకలో సీతతో అనుబంధం ఉన్న ప్రదేశం.' } },
+            { id: 'message', en: 'A message of hope', te: 'ఆశను నింపిన సందేశం', hint: { en: 'Hanuman reassures Sita that Rama is searching for her.', te: 'రాముడు తన కోసం వెతుకుతున్నాడని హనుమంతుడు సీతకు ధైర్యం చెబుతాడు.' } }
+          ]
+        },
+        {
+          contentId: 'iy-ram-04-wisdom',
+          id: 'ram-wisdom-kaikeyi',
+          chapter: 'ayodhya',
+          category: 'Wisdom Quest',
+          type: 'wisdom',
+          icon: '🪔',
+          art: 'assets/art/it-ayodhya.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Vow at Ayodhya', te: 'అయోధ్యలో ప్రతిజ్ఞ' },
+          desc: { en: 'Weigh duty, family bonds, and restraint during the exile turn.', te: 'వనవాస మలుపులో ధర్మం, అనుబంధం, సంయమనాన్ని పరిశీలించండి.' },
+          hint: { en: 'Consider why Rama chose to honour his father’s word without rancour.', te: 'రాముడు కోపం లేకుండా తండ్రి మాటను ఎందుకు నిలబెట్టాడో ఆలోచించండి.' },
+          explanation: { en: 'Keeping pledges while refusing bitterness is a recurring dharma motif in Ayodhya Kanda.', te: 'ద్వేషం లేకుండా మాట నిలబెట్టుకోవడం అయోధ్యాకాండలోని ప్రధాన అంశం.' },
+          traditionNote: { en: 'Interpretations of Dasharatha’s boons are debated across commentaries.', te: 'వ్యాఖ్యానాలలో దశరథుని వరాలపై భిన్న విశ్లేషణలు ఉన్నాయి.' },
+          prompt: { en: 'When exile is announced, what response best reflects Rama’s character in the epic?', te: 'వనవాసం ప్రకటించినప్పుడు ఇతిహాసంలో రాముని స్వభావానికి తగిన స్పందన ఏది?' },
+          options: [
+            { en: 'Accept the vow calmly and protect elders from dishonour', te: 'ప్రతిజ్ఞను ప్రశాంతంగా స్వీకరించి పెద్దల గౌరవాన్ని కాపాడటం' },
+            { en: 'Seize the throne by force before the court disperses', te: 'సభ ముగిసేలోపు బలవంతంగా సింహాసనాన్ని దక్కించుకోవడం' },
+            { en: 'Renounce all responsibilities and abandon allies', te: 'బాధ్యతలను వదిలేసి మిత్రులను విడిచిపెట్టడం' }
+          ],
+          answerIndex: 0
+        }
+      ]
+    },
+    {
+      id: 'maha',
+      targetCount: 25,
+      glyph: '🛕',
+      title: { en: 'Mahabharata', te: 'మహాభారతం' },
+      desc: {
+        en: 'Explore the Pandavas, Krishna, sabha trials and the Kurukshetra councils.',
+        te: 'పాండవులు, శ్రీకృష్ణుడు, సభా ఘట్టాలు మరియు కురుక్షేత్ర కథలను అన్వేషించండి.'
+      },
+      missions: [
+        {
+          contentId: 'iy-maha-01-timeline',
+          id: 'maha-order',
+          chapter: 'hastinapura',
+          category: 'Timeline Challenge',
+          type: 'timeline',
+          icon: '📜',
+          art: 'assets/art/it-hastinapura.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'The Road to Kurukshetra', te: 'కురుక్షేత్రానికి దారి' },
+          desc: { en: 'Arrange selected events in a commonly told sequence.', te: 'సాధారణంగా చెప్పబడే ఘట్టాలను క్రమంలో అమర్చండి.' },
+          hint: { en: 'Swayamvara precedes the dice hall and exile.', te: 'స్వయంవరం తర్వాత జూదక్రీడ, వనవాసం వస్తాయి.' },
+          explanation: { en: 'Escalating court conflicts precede the Gita counsel at Kurukshetra.', te: 'సభా వివాదాల అనంతరం కురుక్షేత్రంలో గీతోపదేశం జరుగుతుంది.' },
+          traditionNote: { en: 'Parva interpolations vary between critical and regional editions.', te: 'పర్వాల వివరాలలో ప్రాంతీయ ప్రతుల మధ్య భేదాలు ఉన్నాయి.' },
+          events: [
+            { id: 1, en: 'Draupadi’s swayamvara', te: 'ద్రౌపది స్వయంవరం' },
+            { id: 2, en: 'The game of dice at Hastinapura', te: 'హస్తినాపురంలో జూదక్రీడ' },
+            { id: 3, en: 'The Pandavas’ period of exile', te: 'పాండవుల అరణ్యవాసం' },
+            { id: 4, en: 'Krishna’s counsel to Arjuna on the battlefield', te: 'యుద్ధభూమిలో అర్జునునికి శ్రీకృష్ణుని ఉపదేశం' }
+          ]
+        },
+        {
+          contentId: 'iy-maha-02-match',
+          id: 'maha-match',
+          chapter: 'indraprastha',
+          category: 'Character Matching',
+          type: 'match',
+          icon: '⚔️',
+          art: 'assets/art/it-indraprastha.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Heroes & Their Marks', te: 'వీరులు మరియు వారి గుర్తులు' },
+          desc: { en: 'Match each figure to a familiar association.', te: 'ప్రతి పాత్రను దాని ప్రసిద్ధ అనుబంధంతో జతపరచండి.' },
+          hint: { en: 'Link Gandiva, strength, discourse and titles.', te: 'గాండీవం, బలం, ఉపదేశం, బిరుదులను జత చేయండి.' },
+          explanation: { en: 'Distinct weapons and epithets identify major epic figures.', te: 'ఆయుధాలు, బిరుదులు ముఖ్య పాత్రలను గుర్తిస్తాయి.' },
+          traditionNote: { en: 'Additional names appear in regional Telugu Mahabharatamu.', te: 'తెలుగు మహాభారతంలో అదనపు ప్రస్తావనలు కనిపిస్తాయి.' },
+          pairs: [
+            { a: { en: 'Arjuna', te: 'అర్జునుడు' }, b: { en: 'Gandiva bow', te: 'గాండీవం' } },
+            { a: { en: 'Bhima', te: 'భీముడు' }, b: { en: 'Great strength', te: 'అపార బలం' } },
+            { a: { en: 'Krishna', te: 'శ్రీకృష్ణుడు' }, b: { en: 'Bhagavad Gita discourse', te: 'భగవద్గీత ఉపదేశం' } },
+            { a: { en: 'Draupadi', te: 'ద్రౌపది' }, b: { en: 'Panchali', te: 'పాంచాలి' } }
+          ]
+        },
+        {
+          contentId: 'iy-maha-03-discover',
+          id: 'maha-find',
+          chapter: 'kurukshetra',
+          category: 'Hidden Clue Discovery',
+          type: 'discover',
+          icon: '🧭',
+          art: 'assets/art/it-kurukshetra.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'The Chariot of Wisdom', te: 'జ్ఞాన రథం' },
+          desc: { en: 'Find three objects connected with the battlefield dialogue.', te: 'యుద్ధభూమి ఉపదేశంతో సంబంధం ఉన్న మూడు వస్తువులను కనుగొనండి.' },
+          hint: { en: 'Look for the conch, the reins and the bow.', te: 'శంఖం, పగ్గాలు, ధనుస్సును కనుగొనండి.' },
+          explanation: { en: 'These motifs frame the pause between armies before action resumes.', te: 'యుద్ధానికి ముందు విరామ ఘట్టాన్ని ఈ గుర్తులు సూచిస్తాయి.' },
+          traditionNote: { en: 'Conch names are catalogued in Bhishma Parva.', te: 'భీష్మ పర్వంలో శంఖాల పేర్లు పేర్కొనబడ్డాయి.' },
+          clues: [
+            { id: 'conch', en: 'A conch shell', te: 'శంఖం', hint: { en: 'A ceremonial sound that signals the beginning.', te: 'ప్రారంభాన్ని సూచించే పవిత్ర ధ్వని.' } },
+            { id: 'reins', en: 'The chariot reins', te: 'రథ పగ్గాలు', hint: { en: 'Krishna guides the chariot.', te: 'శ్రీకృష్ణుడు రథాన్ని నడిపిస్తాడు.' } },
+            { id: 'bow', en: 'The Gandiva bow', te: 'గాండీవ ధనుస్సు', hint: { en: 'Arjuna’s famed bow.', te: 'అర్జునుని ప్రసిద్ధ ధనుస్సు.' } }
+          ]
+        },
+        {
+          contentId: 'iy-maha-04-mystery',
+          id: 'maha-yaksha-riddle',
+          chapter: 'vanaparva',
+          category: 'Solve the Mystery',
+          type: 'wisdom',
+          icon: '🗝️',
+          art: 'assets/art/it-vanaparva.webp',
+          fallback: 'itihasa-yatra-hero.svg',
+          title: { en: 'Poolside Inquiry', te: 'సరోవర ప్రశ్న' },
+          desc: { en: 'Answer a classic reflection drawn from the forest dialogues.', te: 'అరణ్య సంభాషణల ఆధారంగా సరైన ఆలోచనను ఎంచుకోండి.' },
+          hint: { en: 'Think of what endures when wealth and terrain change.', te: 'సంపద, పరిస్థితులు మారినా నిలిచేది ఏదో ఆలోచించండి.' },
+          explanation: { en: 'In Vanaparva dialogues, discernment and conduct outweigh fleeting possessions.', te: 'వనపర్వ సంవాదాలలో వివేకం, నడవడిక తాత్కాలిక సంపద కంటే మిన్న.' },
+          traditionNote: { en: 'Retold in both Sanskrit and Telugu Yaksha Prashna episodes.', te: 'సంస్కృత, తెలుగు యక్ష ప్రశ్న ఘట్టాలలో కనిపిస్తుంది.' },
+          prompt: { en: 'What quality helps a leader stay steady across both victory and exile?', te: 'విజయంలోనైనా, వనవాసంలోనైనా నాయకుడిని స్థిరంగా నిలిపే గుణం ఏది?' },
+          options: [
+            { en: 'Equanimity and adherence to truth', te: 'సమత్వం మరియు సత్యనిష్ఠ' },
+            { en: 'Impulsive retaliation', te: 'తక్షణ ప్రతీకారం' },
+            { en: 'Ignoring counsel from peers', te: 'సహచరుల సలహాలను విస్మరించడం' }
+          ],
+          answerIndex: 0
+        }
+      ]
+    }
+  ];
+
+  window.ITIHASA_DATA = { CHAPTERS, EPICS };
+})();
