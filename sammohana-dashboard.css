@@ -1,0 +1,21 @@
+/* SAMMOHANA compact mobile game launcher */
+#view-dashboard{min-height:100svh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+#view-dashboard .sam-topbar{flex:0 0 auto;padding:max(16px,env(safe-area-inset-top)) 20px 12px;min-height:82px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(148,163,184,.12)}
+#view-dashboard .sam-brand{margin:0 auto}
+#view-dashboard .sam-stats{display:none!important}
+#view-dashboard .sam-dashboard{flex:1 1 auto;width:100%;max-width:900px;min-height:0;margin:0 auto;padding:clamp(18px,5vh,42px) 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden}
+#view-dashboard .sam-welcome,#view-dashboard .sam-section-head,#view-dashboard .sam-daily-strip,#view-dashboard .sam-footer{display:none!important}
+#view-dashboard .sam-game-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(8px,2.2vw,18px);margin:0}
+#view-dashboard .sam-game-card{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:clamp(15px,3vw,25px);border:1px solid rgba(190,210,255,.24);background:linear-gradient(155deg,rgba(24,39,72,.96),rgba(9,15,31,.98));box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
+#view-dashboard .sam-card-art{position:relative;height:clamp(108px,20vh,190px);min-height:0;overflow:hidden;border-radius:0}
+#view-dashboard .sam-card-art img{display:block;width:100%;height:100%;object-fit:cover}
+#view-dashboard .sam-card-index{top:8px;left:8px;right:8px;font-size:clamp(8px,1.7vw,11px);letter-spacing:.07em}
+#view-dashboard .sam-art-orb{width:clamp(30px,7vw,46px);height:clamp(30px,7vw,46px);right:8px;bottom:8px;font-size:clamp(12px,3vw,18px)}
+#view-dashboard .sam-card-content{flex:1;padding:10px 9px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#view-dashboard .sam-card-label,#view-dashboard .sam-card-content p,#view-dashboard .sam-card-progress,#view-dashboard .sam-card-content>.progress-track,#view-dashboard .sam-card-foot .chip{display:none!important}
+#view-dashboard .sam-card-content h3{margin:0;font-size:clamp(12px,2.8vw,19px);line-height:1.15;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#view-dashboard .sam-card-foot{display:block;margin:0}
+#view-dashboard .sam-play-btn{width:100%;min-height:36px;padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;font-size:clamp(10px,2.3vw,13px);line-height:1.1;white-space:nowrap}
+#view-dashboard .sam-play-btn span{display:none}
+@media(min-width:700px){#view-dashboard .sam-dashboard{gap:28px}#view-dashboard .sam-game-grid{gap:22px}#view-dashboard .sam-card-art{height:min(30vh,250px)}#view-dashboard .sam-card-content{padding:16px}#view-dashboard .sam-play-btn{min-height:44px;font-size:14px}}
+@media(max-width:360px){#view-dashboard .sam-dashboard{padding-left:10px;padding-right:10px}#view-dashboard .sam-game-grid{gap:7px}#view-dashboard .sam-card-content{padding:8px 6px}#view-dashboard .sam-play-btn{font-size:9px}}
