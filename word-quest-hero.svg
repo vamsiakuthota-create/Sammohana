@@ -1,24 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071d3b"/><stop offset=".52" stop-color="#174d88"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
- <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fef3c7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="900" height="520" rx="38" fill="url(#bg)"/>
-<circle cx="730" cy="90" r="160" fill="#a78bfa" opacity=".18"/><circle cx="170" cy="450" r="220" fill="#22d3ee" opacity=".13"/>
-<path d="M0 410 Q170 300 330 410 T650 390 T900 420 V520 H0Z" fill="#07152f" opacity=".6"/>
-<g filter="url(#glow)" transform="rotate(-9 260 250)">
- <rect x="120" y="120" width="175" height="175" rx="30" fill="#0b2949" stroke="#67e8f9" stroke-width="7"/>
- <text x="207" y="245" font-family="Arial,sans-serif" font-size="115" font-weight="900" text-anchor="middle" fill="#e0f2fe">A</text>
-</g>
-<g filter="url(#glow)" transform="rotate(8 450 240)">
- <rect x="360" y="95" width="190" height="190" rx="32" fill="#312e81" stroke="#c4b5fd" stroke-width="7"/>
- <text x="455" y="225" font-family="Arial,sans-serif" font-size="112" font-weight="900" text-anchor="middle" fill="#f5f3ff">Q</text>
-</g>
-<g transform="rotate(12 650 315)">
- <rect x="590" y="245" width="150" height="150" rx="28" fill="#713f12" stroke="#fcd34d" stroke-width="7"/>
- <text x="665" y="350" font-family="Arial,sans-serif" font-size="94" font-weight="900" text-anchor="middle" fill="#fef3c7">?</text>
-</g>
-<g fill="#fef08a"><path d="M700 160l9 22 22 9-22 9-9 22-9-22-22-9 22-9z"/><path d="M300 350l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
-<g fill="#fff" opacity=".7"><circle cx="90" cy="100" r="4"/><circle cx="820" cy="330" r="5"/><circle cx="550" cy="55" r="3"/><circle cx="370" cy="450" r="4"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+<defs><linearGradient id="c" x2="0" y2="1"><stop stop-color="#7ff4ff"/><stop offset=".25" stop-color="#1b91d1"/><stop offset="1" stop-color="#061735"/></linearGradient><linearGradient id="g" x2="0" y2="1"><stop stop-color="#eaffff"/><stop offset="1" stop-color="#46c9ed"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="16"/></filter></defs>
+<ellipse cx="300" cy="450" rx="230" ry="390" fill="#22cfff" opacity=".2" filter="url(#b)"/>
+<path d="M90 820V300Q90 65 300 45Q510 65 510 300V820Z" fill="url(#c)" stroke="#83f5ff" stroke-width="18"/>
+<path d="M120 810V305Q120 95 300 78Q480 95 480 305V810" fill="none" stroke="#d5ffff" stroke-opacity=".45" stroke-width="5"/>
+<g fill="#c5fbff" opacity=".9"><path d="m150 250 150-100 150 100-150-45z"/><circle cx="170" cy="350" r="8"/><circle cx="430" cy="390" r="6"/><circle cx="215" cy="500" r="5"/><circle cx="390" cy="570" r="8"/></g>
+<g transform="translate(300 465)"><circle r="150" fill="#0a2558" stroke="#83f5ff" stroke-width="12"/><circle r="128" fill="none" stroke="#d7ffff" stroke-opacity=".5" stroke-width="4"/><text y="76" text-anchor="middle" font-family="Georgia,serif" font-size="245" font-weight="bold" fill="url(#g)" stroke="#eaffff" stroke-width="3">Q</text></g>
+<g fill="#fff3b7"><path d="m300 80 12 34 34 12-34 12-12 34-12-34-34-12 34-12z"/><path d="m130 620 8 22 22 8-22 8-8 22-8-22-22-8 22-8z"/></g>
 </svg>

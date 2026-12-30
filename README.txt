@@ -1,18 +1,17 @@
-SAMMOHANA ROYAL ARCADE DASHBOARD UPDATE
+SAMMOHANA dashboard update
 
-This package contains the updated dashboard integration files:
-- index.html (provided as sammohana-royal-index.html)
-- sammohana-royal-arcade.css
-- sammohana-royal-courtyard.svg
+Upload/replace these five files in the ROOT of your existing Sammohana GitHub repository:
+1. sammohana-royal-arcade.css
+2. sammohana-royal-courtyard.svg
+3. word-quest-hero.svg
+4. itihasa-yatra-hero.svg
+5. mindsprint-hero.svg
 
-UPLOAD
-1. Extract the ZIP.
-2. Upload all three files to the ROOT of the existing Sammohana GitHub repository.
-3. Rename sammohana-royal-index.html to index.html and replace the existing root index.html.
-4. Keep the CSS and SVG filenames exactly as provided.
-5. Do NOT delete or replace styles.css, sammohana.css, app.js, word-quest.js, word-quest-data.js, itihasa-yatra.js, mindsprint.js, or other game assets.
-6. Commit the changes and refresh the GitHub Pages site. If the old view remains, hard-refresh or clear the browser cache.
+Keep index.html and all JavaScript files unchanged. Your index.html already loads
+sammohana-royal-arcade.css and references the four SVG assets by these names.
+This refresh changes the dashboard presentation/art only; it does not change game
+logic, launch button IDs, or saved-progress keys.
 
-The new index loads the new royal arcade stylesheet after the existing stylesheets. Existing game view markup, game launch button IDs, script references, and progress-related application code are retained. The new bottom lobby shortcuts forward to the existing app controls: Daily Quest -> daily challenge, Leaderboard -> achievements, Rewards -> daily reward, Progress -> profile/progress, Settings -> settings.
-
-This is a visual dashboard update, not a backend or gameplay update. The reference image is used as the design target; the courtyard SVG is original supporting artwork. Verify the live site on mobile after upload.
+After committing, open the site with a cache-busting query, for example:
+https://vamsiakuthota-create.github.io/Sammohana/?refresh=royal2
+If the browser still shows old assets, clear the site cache or open in a private tab.
