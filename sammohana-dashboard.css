@@ -1,273 +1,274 @@
-/* SAMMOHANA — ROYAL ARCADE ARENA DASHBOARD
-   Replace the complete contents of sammohana-dashboard.css.
-   Built around the existing HTML, game artwork, IDs and launch handlers.
-   No game scripts, saved progress or game content are changed. */
+/* SAMMOHANA — EPIC ARCADE DASHBOARD
+   Complete replacement for sammohana-dashboard.css.
+   Uses the existing index.html structure, image assets, IDs and game launch buttons.
+   No gameplay JavaScript or saved-progress logic is changed. */
 
-#view-dashboard:not(.active){display:none!important}
 #view-dashboard.active{
+  --arcade-ink:#090f25;
+  --arcade-gold:#f3c66f;
+  --arcade-cyan:#64e5f4;
+  --arcade-violet:#b89aff;
   display:flex!important;flex-direction:column;position:relative;isolation:isolate;
-  width:100%;height:100svh;height:100dvh;min-height:620px;overflow:hidden;
-  color:#fff8e8;
+  min-height:100svh;min-height:100dvh;overflow-x:hidden;
+  color:#fff8e9;
   background:
-    radial-gradient(ellipse at 50% 38%,rgba(49,107,177,.35),transparent 43%),
-    radial-gradient(ellipse at 8% 70%,rgba(203,126,39,.2),transparent 32%),
-    radial-gradient(ellipse at 92% 68%,rgba(113,62,192,.22),transparent 34%),
-    linear-gradient(180deg,#080d25 0%,#111b3b 48%,#080d20 100%);
+    radial-gradient(ellipse at 50% 35%,rgba(37,102,157,.32),transparent 48%),
+    radial-gradient(ellipse at 12% 80%,rgba(181,103,39,.18),transparent 34%),
+    radial-gradient(ellipse at 90% 76%,rgba(104,69,178,.2),transparent 35%),
+    linear-gradient(180deg,#080e23 0%,#111b37 55%,#080d20 100%);
 }
 #view-dashboard.active:before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.4;
-  background:
-    radial-gradient(2px 2px at 8% 20%,#ffe8ad 98%,transparent),
-    radial-gradient(2px 2px at 89% 24%,#b8e9ff 98%,transparent),
-    radial-gradient(1px 1px at 22% 49%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 77% 58%,#f8d38b 98%,transparent),
-    radial-gradient(1px 1px at 43% 12%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 95% 84%,#c9aaff 98%,transparent);
-}
-#view-dashboard.active:after{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  left:-10%;right:-10%;bottom:7%;height:22%;
-  background:radial-gradient(ellipse,rgba(241,177,73,.16),transparent 68%);
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;
+  background-image:
+    radial-gradient(circle at 8% 17%,#f9d88e 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 20%,#9deeff 0 1px,transparent 2px),
+    radial-gradient(circle at 19% 74%,#f9d88e 0 1px,transparent 2px),
+    radial-gradient(circle at 83% 67%,#c8a8ff 0 2px,transparent 3px),
+    radial-gradient(circle at 58% 11%,#fff 0 1px,transparent 2px);
 }
 
-/* Ornate title bar and compact traditional arcade HUD. */
+/* Header: compact player HUD, not a tall website masthead. */
 #view-dashboard .sam-topbar{
-  flex:0 0 auto;min-height:94px;padding:12px clamp(12px,3vw,30px);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:linear-gradient(180deg,rgba(5,9,25,.94),rgba(8,13,32,.76))!important;
-  border:0!important;border-bottom:1px solid rgba(238,190,105,.3)!important;
-  box-shadow:0 8px 30px rgba(0,0,0,.25)!important;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  position:relative;top:auto;z-index:5;flex:0 0 auto;
+  min-height:82px;padding:10px clamp(12px,3vw,34px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(180deg,rgba(5,9,24,.97),rgba(9,16,36,.9))!important;
+  border:0!important;border-bottom:1px solid rgba(239,193,106,.35)!important;
+  box-shadow:0 9px 28px rgba(0,0,0,.3)!important;
+  backdrop-filter:blur(14px);
 }
-#view-dashboard .sam-brand{margin:0;gap:10px;flex:0 0 auto}
+#view-dashboard .sam-brand{display:flex;align-items:center;gap:10px;margin:0;flex:0 0 auto}
 #view-dashboard .sam-mark{
-  width:47px;height:47px;border-radius:15px;
-  border:1px solid rgba(255,211,125,.72);
-  background:linear-gradient(145deg,#52331d,#172b58 65%,#38215c);
-  color:#ffe09a;font-size:25px;
-  box-shadow:0 0 22px rgba(242,177,70,.22),inset 0 0 12px rgba(255,219,148,.14);
+  width:43px;height:43px;border-radius:13px;display:grid;place-items:center;
+  color:#ffe39a;font-size:24px;
+  background:linear-gradient(145deg,#70431f,#1a315b 65%,#39245f);
+  border:1px solid rgba(255,218,145,.75);
+  box-shadow:0 0 22px rgba(239,179,83,.22),inset 0 0 12px rgba(255,228,172,.12);
 }
 #view-dashboard .sam-brand h1{
-  font:800 clamp(17px,3vw,24px) "Outfit",sans-serif;
-  letter-spacing:.14em;color:#fff0c8;
-  text-shadow:0 2px 16px rgba(239,177,72,.28);
+  margin:0;color:#fff0c9;font:800 clamp(16px,2.5vw,23px)/1 "Outfit",sans-serif;
+  letter-spacing:.13em;text-shadow:0 2px 14px rgba(240,183,92,.2);
 }
-#view-dashboard .brand-sub{font-size:8px;letter-spacing:.16em;color:#d4c4a4}
-#view-dashboard .sam-brand .brand-sub i{color:#ffc85e}
-#view-dashboard .sam-stats{
-  display:flex!important;align-items:center;justify-content:flex-end;
-  flex-wrap:wrap;gap:5px;max-width:58%;
-}
+#view-dashboard .sam-brand .brand-sub{display:block;margin-top:6px;color:#c6b995;font-size:8px;letter-spacing:.15em}
+#view-dashboard .sam-brand .brand-sub i{font-style:normal;color:#ffce70}
+#view-dashboard .sam-stats{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;max-width:65%}
 #view-dashboard .sam-stats .pill{
-  padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800;
-  background:rgba(11,20,44,.82);border:1px solid rgba(239,196,119,.28);
-  color:#ffe8b5;box-shadow:inset 0 1px rgba(255,255,255,.08);
+  padding:6px 9px;border-radius:9px;background:linear-gradient(180deg,#182747,#0c1730);
+  border:1px solid rgba(239,198,123,.36);color:#ffe9bd;font-size:10px;font-weight:900;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 3px 9px rgba(0,0,0,.2);
 }
 #view-dashboard .sam-stats button{
-  min-height:30px;padding:6px 9px;border-radius:9px;font-size:9px;
-  background:linear-gradient(180deg,rgba(75,52,34,.9),rgba(35,29,43,.95));
-  border:1px solid rgba(236,190,108,.38);color:#ffe3ad;
+  min-height:29px;padding:6px 9px;border-radius:9px;font-size:9px;
+  color:#ffe6b4;background:linear-gradient(180deg,#69421f,#2c2030);
+  border:1px solid rgba(240,194,112,.48);
 }
-#view-dashboard .sam-stats #btn-avatar,
-#view-dashboard .sam-stats #btn-help{display:none!important}
+#view-dashboard .sam-stats #btn-avatar,#view-dashboard .sam-stats #btn-help{display:none!important}
 
-/* One-screen arcade stage. Hide the web-page introduction, keep daily challenge. */
+/* Remove the long intro: this is a game selection screen. */
 #view-dashboard .sam-dashboard{
-  flex:1 1 auto;min-height:0;width:100%;max-width:1100px;margin:0 auto;
-  padding:clamp(8px,1.8vh,18px) clamp(10px,3vw,28px) max(8px,env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;align-items:stretch;justify-content:center;overflow:hidden;
+  width:100%;max-width:1180px;margin:0 auto;flex:1 1 auto;min-height:0;
+  padding:clamp(12px,2.2vh,24px) clamp(12px,3vw,30px) max(12px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,22px);
+  overflow:visible;
 }
 #view-dashboard .sam-welcome,#view-dashboard .sam-section-head{display:none!important}
-#view-dashboard .sam-daily-strip{
-  order:2;flex:0 0 auto;margin:clamp(8px,1.5vh,14px) 0 0;padding:9px 13px;
-  border:1px solid rgba(244,195,104,.32);border-radius:13px;
-  background:linear-gradient(100deg,rgba(87,48,25,.72),rgba(19,29,59,.92));
-  box-shadow:0 8px 24px rgba(0,0,0,.2);
-}
-#view-dashboard .sam-daily-strip .daily-icon{
-  width:30px;height:30px;border-radius:9px;background:rgba(255,197,92,.16);
-  color:#ffdb91;font-size:18px;
-}
-#view-dashboard .sam-daily-strip b{font-size:10px;color:#ffedc9}
-#view-dashboard .sam-daily-strip span{font-size:9px;color:#c3b69e}
-#view-dashboard .sam-daily-strip button{
-  padding:8px 10px;border-radius:9px;font-size:9px;
-  background:linear-gradient(100deg,#a96727,#edc36d);color:#25182a;border:0;
-}
 #view-dashboard .sam-footer{display:none!important}
 
-/* Three royal game gates: a featured center gate and two side quests. */
+/* The main stage is deliberately asymmetric: one featured game + two side quests. */
 #view-dashboard .sam-game-grid{
-  order:1;flex:1 1 auto;width:100%;min-height:0;max-height:760px;
-  display:grid;grid-template-columns:1fr 1.08fr 1fr;
-  grid-template-rows:minmax(0,1fr);gap:clamp(7px,1.5vw,18px);
-  align-items:center;justify-items:stretch;position:relative;isolation:isolate;
+  order:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:minmax(360px, min(62vh,610px));
+  gap:clamp(10px,1.8vw,20px);width:100%;max-width:100%;
+  align-items:stretch;position:relative;isolation:isolate;
 }
 #view-dashboard .sam-game-grid:before{
-  content:"";position:absolute;z-index:-1;inset:8% 0 4%;
-  border-radius:50%;
-  background:radial-gradient(ellipse,rgba(231,170,74,.13),rgba(55,101,168,.10) 40%,transparent 72%);
-  filter:blur(15px);pointer-events:none;
+  content:"";position:absolute;z-index:-1;inset:4% -2%;
+  background:radial-gradient(ellipse,rgba(231,173,83,.12),rgba(54,115,167,.08) 48%,transparent 72%);
+  filter:blur(18px);pointer-events:none;
 }
+
+/* Each game is an arcade cabinet / illustrated game stage. */
 #view-dashboard .sam-game-card{
-  min-width:0;height:min(72vh,570px);max-height:100%;position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  padding:0 0 clamp(12px,2vh,22px);overflow:hidden;
-  border:1px solid rgba(238,196,124,.36)!important;
-  border-radius:46% 46% 18px 18px / 26% 26% 18px 18px!important;
-  background:linear-gradient(180deg,rgba(30,43,78,.95),rgba(10,15,34,.98))!important;
-  box-shadow:0 18px 45px rgba(0,0,0,.42),inset 0 0 28px rgba(255,255,255,.05);
-  transition:transform .28s ease,filter .28s ease;
+  position:relative;isolation:isolate;min-width:0;min-height:0;height:100%;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;
+  overflow:hidden;padding:0!important;border-radius:19px!important;
+  border:1px solid rgba(240,201,132,.56)!important;
+  background:linear-gradient(180deg,#1a2d50,#090f23)!important;
+  box-shadow:0 15px 35px rgba(0,0,0,.38),inset 0 0 0 3px rgba(255,255,255,.035),inset 0 0 24px rgba(255,220,158,.07)!important;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
 }
-#view-dashboard .sam-game-card:first-child{
-  grid-column:auto;height:min(80vh,620px);z-index:2;
-  border-color:rgba(90,219,246,.72)!important;
-  box-shadow:0 0 0 3px rgba(72,200,237,.08),0 0 38px rgba(53,180,231,.24),0 22px 52px rgba(0,0,0,.48);
-  background:linear-gradient(180deg,rgba(17,54,93,.98),rgba(9,17,42,.99))!important;
+#view-dashboard .sam-game-card:before{
+  content:"";position:absolute;z-index:2;inset:7px;border:1px solid rgba(255,225,166,.25);
+  border-radius:13px;pointer-events:none;
+}
+#view-dashboard .sam-game-card:after{
+  content:"✦";position:absolute;z-index:3;top:12px;right:15px;
+  color:rgba(255,224,157,.8);font-size:15px;text-shadow:0 0 12px currentColor;pointer-events:none;
+}
+#view-dashboard .sam-game-card:hover{transform:translateY(-4px);filter:brightness(1.08)}
+#view-dashboard .sam-game-card:active{transform:scale(.99)}
+#view-dashboard .sam-word-card{
+  border-color:rgba(91,222,246,.8)!important;
+  background:linear-gradient(180deg,#153e67,#0b1836)!important;
+  box-shadow:0 0 0 2px rgba(68,213,243,.1),0 0 28px rgba(55,195,231,.18),0 15px 35px rgba(0,0,0,.4)!important;
 }
 #view-dashboard .sam-itihasa-card{
-  border-color:rgba(243,190,94,.68)!important;
-  background:linear-gradient(180deg,rgba(91,51,29,.96),rgba(29,17,28,.99))!important;
-  box-shadow:0 0 30px rgba(228,155,58,.16),0 18px 45px rgba(0,0,0,.42);
+  border-color:rgba(246,193,98,.82)!important;
+  background:linear-gradient(180deg,#704322,#211727)!important;
+  box-shadow:0 0 25px rgba(220,150,55,.15),0 15px 35px rgba(0,0,0,.4)!important;
 }
 #view-dashboard .sam-mind-card{
-  border-color:rgba(180,143,255,.7)!important;
-  background:linear-gradient(180deg,rgba(54,37,104,.96),rgba(17,16,43,.99))!important;
-  box-shadow:0 0 30px rgba(145,105,245,.18),0 18px 45px rgba(0,0,0,.42);
+  border-color:rgba(185,151,255,.82)!important;
+  background:linear-gradient(180deg,#3c2b76,#12152f)!important;
+  box-shadow:0 0 25px rgba(151,113,242,.17),0 15px 35px rgba(0,0,0,.4)!important;
 }
-#view-dashboard .sam-game-card:hover{transform:translateY(-5px);filter:brightness(1.1)}
-#view-dashboard .sam-game-card:active{transform:scale(.985)}
 
-/* Hero artwork becomes a tall, arched game scene. */
+/* Artwork gets its own real landscape window; never stretch a square image vertically. */
 #view-dashboard .sam-card-art{
-  position:absolute;inset:0;width:100%;height:100%;z-index:0;
-  border-radius:0!important;overflow:hidden;background:#101b38;
+  position:relative;inset:auto;z-index:1;flex:1 1 auto;min-height:0;
+  width:100%;height:auto;overflow:hidden;border-radius:0!important;
+  background:#101d3b;
 }
 #view-dashboard .sam-card-art img{
-  display:block;width:100%;height:100%;object-fit:cover;
-  opacity:.88;transform:scale(1.02);transition:transform .65s ease;
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  padding:clamp(8px,1.3vw,16px);
+  opacity:1;transform:none!important;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));
 }
-#view-dashboard .sam-game-card:hover .sam-card-art img{transform:scale(1.075)}
+#view-dashboard .sam-word-card .sam-card-art{background:radial-gradient(ellipse at 50% 45%,#245a89,#112747 70%,#0c1932)}
+#view-dashboard .sam-itihasa-card .sam-card-art{background:radial-gradient(ellipse at 50% 42%,#a96d35,#583321 64%,#241927)}
+#view-dashboard .sam-mind-card .sam-card-art{background:radial-gradient(ellipse at 50% 43%,#4c3d94,#22214f 66%,#11162f)}
 #view-dashboard .sam-card-art:after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(5,10,25,.06) 0%,rgba(5,10,25,.03) 35%,rgba(5,9,23,.66) 66%,rgba(5,8,20,.98) 100%),
-    linear-gradient(90deg,rgba(3,7,19,.22),transparent 30%,transparent 70%,rgba(3,7,19,.22));
-}
-#view-dashboard .sam-word-card .sam-card-art:after{
-  background:linear-gradient(180deg,rgba(5,10,25,.02) 0%,rgba(5,10,25,.03) 42%,rgba(5,9,23,.75) 74%,rgba(5,8,20,.99) 100%);
+  background:linear-gradient(180deg,transparent 55%,rgba(5,9,22,.5));
 }
 #view-dashboard .sam-card-index{
-  position:absolute;z-index:2;top:14px;left:50%;transform:translateX(-50%);
-  display:block!important;white-space:nowrap;padding:6px 10px;border-radius:999px;
-  color:#fff0cb;background:rgba(12,14,31,.78);
-  border:1px solid rgba(248,207,128,.55);
-  font-size:8px;font-weight:900;letter-spacing:.12em;
-  box-shadow:0 4px 14px rgba(0,0,0,.28);
+  position:absolute;z-index:4;top:13px;left:50%;transform:translateX(-50%);
+  display:block!important;max-width:calc(100% - 36px);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;padding:7px 11px;border-radius:999px;
+  color:#fff0cf;background:rgba(8,14,31,.82);
+  border:1px solid rgba(245,204,128,.6);font-size:8px;font-weight:900;letter-spacing:.12em;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
 }
 #view-dashboard .sam-art-orb{display:none!important}
 
-/* Plaque-like game titles and chunky arcade launch controls. */
+/* Game nameplate, short description and classic chunky start button. */
 #view-dashboard .sam-card-content{
-  position:relative;z-index:3;width:100%;margin:0;padding:clamp(12px,2vw,20px);
-  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
-  background:linear-gradient(180deg,transparent,rgba(5,8,20,.28));
+  position:relative;z-index:3;flex:0 0 auto;width:100%;padding:13px 14px 17px!important;
+  display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+  background:linear-gradient(180deg,rgba(7,12,27,.82),rgba(6,10,23,.98));
+  border-top:1px solid rgba(255,224,165,.25);
 }
 #view-dashboard .sam-card-label{
-  display:block!important;margin:0;color:#bdeaff;
-  font-size:8px;font-weight:900;letter-spacing:.13em;
+  display:block!important;margin:0;color:#a9eff7;font-size:8px;font-weight:900;letter-spacing:.13em;
 }
-#view-dashboard .sam-itihasa-card .sam-card-label{color:#ffdc9c}
-#view-dashboard .sam-mind-card .sam-card-label{color:#d8c6ff}
+#view-dashboard .sam-itihasa-card .sam-card-label{color:#ffdb9a}
+#view-dashboard .sam-mind-card .sam-card-label{color:#d9c9ff}
 #view-dashboard .sam-card-content h3{
-  width:100%;margin:0;padding:9px 5px;
-  color:#fff4d9;font:800 clamp(17px,2.1vw,25px)/1.08 "Outfit",sans-serif;
-  letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.65);
-  border:1px solid rgba(246,203,124,.5);border-radius:10px;
-  background:linear-gradient(100deg,rgba(30,32,58,.94),rgba(68,42,32,.92));
-  box-shadow:inset 0 1px rgba(255,255,255,.14),0 5px 16px rgba(0,0,0,.24);
+  width:100%;margin:0;padding:8px 6px;border-radius:10px;
+  color:#fff4d9;font:800 clamp(17px,2vw,24px)/1.1 "Outfit",sans-serif;
+  letter-spacing:-.02em;text-shadow:0 2px 10px rgba(0,0,0,.6);
+  border:1px solid rgba(255,221,153,.52);
+  background:linear-gradient(100deg,rgba(52,39,37,.96),rgba(37,36,64,.96));
+  box-shadow:inset 0 1px rgba(255,255,255,.13),0 4px 13px rgba(0,0,0,.25);
 }
-#view-dashboard .sam-word-card .sam-card-content h3{
-  border-color:rgba(91,220,246,.65);
-  background:linear-gradient(100deg,rgba(10,42,75,.97),rgba(21,42,88,.97));
-}
-#view-dashboard .sam-itihasa-card .sam-card-content h3{
-  border-color:rgba(255,206,120,.65);
-  background:linear-gradient(100deg,rgba(83,37,22,.98),rgba(114,62,24,.98));
-}
-#view-dashboard .sam-mind-card .sam-card-content h3{
-  border-color:rgba(192,163,255,.68);
-  background:linear-gradient(100deg,rgba(47,30,94,.98),rgba(71,37,115,.98));
-}
+#view-dashboard .sam-word-card .sam-card-content h3{border-color:rgba(100,229,244,.7);background:linear-gradient(100deg,#124568,#1c3266)}
+#view-dashboard .sam-itihasa-card .sam-card-content h3{border-color:rgba(255,211,129,.75);background:linear-gradient(100deg,#77431f,#a35d27)}
+#view-dashboard .sam-mind-card .sam-card-content h3{border-color:rgba(199,174,255,.75);background:linear-gradient(100deg,#45307e,#6442a0)}
 #view-dashboard .sam-card-content p{
-  display:block!important;min-height:0;margin:0;color:rgba(255,245,224,.82);
-  font-size:clamp(9px,1.1vw,11px);line-height:1.45;
+  display:block!important;min-height:0;margin:0;color:rgba(255,244,223,.82);
+  font-size:clamp(9px,.95vw,11px);line-height:1.45;
 }
 #view-dashboard .sam-card-progress,#view-dashboard .sam-card-content>.progress-track,
 #view-dashboard .sam-card-foot .chip{display:none!important}
-#view-dashboard .sam-card-foot{display:block!important;margin:5px 0 0;padding:0}
+#view-dashboard .sam-card-foot{display:block!important;margin:3px 0 0;padding:0}
 #view-dashboard .sam-play-btn{
-  min-height:37px;margin:0;padding:0 17px;border-radius:999px;
+  min-height:39px;margin:0;padding:0 19px;border-radius:11px;
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  color:#10213a;background:linear-gradient(180deg,#d9fbff,#5ed9ed);
-  border:1px solid rgba(255,255,255,.75);font-size:10px;font-weight:900;
-  box-shadow:0 5px 18px rgba(52,198,233,.3),inset 0 1px rgba(255,255,255,.9);
+  color:#09243a;background:linear-gradient(180deg,#d8fbff,#62d9eb);
+  border:1px solid #f1ffff;font-size:10px;font-weight:1000;
+  box-shadow:0 4px 0 #247d9b,0 8px 17px rgba(44,190,225,.24),inset 0 1px #fff;
 }
 #view-dashboard .sam-itihasa-card .sam-play-btn{
-  color:#321d10;background:linear-gradient(180deg,#fff0bd,#d99437);
-  box-shadow:0 5px 18px rgba(223,157,60,.28),inset 0 1px rgba(255,255,255,.9);
+  color:#3b210d;background:linear-gradient(180deg,#fff0bd,#e5a642);
+  border-color:#fff0bf;box-shadow:0 4px 0 #8b4e20,0 8px 17px rgba(218,148,53,.25),inset 0 1px #fff;
 }
 #view-dashboard .sam-mind-card .sam-play-btn{
-  color:#241442;background:linear-gradient(180deg,#f2e9ff,#b18aff);
-  box-shadow:0 5px 18px rgba(158,119,255,.3),inset 0 1px rgba(255,255,255,.9);
+  color:#281449;background:linear-gradient(180deg,#f1e8ff,#b594ff);
+  border-color:#f3eaff;box-shadow:0 4px 0 #60429a,0 8px 17px rgba(156,120,246,.25),inset 0 1px #fff;
 }
 #view-dashboard .sam-play-btn span{display:inline!important;font-size:14px}
 
-/* Short landscape/tablet screens retain a readable three-column layout. */
+/* Daily quest becomes a compact quest-board strip. */
+#view-dashboard .sam-daily-strip{
+  order:2;flex:0 0 auto;margin:0;padding:10px 14px;
+  display:flex;align-items:center;gap:11px;
+  border:1px solid rgba(243,195,111,.46);border-radius:14px;
+  background:linear-gradient(100deg,rgba(94,53,27,.76),rgba(22,31,59,.94));
+  box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08);
+}
+#view-dashboard .sam-daily-strip .daily-icon{
+  flex:0 0 34px;width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;background:rgba(255,203,108,.18);color:#ffdc91;font-size:19px;
+}
+#view-dashboard .sam-daily-strip b{display:block;color:#ffedc9;font-size:10px}
+#view-dashboard .sam-daily-strip span{display:block;color:#c9bda8;font-size:9px;margin-top:3px}
+#view-dashboard .sam-daily-strip button{
+  flex:0 0 auto;margin-left:auto;padding:9px 12px;border-radius:10px;
+  color:#2c1b0c;background:linear-gradient(100deg,#b96f28,#f0c66f);
+  border:1px solid rgba(255,231,175,.8);font-size:9px;font-weight:900;
+  box-shadow:0 3px 0 #74451f;
+}
+
+/* Mobile: one wide featured Word Quest cabinet above two compact side quests.
+   This fixes the tall, squeezed three-column layout in the supplied screenshot. */
 @media(max-width:760px){
-  #view-dashboard .sam-topbar{min-height:88px;padding:9px 10px;gap:6px}
+  #view-dashboard .sam-topbar{min-height:78px;padding:9px 11px;gap:7px}
+  #view-dashboard .sam-mark{width:39px;height:39px;font-size:21px;border-radius:12px}
   #view-dashboard .sam-brand{gap:7px}
-  #view-dashboard .sam-mark{width:38px;height:38px;border-radius:12px;font-size:20px}
-  #view-dashboard .sam-brand h1{font-size:clamp(14px,3.7vw,19px);letter-spacing:.1em}
-  #view-dashboard .brand-sub{font-size:7px;letter-spacing:.1em}
+  #view-dashboard .sam-brand h1{font-size:clamp(14px,3.5vw,19px);letter-spacing:.1em}
+  #view-dashboard .sam-brand .brand-sub{font-size:6.5px;letter-spacing:.1em}
   #view-dashboard .sam-stats{max-width:58%;gap:4px}
   #view-dashboard .sam-stats .pill{font-size:8px;padding:5px 7px}
-  #view-dashboard .sam-stats button{font-size:8px;min-height:26px;padding:5px 7px}
-  #view-dashboard .sam-dashboard{padding:8px 8px max(8px,env(safe-area-inset-bottom))}
-  #view-dashboard .sam-game-grid{grid-template-columns:.92fr 1.16fr .92fr;gap:5px;max-height:690px}
-  #view-dashboard .sam-game-card{height:min(62vh,500px);border-radius:42% 42% 14px 14px / 23% 23% 14px 14px!important}
-  #view-dashboard .sam-game-card:first-child{height:min(70vh,550px)}
-  #view-dashboard .sam-card-index{top:10px;padding:5px 7px;font-size:6px;letter-spacing:.08em}
-  #view-dashboard .sam-card-content{padding:8px 6px;gap:5px}
-  #view-dashboard .sam-card-content h3{font-size:clamp(12px,2.8vw,18px);padding:7px 3px}
-  #view-dashboard .sam-card-label{font-size:6px;letter-spacing:.08em}
-  #view-dashboard .sam-card-content p{font-size:8px;line-height:1.35}
-  #view-dashboard .sam-play-btn{min-height:30px;padding:0 9px;font-size:8px;gap:5px}
-  #view-dashboard .sam-daily-strip{margin-top:7px;padding:7px 9px;gap:7px}
-  #view-dashboard .sam-daily-strip .daily-icon{width:25px;height:25px;font-size:14px}
-  #view-dashboard .sam-daily-strip b{font-size:8px}
-  #view-dashboard .sam-daily-strip span{font-size:7px}
-  #view-dashboard .sam-daily-strip button{font-size:7px;padding:6px 7px}
+  #view-dashboard .sam-stats button{min-height:25px;font-size:8px;padding:4px 7px}
+  #view-dashboard .sam-dashboard{padding:12px 10px max(12px,env(safe-area-inset-bottom));gap:12px}
+  #view-dashboard .sam-game-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:minmax(230px,34vh) minmax(270px,39vh);
+    gap:10px;
+  }
+  #view-dashboard .sam-word-card{grid-column:1/-1;display:grid;grid-template-columns:1.08fr .92fr;grid-template-rows:1fr;align-items:stretch}
+  #view-dashboard .sam-word-card .sam-card-art{height:100%;min-height:0}
+  #view-dashboard .sam-word-card .sam-card-content{height:100%;justify-content:center;padding:14px 12px!important;border-top:0;border-left:1px solid rgba(100,229,244,.28)}
+  #view-dashboard .sam-itihasa-card,#view-dashboard .sam-mind-card{height:100%}
+  #view-dashboard .sam-card-content{padding:10px 8px 13px!important;gap:6px}
+  #view-dashboard .sam-card-content h3{font-size:clamp(14px,3.5vw,19px);padding:8px 4px}
+  #view-dashboard .sam-card-content p{font-size:9px;line-height:1.4}
+  #view-dashboard .sam-card-index{top:10px;font-size:7px;padding:6px 8px}
+  #view-dashboard .sam-play-btn{min-height:34px;padding:0 11px;font-size:9px}
+  #view-dashboard .sam-daily-strip{padding:8px 10px;gap:8px}
+  #view-dashboard .sam-daily-strip .daily-icon{width:29px;height:29px;flex-basis:29px;font-size:16px}
+  #view-dashboard .sam-daily-strip b{font-size:9px}
+  #view-dashboard .sam-daily-strip span{font-size:8px}
+  #view-dashboard .sam-daily-strip button{font-size:8px;padding:8px 9px}
 }
-@media(max-width:390px){
-  #view-dashboard .sam-topbar{min-height:80px}
-  #view-dashboard .sam-stats #btn-daily-reward,
-  #view-dashboard .sam-stats #btn-avatar{display:none!important}
-  #view-dashboard .sam-game-grid{grid-template-columns:.9fr 1.2fr .9fr;gap:3px}
-  #view-dashboard .sam-game-card{height:min(57vh,430px)}
-  #view-dashboard .sam-game-card:first-child{height:min(65vh,490px)}
-  #view-dashboard .sam-card-content p{display:none!important}
-  #view-dashboard .sam-card-content h3{font-size:clamp(11px,3.2vw,15px)}
-  #view-dashboard .sam-card-index{font-size:5.5px;padding:4px 5px}
-  #view-dashboard .sam-play-btn{font-size:7px;padding:0 7px;min-height:27px}
+@media(max-width:420px){
+  #view-dashboard .sam-stats #btn-daily-reward{display:none!important}
+  #view-dashboard .sam-game-grid{grid-template-rows:minmax(205px,32vh) minmax(250px,37vh);gap:8px}
+  #view-dashboard .sam-word-card{grid-template-columns:1fr 1fr}
+  #view-dashboard .sam-word-card .sam-card-content{padding:10px 8px!important}
+  #view-dashboard .sam-card-content p{font-size:8px}
+  #view-dashboard .sam-card-index{font-size:6px;letter-spacing:.07em}
+  #view-dashboard .sam-play-btn{font-size:8px;padding:0 8px;min-height:31px}
   #view-dashboard .sam-daily-strip span{display:none}
 }
-@media(max-height:700px){
-  #view-dashboard .sam-topbar{min-height:72px;padding-top:6px;padding-bottom:6px}
-  #view-dashboard .sam-game-grid{max-height:540px}
-  #view-dashboard .sam-game-card{height:min(62vh,430px)}
-  #view-dashboard .sam-game-card:first-child{height:min(68vh,470px)}
-  #view-dashboard .sam-card-content p{display:none!important}
+@media(max-height:760px) and (max-width:760px){
+  #view-dashboard .sam-game-grid{grid-template-rows:minmax(190px,31vh) minmax(220px,34vh)}
+  #view-dashboard .sam-dashboard{gap:9px}
+  #view-dashboard .sam-daily-strip{padding:7px 9px}
+}
+@media(min-width:761px){
+  #view-dashboard .sam-game-grid{grid-template-rows:minmax(420px,min(68vh,650px))}
 }
 @media(prefers-reduced-motion:reduce){
   #view-dashboard .sam-game-card{transition:none!important}
