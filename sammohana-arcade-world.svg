@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#090d2b"/><stop offset=".48" stop-color="#243b72"/><stop offset=".72" stop-color="#e58d53"/><stop offset="1" stop-color="#11142e"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff4b4"/><stop offset=".35" stop-color="#ffc56c"/><stop offset="1" stop-color="#ff9c48" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e9b66c"/><stop offset=".2" stop-color="#81502f"/><stop offset=".65" stop-color="#34233a"/><stop offset="1" stop-color="#11172e"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a7"/><stop offset=".45" stop-color="#d68b32"/><stop offset="1" stop-color="#63351d"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8cecff"/><stop offset="1" stop-color="#1674bc"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1200" height="1600" fill="url(#sky)"/>
+<circle cx="600" cy="660" r="180" fill="url(#sun)"/>
+<circle cx="600" cy="650" r="55" fill="#ffe6a0" opacity=".72"/>
+<!-- distant hills, rivers and waterfalls -->
+<path d="M0 610 Q120 490 260 570 T520 560 Q700 470 850 570 T1200 520 V1050 H0Z" fill="#142b4b"/>
+<path d="M0 680 Q180 560 330 640 T650 610 Q820 540 970 640 T1200 590 V1100 H0Z" fill="#183d4b"/>
+<path d="M0 710 L150 550 260 660 360 535 500 700 650 540 800 680 940 530 1080 680 1200 560 V1000 H0Z" fill="#10263a"/>
+<path d="M110 585 Q135 690 170 800 L195 810 Q185 690 190 600Z" fill="url(#water)" opacity=".85"/>
+<path d="M1010 580 Q1040 700 1070 820 L1100 820 Q1080 690 1090 570Z" fill="url(#water)" opacity=".75"/>
+<!-- temple silhouettes -->
+<g fill="#17223e" stroke="#a87843" stroke-width="5" opacity=".9">
+ <path d="M75 620h155v-90h-25v-65l-52-55-53 55v65H75Z"/><path d="M930 620h190v-100h-30v-70l-65-65-65 65v70h-30Z"/>
+ <path d="M125 460l28-90 28 90M980 450l45-105 45 105"/>
+</g>
+<!-- foliage and hanging lamps -->
+<g fill="#1b633f" stroke="#26794c" stroke-width="5">
+ <path d="M0 0h190Q145 65 125 155Q60 115 0 160Z"/><path d="M1200 0h-190q45 65 65 155 65-40 125 5Z"/>
+ <path d="M0 120Q90 80 160 190Q65 170 0 250Z"/><path d="M1200 120Q1110 80 1040 190q95-20 160 60Z"/>
+</g>
+<g stroke="#e8a849" stroke-width="10" fill="none">
+ <path d="M0 0Q100 10 160 120M1200 0Q1100 10 1040 120"/>
+ <path d="M245 0Q210 80 250 150M955 0Q990 80 950 150"/>
+</g>
+<g fill="url(#gold)" stroke="#6d391d" stroke-width="5">
+ <path d="M228 130h42l-8 85-13 30-13-30Z"/><path d="M930 130h42l-8 85-13 30-13-30Z"/>
+ <circle cx="249" cy="130" r="13"/><circle cx="951" cy="130" r="13"/>
+</g>
+<!-- ornate top crest -->
+<path d="M340 190Q420 80 600 100Q780 80 860 190L820 225Q600 175 380 225Z" fill="#301a36" stroke="url(#gold)" stroke-width="14"/>
+<path d="M480 155Q525 70 600 35Q675 70 720 155L660 135 600 65 540 135Z" fill="#d98a36" stroke="#ffdc83" stroke-width="8"/>
+<!-- foreground courtyard -->
+<path d="M0 1060Q600 930 1200 1060V1600H0Z" fill="url(#stone)"/>
+<path d="M0 1150Q600 1010 1200 1150" fill="none" stroke="#f5c56f" stroke-width="12" opacity=".7"/>
+<path d="M0 1250Q600 1090 1200 1250M0 1390Q600 1210 1200 1390" fill="none" stroke="#c58b4b" stroke-width="7" opacity=".55"/>
+<g fill="none" stroke="#f3c16b" stroke-width="9" opacity=".75">
+ <ellipse cx="600" cy="1320" rx="520" ry="110"/><ellipse cx="600" cy="1320" rx="420" ry="76"/>
+</g>
+<!-- tiny flowers / stars -->
+<g fill="#ffd36d"><circle cx="75" cy="890" r="7"/><circle cx="1100" cy="900" r="6"/><path d="M180 300l10 24 24 10-24 10-10 24-10-24-24-10 24-10Z"/><path d="M1010 330l9 22 22 9-22 9-9 22-9-22-22-9 22-9Z"/></g>
+<g fill="#e6a4d6"><circle cx="40" cy="1480" r="13"/><circle cx="75" cy="1510" r="9"/><circle cx="1130" cy="1480" r="13"/><circle cx="1090" cy="1510" r="9"/></g>
+</svg>
