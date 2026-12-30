@@ -52,3 +52,23 @@ button{font-family:inherit}
 .map-board{height:142px;position:relative;display:flex;align-items:center;justify-content:center;margin:12px auto 5px;max-width:430px;border:1px solid rgba(103,232,249,.17);border-radius:14px;background:radial-gradient(ellipse at 50% 48%,rgba(59,130,246,.13),transparent 70%),rgba(8,16,37,.42);overflow:hidden}
 .map-board svg{height:135px;width:230px;filter:drop-shadow(0 0 14px rgba(103,232,249,.18))}
 .map-board span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.2em;color:#8fa7d0;font-weight:800}
+
+/* Itihasa Yatra visual expansion */
+.mission-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(37,43,63,.98),rgba(20,23,39,.98));border-color:rgba(231,190,119,.22);box-shadow:0 12px 28px rgba(0,0,0,.15);transition:transform .22s,border-color .22s,box-shadow .22s}
+.mission-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#8e5a2c,#f3ce85,#8e5a2c);opacity:.9}
+.mission-card:hover{transform:translateY(-3px);border-color:rgba(245,205,125,.55);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.mission-type{font-size:8px;letter-spacing:.14em;color:#e7c98d;font-weight:800;margin-top:9px}
+.mission-card h3{margin-top:7px}
+.scene-backdrop{background-size:cover;background-position:center 58%;background-repeat:no-repeat}
+#itihasa-mission-area[data-epic="ram"] .scene-backdrop{background-image:url("ramayana-world.svg")}
+#itihasa-mission-area[data-epic="maha"] .scene-backdrop{background-image:url("mahabharata-world.svg")}
+#itihasa-mission-area[data-epic="ram"] .scene-backdrop:before{background:linear-gradient(0deg,rgba(8,22,19,.45),rgba(15,20,34,.08) 65%)}
+#itihasa-mission-area[data-epic="maha"] .scene-backdrop:before{background:linear-gradient(0deg,rgba(10,14,29,.48),rgba(15,20,34,.06) 65%)}
+.epic-card{background-size:cover;background-position:center}
+.epic-card[data-epic="ram"]{background-image:linear-gradient(90deg,rgba(22,27,39,.92),rgba(30,34,45,.55)),url("ramayana-world.svg")}
+.epic-card[data-epic="maha"]{background-image:linear-gradient(90deg,rgba(22,27,39,.92),rgba(30,34,45,.55)),url("mahabharata-world.svg")}
+@media(max-width:650px){.mission-card{min-height:160px}.mission-type{font-size:8px}}
+/* MindSprint exam arena selection */
+.mind-arena-grid{margin:22px 0 8px}.arena-heading{margin-bottom:12px}.mind-arena-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.mind-arena-card{position:relative;overflow:hidden;min-height:142px;padding:15px 13px;border:1px solid rgba(167,139,250,.2);border-radius:16px;background:linear-gradient(145deg,rgba(28,45,82,.96),rgba(19,22,47,.98));color:#fff;text-align:left;cursor:pointer;transition:.22s}.mind-arena-card:after{content:"";position:absolute;width:90px;height:90px;right:-25px;bottom:-28px;border-radius:50%;background:radial-gradient(circle,rgba(103,232,249,.18),transparent 70%)}.mind-arena-card:hover,.mind-arena-card.active{transform:translateY(-3px);border-color:#a78bfa;box-shadow:0 12px 28px rgba(80,50,180,.2)}.mind-arena-card>span{display:block;font-size:27px;margin-bottom:12px}.mind-arena-card b{display:block;font:750 13px "Outfit";margin-bottom:5px}.mind-arena-card small{display:block;font-size:9px;line-height:1.45;color:#aeb9d4}.arena-mode-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 2px;color:#dfe6ff;font-size:11px;letter-spacing:.05em}.arena-change{border:1px solid rgba(167,139,250,.25);background:rgba(139,92,246,.1);color:#d8ccff;border-radius:9px;padding:7px 9px;font-size:9px;cursor:pointer}.mind-mode-grid[hidden]{display:none!important}
+@media(max-width:900px){.mind-arena-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.mind-arena-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mind-arena-card{min-height:124px;padding:12px}.mind-arena-card b{font-size:12px}.arena-mode-heading{align-items:flex-start;flex-direction:column}.arena-change{align-self:flex-end}}

@@ -1,20 +1,27 @@
-SAMMOHANA BUILD QA
-=================
+SAMMOHANA PREMIUM UPDATE – QA REPORT
+====================================
 
-Automated checks completed:
+Automated checks completed for this bundle:
 - JavaScript syntax checks passed for app.js, word-quest.js, word-quest-data.js, itihasa-yatra.js, mindsprint.js and sammohana.js.
 - Word Quest validator passed: 8 chapters, 6 modes, 365 levels, 60-word bank; 0 errors, 0 warnings.
-- HTML parsed successfully; 60 unique IDs and no duplicate IDs.
-- CSS parser reported 0 top-level parse errors in styles.css and sammohana.css.
-- Local SVG assets are included in .
+- Itihasa Yatra data executed in a stub browser context: 25 Ramayana missions + 25 Mahabharata missions = 50 total; all 50 mission IDs unique.
+- Itihasa Yatra mission mechanics include timeline, character matching and hidden-clue discovery.
+- HTML parsed successfully: 61 IDs, no duplicate IDs.
+- Local artwork files included: three existing game hero illustrations plus new Ramayana and Mahabharata environment illustrations.
+- MindSprint now includes five exam arena selections: SSC, Banking, UPSC, Railway and State Exams, with arena-specific subject pools and five challenge modes.
 
-Please perform this final smoke test after publishing on GitHub Pages:
+Important test limitation:
+- These are static and data-level automated checks. A real browser/device interaction test has not been performed in this environment.
+- Exam-specific official question banks, full-length official-pattern mock tests, detailed analytics and all 10 proposed Itihasa gameplay mechanics remain future expansion work. This build currently makes the 50 missions playable through three implemented mechanics and introduces the five MindSprint arena selection layer.
+
+After publishing on GitHub Pages, please smoke-test:
 1. Open the home page on Android and desktop.
 2. Open Word Quest, complete/replay a level, and verify prior progress remains.
-3. Open Itihasa Yatra; switch epics and language; complete one timeline, one matching and one clue mission.
-4. Open MindSprint; try all five modes, switch language during a question, and finish a round.
-5. Refresh the page and verify each game's saved progress and language preference.
-6. Test daily reward, daily challenge, avatar, achievements and settings.
-7. Check the browser console for any environment-specific errors.
+3. Open Itihasa Yatra; switch epics and language; complete a timeline, matching and clue mission in each epic.
+4. Confirm each epic displays 25 missions and the overall progress shows 50.
+5. Open MindSprint; select each of the five exam arenas, try each challenge mode, and switch language during a round.
+6. Refresh the page and verify each game's saved progress and language preference.
+7. Test daily reward, daily challenge, avatar, achievements and settings.
+8. Check the browser console for environment-specific errors.
 
-The automated checks are not a substitute for testing on the target GitHub Pages URL and real mobile devices.
+Existing Word Quest levels and existing Itihasa completion IDs are preserved. New Itihasa missions use additional stable IDs and do not overwrite prior completion data.
