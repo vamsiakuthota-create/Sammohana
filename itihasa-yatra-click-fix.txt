@@ -1,0 +1,45 @@
+SAMMOHANA — Itihasa Yatra mission click-handler patch
+
+I checked the current repository version of itihasa-yatra.js. Find this exact line inside renderMissions():
+
+ area.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{activeMission=epic.missions.find(m=>m.id===b.dataset.mission);attemptState={};renderMissions();});
+
+Replace it with:
+
+ // Delegate mission launches from the stable container.
+ // This is more reliable after the mission list is re-rendered.
+ area.onclick = (event) => {
+   const button = event.target.closest('[data-mission]');
+   if (!button || !area.contains(button)) return;
+
+   event.preventDefault();
+   event.stopPropagation();
+
+   const selected = epic.missions.find(
+     mission => mission.id === button.dataset.mission
+   );
+
+   if (!selected) return;
+
+   activeMission = selected;
+   attemptState = {};
+   renderMissions();
+ };
+
+Also change the generated mission button markup from:
+
+ <button data-mission="${m.id}">
+
+to:
+
+ <button type="button" data-mission="${m.id}">
+
+Do not replace the entire 47 KB itihasa-yatra.js with this patch. It is a focused change to the current file, preserving all 50 mission records and existing game logic.
+
+After editing:
+1. Commit the JS change.
+2. Refresh the site fully.
+3. Open Itihasa Yatra, choose an epic, tap a mission, answer it, use Back, and launch another mission.
+4. Confirm that the browser stays in Itihasa Yatra and does not jump to the main dashboard.
+
+Note: this is a targeted event-handling hardening, not a confirmed diagnosis of every possible cause of the reported navigation jump.

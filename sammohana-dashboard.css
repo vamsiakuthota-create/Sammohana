@@ -1,29 +1,47 @@
-/* SAMMOHANA compact mobile game launcher */
-#view-dashboard{min-height:100svh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
-#view-dashboard .sam-topbar{flex:0 0 auto;padding:max(16px,env(safe-area-inset-top)) 20px 12px;min-height:82px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(148,163,184,.12)}
-#view-dashboard .sam-brand{margin:0 auto}
-#view-dashboard .sam-stats{display:none!important}
-#view-dashboard .sam-dashboard{flex:1 1 auto;width:100%;max-width:900px;min-height:0;margin:0 auto;padding:clamp(18px,5vh,42px) 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden}
-#view-dashboard .sam-welcome,#view-dashboard .sam-section-head,#view-dashboard .sam-daily-strip,#view-dashboard .sam-footer{display:none!important}
-#view-dashboard .sam-game-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:clamp(8px,2.2vw,18px);margin:0}
-#view-dashboard .sam-game-card{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:clamp(15px,3vw,25px);border:1px solid rgba(190,210,255,.24);background:linear-gradient(155deg,rgba(24,39,72,.96),rgba(9,15,31,.98));box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.12)}
-#view-dashboard .sam-card-art{position:relative;height:clamp(108px,20vh,190px);min-height:0;overflow:hidden;border-radius:0}
-#view-dashboard .sam-card-art img{display:block;width:100%;height:100%;object-fit:cover}
-#view-dashboard .sam-card-index{top:8px;left:8px;right:8px;font-size:clamp(8px,1.7vw,11px);letter-spacing:.07em}
-#view-dashboard .sam-art-orb{width:clamp(30px,7vw,46px);height:clamp(30px,7vw,46px);right:8px;bottom:8px;font-size:clamp(12px,3vw,18px)}
-#view-dashboard .sam-card-content{flex:1;padding:10px 9px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-#view-dashboard .sam-card-label,#view-dashboard .sam-card-content p,#view-dashboard .sam-card-progress,#view-dashboard .sam-card-content>.progress-track,#view-dashboard .sam-card-foot .chip{display:none!important}
-#view-dashboard .sam-card-content h3{margin:0;font-size:clamp(12px,2.8vw,19px);line-height:1.15;text-align:center;white-space:normal;overflow-wrap:anywhere}
-#view-dashboard .sam-card-foot{display:block;margin:0}
-#view-dashboard .sam-play-btn{width:100%;min-height:36px;padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:11px;font-size:clamp(10px,2.3vw,13px);line-height:1.1;white-space:nowrap}
-#view-dashboard .sam-play-btn span{display:none}
-@media(min-width:700px){#view-dashboard .sam-dashboard{gap:28px}#view-dashboard .sam-game-grid{gap:22px}#view-dashboard .sam-card-art{height:min(30vh,250px)}#view-dashboard .sam-card-content{padding:16px}#view-dashboard .sam-play-btn{min-height:44px;font-size:14px}}
-@media(max-width:360px){#view-dashboard .sam-dashboard{padding-left:10px;padding-right:10px}#view-dashboard .sam-game-grid{gap:7px}#view-dashboard .sam-card-content{padding:8px 6px}#view-dashboard .sam-play-btn{font-size:9px}}
-/* Fix game navigation */
-#view-dashboard:not(.active) {
-  display: none !important;
-}
+/* SAMMOHANA — Option 3: connected portal constellation
+   Replace the contents of sammohana-dashboard.css with this file.
+   Existing game launch buttons are retained as full-portal tap targets. */
 
-#view-dashboard.active {
-  display: flex !important;
+#view-dashboard:not(.active){display:none!important}
+#view-dashboard.active{display:flex!important;min-height:100svh;height:100svh;overflow:hidden;flex-direction:column}
+#view-dashboard .sam-topbar{flex:0 0 auto;min-height:76px;padding:12px 18px;justify-content:center}
+#view-dashboard .sam-brand{margin:0 auto}
+#view-dashboard .sam-dashboard{flex:1 1 auto;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:12px 18px max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;overflow:hidden}
+#view-dashboard .sam-welcome,#view-dashboard .sam-section-head,#view-dashboard .sam-daily-strip,#view-dashboard .sam-footer{display:none!important}
+
+#view-dashboard .sam-game-grid{position:relative;isolation:isolate;width:min(100%,560px);height:min(70svh,620px);max-height:620px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;align-items:center;justify-items:center;gap:8px}
+#view-dashboard .sam-game-grid:before{content:"";position:absolute;z-index:-1;inset:5% 7% 3%;pointer-events:none;background:linear-gradient(60deg,transparent 49.65%,rgba(79,210,245,.28) 49.9%,rgba(167,139,250,.3) 50.1%,transparent 50.35%),linear-gradient(-60deg,transparent 49.65%,rgba(167,139,250,.28) 49.9%,rgba(246,196,105,.3) 50.1%,transparent 50.35%);filter:drop-shadow(0 0 10px rgba(116,155,255,.2))}
+#view-dashboard .sam-game-card{position:relative;z-index:1;width:86%;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+#view-dashboard .sam-game-card:first-child{grid-column:1/-1;width:min(43%,220px);align-self:end}
+#view-dashboard .sam-game-card:nth-child(2),#view-dashboard .sam-game-card:nth-child(3){align-self:start}
+
+#view-dashboard .sam-card-art{position:relative;width:100%;height:auto;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.58);box-shadow:0 0 0 7px rgba(255,255,255,.035),0 0 28px rgba(77,190,255,.28),inset 0 0 25px rgba(255,255,255,.18)}
+#view-dashboard .sam-word-card .sam-card-art{border-color:#42d9f2;box-shadow:0 0 0 7px rgba(66,217,242,.07),0 0 34px rgba(45,202,238,.34)}
+#view-dashboard .sam-itihasa-card .sam-card-art{border-color:#e5b65d;box-shadow:0 0 0 7px rgba(229,182,93,.07),0 0 34px rgba(229,182,93,.28)}
+#view-dashboard .sam-mind-card .sam-card-art{border-color:#aa8aff;box-shadow:0 0 0 7px rgba(170,138,255,.08),0 0 34px rgba(145,105,255,.34)}
+#view-dashboard .sam-card-art img{width:100%;height:100%;object-fit:cover;display:block}
+#view-dashboard .sam-card-art:after{inset:0;background:radial-gradient(circle at 50% 40%,transparent 38%,rgba(5,9,25,.35) 100%)}
+
+#view-dashboard .sam-card-index,#view-dashboard .sam-art-orb,#view-dashboard .sam-card-label,#view-dashboard .sam-card-content p,#view-dashboard .sam-card-progress,#view-dashboard .sam-card-content>.progress-track,#view-dashboard .sam-card-foot .chip{display:none!important}
+#view-dashboard .sam-card-content{width:100%;padding:0;display:flex;align-items:center;justify-content:center;gap:0}
+#view-dashboard .sam-card-content h3{margin:0;text-align:center;font:800 clamp(14px,3.7vw,20px)/1.15 "Outfit",sans-serif;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+#view-dashboard .sam-card-foot{position:static;display:block;margin:0}
+
+/* Keep the original launch button functional, but make the whole portal tappable. */
+#view-dashboard .sam-play-btn{position:absolute;inset:0;z-index:5;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:50%;opacity:0;cursor:pointer}
+#view-dashboard .sam-play-btn span{display:none}
+
+@media(max-height:650px){
+ #view-dashboard .sam-game-grid{height:min(66svh,470px)}
+ #view-dashboard .sam-game-card:first-child{width:min(38%,170px)}
+ #view-dashboard .sam-game-card{width:78%}
+}
+@media(min-width:700px){
+ #view-dashboard .sam-game-grid{height:min(72svh,650px);gap:20px}
+}
+@media(max-width:360px){
+ #view-dashboard .sam-dashboard{padding-left:10px;padding-right:10px}
+ #view-dashboard .sam-game-grid{height:68svh}
+ #view-dashboard .sam-game-card:first-child{width:42%}
+ #view-dashboard .sam-game-card{width:82%}
 }
