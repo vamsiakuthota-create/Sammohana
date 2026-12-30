@@ -82,12 +82,13 @@
       <section class="sam-daily-strip"><div class="daily-icon">✧</div><div><b>One small challenge. A brighter streak.</b><span>Claim your daily reward or take the 5-question challenge.</span></div><button id="btn-daily-challenge-bottom" type="button">Play daily challenge ↗</button></section>
       <footer class="sam-footer"><span>SAMMOHANA</span><span>Made for curious minds · Progress saved on this device</span></footer>
     </main>
-    <nav class="royal-bottom-nav" aria-label="Game hub navigation">
-      <button type="button" data-hub-action="daily" aria-label="Daily Quest"><span class="nav-glyph">▣</span><small>Daily Quest</small></button>
-      <button type="button" data-hub-action="leaderboard" aria-label="Leaderboard"><span class="nav-glyph">♜</span><small>Leaderboard</small></button>
-      <button type="button" class="nav-reward" data-hub-action="rewards" aria-label="Rewards"><span class="nav-glyph">🎁</span><small>Rewards</small></button>
-      <button type="button" data-hub-action="progress" aria-label="Progress"><span class="nav-glyph">▥</span><small>Progress</small></button>
-      <button type="button" data-hub-action="settings" aria-label="Settings"><span class="nav-glyph">⚙</span><small>Settings</small></button>
+
+    <nav class="royal-bottom-nav" aria-label="Sammohana quick navigation">
+      <button type="button" data-royal-action="daily"><span class="nav-glyph">▣</span><small>Daily Quest</small></button>
+      <button type="button" data-royal-action="leaderboard"><span class="nav-glyph">♜</span><small>Leaderboard</small></button>
+      <button type="button" class="nav-reward" data-royal-action="rewards"><span class="nav-glyph">🎁</span><small>Rewards</small></button>
+      <button type="button" data-royal-action="progress"><span class="nav-glyph">▥</span><small>Progress</small></button>
+      <button type="button" data-royal-action="settings"><span class="nav-glyph">⚙</span><small>Settings</small></button>
     </nav>
   </div>
 
@@ -132,21 +133,20 @@
   <script src="itihasa-yatra.js"></script>
   <script src="mindsprint.js"></script>
   <script src="sammohana.js"></script>
+
   <script>
-    // Royal lobby shortcuts reuse the original app controls and their existing handlers.
-    document.querySelectorAll('[data-hub-action]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var action = button.getAttribute('data-hub-action');
-        var targetId = {
-          daily: 'btn-daily-challenge',
-          leaderboard: 'btn-achievements',
-          rewards: 'btn-daily-reward',
-          progress: 'btn-profile',
-          settings: 'btn-settings'
-        }[action];
-        var target = targetId && document.getElementById(targetId);
-        if (target) target.click();
-      });
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-royal-action]');
+      if (!button) return;
+      const targets = {
+        daily: 'btn-daily-challenge',
+        leaderboard: 'btn-achievements',
+        rewards: 'btn-daily-reward',
+        progress: 'btn-profile',
+        settings: 'btn-settings'
+      };
+      const target = document.getElementById(targets[button.dataset.royalAction]);
+      if (target) target.click();
     });
   </script>
 </body>
