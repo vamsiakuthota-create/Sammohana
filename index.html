@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="sammohana.css">
-  <link rel="stylesheet" href="sammohana-dashboard.css">
+  <link rel="stylesheet" href="sammohana-royal-arcade.css">
 </head>
 <body>
   <div id="view-dashboard" class="view active">
@@ -82,6 +82,13 @@
       <section class="sam-daily-strip"><div class="daily-icon">✧</div><div><b>One small challenge. A brighter streak.</b><span>Claim your daily reward or take the 5-question challenge.</span></div><button id="btn-daily-challenge-bottom" type="button">Play daily challenge ↗</button></section>
       <footer class="sam-footer"><span>SAMMOHANA</span><span>Made for curious minds · Progress saved on this device</span></footer>
     </main>
+    <nav class="royal-bottom-nav" aria-label="Game hub navigation">
+      <button type="button" data-hub-action="daily" aria-label="Daily Quest"><span class="nav-glyph">▣</span><small>Daily Quest</small></button>
+      <button type="button" data-hub-action="leaderboard" aria-label="Leaderboard"><span class="nav-glyph">♜</span><small>Leaderboard</small></button>
+      <button type="button" class="nav-reward" data-hub-action="rewards" aria-label="Rewards"><span class="nav-glyph">🎁</span><small>Rewards</small></button>
+      <button type="button" data-hub-action="progress" aria-label="Progress"><span class="nav-glyph">▥</span><small>Progress</small></button>
+      <button type="button" data-hub-action="settings" aria-label="Settings"><span class="nav-glyph">⚙</span><small>Settings</small></button>
+    </nav>
   </div>
 
   <!-- WORD QUEST: existing full 365-level game is preserved -->
@@ -125,5 +132,22 @@
   <script src="itihasa-yatra.js"></script>
   <script src="mindsprint.js"></script>
   <script src="sammohana.js"></script>
+  <script>
+    // Royal lobby shortcuts reuse the original app controls and their existing handlers.
+    document.querySelectorAll('[data-hub-action]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var action = button.getAttribute('data-hub-action');
+        var targetId = {
+          daily: 'btn-daily-challenge',
+          leaderboard: 'btn-achievements',
+          rewards: 'btn-daily-reward',
+          progress: 'btn-profile',
+          settings: 'btn-settings'
+        }[action];
+        var target = targetId && document.getElementById(targetId);
+        if (target) target.click();
+      });
+    });
+  </script>
 </body>
 </html>
