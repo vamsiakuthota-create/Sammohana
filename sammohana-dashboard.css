@@ -19,3 +19,11 @@
 #view-dashboard .sam-play-btn span{display:none}
 @media(min-width:700px){#view-dashboard .sam-dashboard{gap:28px}#view-dashboard .sam-game-grid{gap:22px}#view-dashboard .sam-card-art{height:min(30vh,250px)}#view-dashboard .sam-card-content{padding:16px}#view-dashboard .sam-play-btn{min-height:44px;font-size:14px}}
 @media(max-width:360px){#view-dashboard .sam-dashboard{padding-left:10px;padding-right:10px}#view-dashboard .sam-game-grid{gap:7px}#view-dashboard .sam-card-content{padding:8px 6px}#view-dashboard .sam-play-btn{font-size:9px}}
+/* Fix game navigation */
+#view-dashboard:not(.active) {
+  display: none !important;
+}
+
+#view-dashboard.active {
+  display: flex !important;
+}
