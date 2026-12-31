@@ -1,17 +1,21 @@
-SAMMOHANA — remove duplicate dashboard text
+SAMMOHANA — game scrolling fix
 
-This is a small correction to the reference-image dashboard. The fantasy background
-already contains the game titles, captions, progress-free game art and bottom bar.
-The original HTML card headings/descriptions were still showing over the artwork.
-This CSS hides those duplicate text elements while retaining the actual game launch
-buttons and their existing click handlers.
+I inspected the current repository CSS and game view markup. The root cause was the
+global rule `html,body { height:100%; overflow:hidden }` in sammohana-royal-arcade.css.
+That rule was needed to lock the dashboard artwork to the viewport, but it also blocked
+the longer Word Quest, Itihasa Yatra and MindSprint screens from scrolling.
 
-Upload:
-1. Replace repository-root sammohana-royal-arcade.css with this file.
-2. Keep sammohana-reference-lobby.png in the repository root; add the included copy
-   only if it is missing.
-3. Do not modify index.html or any game JavaScript/data files.
-4. Reload with:
-   https://vamsiakuthota-create.github.io/Sammohana/?v=clean-dashboard-3
+This replacement keeps the dashboard locked, but restores normal vertical page scrolling
+whenever any of the three game views is active. No game JavaScript, game data, HTML,
+button handlers or saved progress is changed.
 
-ZIP integrity checked. This is not deployed to GitHub from this session.
+UPLOAD
+1. Replace the repository-root sammohana-royal-arcade.css with the included file.
+2. Keep the existing sammohana-reference-lobby.png in the repository root.
+   This ZIP does not include or replace the artwork.
+3. Do not replace index.html or any game .js files.
+4. Reload the site with:
+   https://vamsiakuthota-create.github.io/Sammohana/?v=game-scroll-fix
+
+ZIP integrity checked. The fix is based on the current GitHub source, but has not been
+deployed or live-device tested from this session.

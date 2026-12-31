@@ -1,4 +1,4 @@
-/* SAMMOHANA reference lobby: mobile touch-zone fix */
+/* SAMMOHANA reference lobby + game-view scrolling fix */
 html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
 #view-dashboard.view.active{position:relative!important;display:block!important;width:100%;height:100vh;height:100dvh;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;isolation:isolate;background:#080d25 url("sammohana-reference-lobby.png") center center/100% 100% no-repeat!important}
 #view-dashboard.view.active:before{content:none!important}
@@ -24,26 +24,63 @@ html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
 @media(max-width:600px){#view-dashboard.view.active{background-position:center center!important;background-size:100% 100%!important}}
 @media(prefers-reduced-motion:reduce){#view-dashboard *{animation:none!important;transition:none!important}}
 
+/* The background artwork already contains game names and captions.
+   Hide duplicate HTML copy while preserving real launch buttons. */
+#view-dashboard .sam-card-content>.sam-card-label,
+#view-dashboard .sam-card-content>h3,
+#view-dashboard .sam-card-content>p,
+#view-dashboard .sam-card-content>.sam-card-progress,
+#view-dashboard .sam-card-content>.progress-track,
+#view-dashboard .sam-card-foot>span,
+#view-dashboard .sam-card-foot>.chip,
+#view-dashboard .sam-card-foot>small,
+#view-dashboard .sam-card-foot>.sam-card-progress{display:none!important;visibility:hidden!important}
+#view-dashboard .sam-card-content,#view-dashboard .sam-card-foot{visibility:visible!important}
+#view-dashboard .sam-card-foot>.sam-play-btn{display:block!important;visibility:visible!important}
 
-/* FINAL CLEANUP: the background artwork already contains all game names and captions.
-   Hide the original HTML card copy, but keep the real launch buttons alive. */
-#view-dashboard .sam-card-content > .sam-card-label,
-#view-dashboard .sam-card-content > h3,
-#view-dashboard .sam-card-content > p,
-#view-dashboard .sam-card-content > .sam-card-progress,
-#view-dashboard .sam-card-content > .progress-track,
-#view-dashboard .sam-card-foot > span,
-#view-dashboard .sam-card-foot > .chip,
-#view-dashboard .sam-card-foot > small,
-#view-dashboard .sam-card-foot > .sam-card-progress{
-  display:none!important;
-  visibility:hidden!important;
+/* GAME SCROLL FIX
+   The previous global html/body overflow:hidden prevented every game view from
+   scrolling on mobile. Keep the dashboard locked to the screen, but restore normal
+   document scrolling whenever Word Quest, Itihasa Yatra or MindSprint is active. */
+html,body{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
 }
-#view-dashboard .sam-card-content,
-#view-dashboard .sam-card-foot{
-  visibility:visible!important;
-}
-#view-dashboard .sam-card-foot > .sam-play-btn{
+body{min-height:100vh!important;min-height:100dvh!important}
+#view-word.view.active,
+#view-itihasa.view.active,
+#view-mind.view.active{
   display:block!important;
-  visibility:visible!important;
+  position:relative!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  padding-bottom:24px;
 }
+#view-word #wq-container,
+#view-itihasa #itihasa-app,
+#view-mind #mind-app{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#view-word .wq-main,
+#view-itihasa .sam-game-main,
+#view-mind .sam-game-main{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding-bottom:36px!important;
+}
+#view-word .sub-topbar,
+#view-itihasa .sub-topbar,
+#view-mind .sub-topbar{position:relative;z-index:5}
