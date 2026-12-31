@@ -1,20 +1,31 @@
-SAMMOHANA — ITIHASA YATRA DAY 1 PILOT
+SAMMOHONA – ITIHASA YATRA: MAHABHARATA FIRST 5 CHAPTERS
 
-Upload both files to the repository root:
-- itihasa-yatra-pilot.js
-- itihasa-yatra-pilot.css
+WHAT THIS UPDATE ADDS
+- Five Mahabharata chapters, available immediately (no daily lock).
+- 25 multiple-choice questions per chapter (125 new questions).
+- English and Telugu question, answer and explanation text.
+- Chapter result, best score and attempt count saved separately.
+- Replay is supported; completion and XP/coin rewards are not duplicated.
+- The existing five Ramayana chapters remain in this same quiz build.
+- The original Itihasa Yatra 50-mission engine and other Sammohana games are not replaced.
 
-In index.html, add this line after the existing game scripts (after itihasa-yatra.js):
-<script src="itihasa-yatra-pilot.js"></script>
+INSTALL
+1. Extract this ZIP.
+2. In the Sammohana repository root, replace:
+   - itihasa-yatra-pilot.js
+   - itihasa-yatra-pilot.css
+3. Do not change index.html; it already loads these files after itihasa-yatra.js.
+4. Leave all other files unchanged.
+5. Commit and push from your own GitHub account when ready.
 
-The JS automatically loads the CSS file. Do not remove or replace existing Itihasa Yatra files.
+TEST
+- Open Itihasa Yatra and select each of the five Mahabharata missions.
+- Complete a chapter, return to the chapter list, then replay it.
+- Confirm attempt count increases but the completed-mission count and rewards do not increase again.
+- Switch EN / తెలుగు and verify both questions and answer options change language.
 
-WHAT YOU WILL SEE
-- First Ramayana mission (The Forest Trail) becomes a 25-question learning trail.
-- Colourful story intro, progress bar, 25 MCQs, instant feedback and short explanations.
-- English and Telugu question/answer text.
-- Completion screen with XP and coin rewards.
-- Other 49 missions and Word Quest/MindSprint remain unchanged.
-
-This is a visual/interaction pilot for Day 1, not yet the complete 50-day calendar-lock rollout.
-The other missions continue using their current activity formats. Progress is stored in this browser/device.
+NOTES
+- This is a test release: all five Mahabharata chapters are open immediately.
+- No one-day lockout is included.
+- Existing browser localStorage is retained. Do not clear site data during installation.
+- This package has been syntax-checked and archive-checked; it has not been verified in a live mobile browser.
