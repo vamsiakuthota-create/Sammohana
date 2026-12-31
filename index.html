@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="sammohana.css">
+  <link rel="stylesheet" href="sammohana-royal-arcade.css">
+  <link rel="stylesheet" href="sammohana-gameplay-polish.css">
 </head>
 <body>
   <div id="view-dashboard" class="view active">
@@ -81,6 +83,14 @@
       <section class="sam-daily-strip"><div class="daily-icon">✧</div><div><b>One small challenge. A brighter streak.</b><span>Claim your daily reward or take the 5-question challenge.</span></div><button id="btn-daily-challenge-bottom" type="button">Play daily challenge ↗</button></section>
       <footer class="sam-footer"><span>SAMMOHANA</span><span>Made for curious minds · Progress saved on this device</span></footer>
     </main>
+
+    <nav class="royal-bottom-nav" aria-label="Sammohana quick navigation">
+      <button type="button" data-royal-action="daily"><span class="nav-glyph">▣</span><small>Daily Quest</small></button>
+      <button type="button" data-royal-action="leaderboard"><span class="nav-glyph">♜</span><small>Leaderboard</small></button>
+      <button type="button" class="nav-reward" data-royal-action="rewards"><span class="nav-glyph">🎁</span><small>Rewards</small></button>
+      <button type="button" data-royal-action="progress"><span class="nav-glyph">▥</span><small>Progress</small></button>
+      <button type="button" data-royal-action="settings"><span class="nav-glyph">⚙</span><small>Settings</small></button>
+    </nav>
   </div>
 
   <!-- WORD QUEST: existing full 365-level game is preserved -->
@@ -104,7 +114,8 @@
     <header class="sub-topbar sam-subbar mind-subbar"><button class="btn-ghost" data-sam-home type="button">← Sammohana</button><div class="sam-game-brand"><span class="mini-brand-symbol">⚡</span><div><b>MINDSPRINT</b><small>KNOWLEDGE ARCADE</small></div></div><div class="game-language"><button id="mind-lang-en" class="active" type="button">EN</button><button id="mind-lang-te" type="button">తెలుగు</button></div></header>
     <main class="sam-game-main" id="mind-app">
       <section class="game-hero mind-hero"><div><span class="sam-kicker">YOUR MIND. YOUR ARENA.</span><h1>Ready, set,<br><em>outthink.</em></h1><p>Choose a challenge and earn your place on the board.</p></div><div class="hero-seal">⚡</div></section>
-      <section id="mind-mode-grid" class="mind-mode-grid"></section>
+      <section id="mind-arena-grid" class="mind-arena-grid"></section>
+      <section id="mind-mode-grid" class="mind-mode-grid" hidden></section>
       <section id="mind-play-area" class="mind-play-area"></section>
     </main>
   </div>
@@ -121,7 +132,24 @@
   <script src="app.js"></script>
   <script src="word-quest.js"></script>
   <script src="itihasa-yatra.js"></script>
+  <script src="itihasa-yatra-pilot.js"></script>
   <script src="mindsprint.js"></script>
   <script src="sammohana.js"></script>
+
+  <script>
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-royal-action]');
+      if (!button) return;
+      const targets = {
+        daily: 'btn-daily-challenge',
+        leaderboard: 'btn-achievements',
+        rewards: 'btn-daily-reward',
+        progress: 'btn-profile',
+        settings: 'btn-settings'
+      };
+      const target = document.getElementById(targets[button.dataset.royalAction]);
+      if (target) target.click();
+    });
+  </script>
 </body>
 </html>

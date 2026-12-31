@@ -135,3 +135,52 @@ button{font-family:inherit}
 .it-candy-map .it-level-name{width:100%;min-height:25px;text-align:center;color:#fff3d4;font-size:9px;line-height:1.25;font-weight:900;text-shadow:0 2px 5px #000b;overflow-wrap:anywhere}
 @keyframes itCandyPulse{0%,100%{filter:brightness(1);box-shadow:0 6px 0 #075c6d,0 9px 18px #0008,0 0 0 0 #63e9d355,inset 0 3px 8px #fff9}50%{filter:brightness(1.12);box-shadow:0 6px 0 #075c6d,0 9px 18px #0008,0 0 0 9px #63e9d300,inset 0 3px 8px #fff9}}
 @media(max-width:520px){.it-candy-map{border-radius:19px}.it-level-step{height:100px}.it-level-step.left{padding-right:5%}.it-level-step.right{padding-left:5%}.it-candy-map .it-level-slot{width:104px}.it-candy-map .it-level-node{width:58px;height:58px;border-radius:21px}.it-candy-map .it-level-name{font-size:8px;max-width:100%}.it-candy-path path{stroke-width:1.5}}
+
+
+/* Premium Candy-land pass: richer scenery, glossy round level candies and clear quiz markers. */
+.it-candy-map{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(255,213,107,.28),transparent 24%),
+  radial-gradient(ellipse at 88% 24%,rgba(89,232,220,.22),transparent 27%),
+  radial-gradient(ellipse at 18% 64%,rgba(255,126,179,.16),transparent 26%),
+  radial-gradient(ellipse at 82% 88%,rgba(166,133,255,.2),transparent 24%),
+  linear-gradient(180deg,#172b63 0%,#254b77 28%,#1b6571 58%,#352c70 100%);
+ border:2px solid rgba(255,224,150,.52);border-radius:30px;
+ box-shadow:inset 0 0 0 5px rgba(255,255,255,.045),0 18px 42px rgba(0,0,0,.28);
+}
+.it-candy-map:before{
+ background-image:
+  radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 1.8px),
+  radial-gradient(circle,rgba(255,218,139,.75) 1.4px,transparent 2px),
+  radial-gradient(ellipse,rgba(255,255,255,.08),transparent 68%);
+ background-size:31px 37px,67px 83px,100% 100%;background-position:0 0,18px 21px,center;
+ opacity:.34;
+}
+.it-candy-map:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,rgba(4,10,34,.18),transparent 25%,transparent 75%,rgba(4,10,34,.18));}
+.it-candy-path path{stroke:#fff0a6;stroke-width:1.55;stroke-dasharray:1.6 1.15;filter:drop-shadow(0 0 3px rgba(255,220,130,.9)) drop-shadow(0 2px 4px #07152c);}
+.it-candy-map .it-level-slot{gap:7px;}
+.it-candy-map .it-level-node{
+ width:76px;height:76px;border-radius:50%;position:relative;overflow:visible;
+ border:4px solid #fff0bd;
+ background:radial-gradient(circle at 32% 22%,#fff9d9 0 7%,transparent 8%),linear-gradient(145deg,#ffdf7e 0%,#ff9d4b 48%,#d94d6c 100%);
+ color:#53244a;box-shadow:0 7px 0 #87364d,0 12px 22px rgba(0,0,0,.48),inset 0 4px 9px rgba(255,255,255,.85),inset 0 -7px 12px rgba(102,29,64,.22);
+ transition:transform .18s ease,filter .18s ease;
+}
+.it-candy-map .it-level-node:before{content:"";position:absolute;left:15%;right:15%;top:8%;height:27%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0));pointer-events:none;}
+.it-candy-map .it-level-node:not(:disabled):hover{transform:translateY(-4px) scale(1.06);filter:brightness(1.12);}
+.it-candy-map .it-level-node.open{border-color:#cffff5;background:radial-gradient(circle at 32% 22%,#effffb 0 7%,transparent 8%),linear-gradient(145deg,#9affdf 0%,#35d7c3 48%,#168aa9 100%);color:#063b50;box-shadow:0 7px 0 #086277,0 12px 22px rgba(0,0,0,.48),0 0 24px rgba(86,255,222,.5),inset 0 4px 9px #fff;}
+.it-candy-map .it-level-node.done{border-color:#fff4ba;background:radial-gradient(circle at 32% 22%,#fff 0 7%,transparent 8%),linear-gradient(145deg,#fff7ad 0%,#ffc64d 48%,#ed8537 100%);color:#69330d;box-shadow:0 7px 0 #9a5122,0 12px 22px rgba(0,0,0,.48),0 0 18px rgba(255,207,90,.42),inset 0 4px 9px #fff;}
+.it-candy-map .it-level-node.locked{border-color:#b7c6df;background:radial-gradient(circle at 32% 22%,#e8eef8 0 7%,transparent 8%),linear-gradient(145deg,#aab6cb 0%,#71829f 50%,#3c4c70 100%);color:#eef4ff;box-shadow:0 7px 0 #273a5b,0 10px 17px rgba(0,0,0,.4),inset 0 4px 8px rgba(255,255,255,.55);filter:saturate(.72);}
+.it-candy-map .it-level-number{font-size:13px;font-weight:1000;text-shadow:0 1px 0 rgba(255,255,255,.5);}
+.it-candy-map .it-level-icon{font-size:23px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));}
+.it-candy-map .it-level-state{font-size:7px;font-weight:1000;letter-spacing:.1em;}
+.it-candy-map .it-level-name{font-size:10px;color:#fff8e6;text-shadow:0 2px 5px #06142b,0 0 9px rgba(255,255,255,.2);}
+.it-quiz-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:999px;background:linear-gradient(180deg,#fff1bd,#f0b54c);border:1px solid #fff7d8;color:#5b3412;font-size:8px;font-weight:1000;letter-spacing:.04em;box-shadow:0 3px 0 #87501d,0 5px 10px #0005;}
+.it-candy-map .it-level-node.it-has-quiz{outline:2px solid rgba(255,242,180,.55);outline-offset:3px;}
+@media(max-width:520px){
+ .it-candy-map{border-radius:22px;}
+ .it-candy-map .it-level-node{width:66px;height:66px;}
+ .it-candy-map .it-level-name{font-size:8.5px;}
+ .it-quiz-badge{font-size:7px;padding:3px 6px;}
+}
+@media(prefers-reduced-motion:reduce){.it-candy-map .it-level-node,.it-candy-map .it-level-node.open{animation:none!important;transition:none!important}}

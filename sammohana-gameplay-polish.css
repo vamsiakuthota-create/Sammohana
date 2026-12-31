@@ -1,0 +1,44 @@
+/* SAMMOHONA GAMEPLAY POLISH — additive only; preserves dashboard, engines and saved progress. */
+:root{--sam-glow-cyan:#63eaff;--sam-glow-gold:#ffd36b;--sam-glow-violet:#c6a0ff}
+/* Shared tactile feel */
+.sam-game-main button,.wq-container button,.it-level-node,.mind-mode-card,.ms-exam-card,.ms-subject-card{ -webkit-tap-highlight-color:transparent; }
+.sam-game-main button:active,.wq-container button:active,.it-level-node:active,.mind-mode-card:active,.ms-exam-card:active,.ms-subject-card:active{transform:translateY(2px) scale(.985);filter:brightness(1.12)}
+/* Word Quest: brighter adventure portal, tactile mode tiles and celebratory level actions */
+.wq-home-hero-v2{position:relative;isolation:isolate;border:1px solid #79eaff88!important;box-shadow:0 18px 44px #06152d66,0 0 30px #26c9ef22,inset 0 1px #ffffff55!important;background-color:#123d69!important}
+.wq-home-hero-v2:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 82% 18%,#fff4a833,transparent 24%),linear-gradient(120deg,transparent 45%,#63eaff12)}
+.wq-hero-actions .btn-gold,.wq-hero-actions .btn-ghost{box-shadow:0 5px 0 #70421b,0 9px 20px #07152b66;transition:transform .18s,filter .18s,box-shadow .18s}
+.wq-hero-actions button:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 8px 0 #70421b,0 14px 25px #07152b77}
+.wq-primary-modes .wq-mode-card,.wq-mode-card{position:relative;overflow:hidden;box-shadow:0 8px 0 #071a3470,0 13px 22px #06142d44,inset 0 1px #ffffff55;transition:transform .18s,filter .18s,box-shadow .18s}
+.wq-primary-modes .wq-mode-card:before,.wq-mode-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#ffffff24,transparent 38%,transparent 70%,#ffffff12)}
+.wq-primary-modes .wq-mode-card:hover,.wq-mode-card:hover{transform:translateY(-4px);filter:brightness(1.1);box-shadow:0 11px 0 #071a3470,0 18px 28px #06142d66}
+.wq-mode-icon{filter:drop-shadow(0 3px 5px #06142d55)}
+/* Itihasa: jewel-like Candy-style map nodes and stronger chapter atmosphere */
+.it-level-map.it-candy-map{position:relative;isolation:isolate;padding:22px 0 34px;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#ffe39a26,transparent 35%),radial-gradient(ellipse at 10% 50%,#6cf1dc20,transparent 35%),linear-gradient(180deg,#17285a,#34205f 52%,#123e59);border:1px solid #ffe09a66;box-shadow:inset 0 1px #ffffff24,0 20px 45px #060d2a66}
+.it-level-map.it-candy-map:before{content:"✦   ✧       ✦       ✧   ✦";position:absolute;inset:12px 8px auto;text-align:center;color:#ffe49b88;letter-spacing:1.2em;font-size:13px;pointer-events:none}
+.it-candy-path path{stroke:#ffe18a!important;stroke-width:2.6!important;stroke-dasharray:1.2 2.2;filter:drop-shadow(0 0 4px #ffc94f99)}
+.it-level-node{position:relative!important;width:72px!important;height:72px!important;border:4px solid #fff1b4!important;border-radius:27px!important;color:#45234d!important;background:linear-gradient(145deg,#fff4b6,#ffbd4e 58%,#df793c)!important;box-shadow:0 7px 0 #874326,0 11px 20px #080d2d88,inset 0 2px 5px #ffffffcc!important;transition:transform .18s,filter .18s,box-shadow .18s!important}
+.it-level-node.open{animation:it-node-pulse 2.2s ease-in-out infinite;border-color:#fff!important;box-shadow:0 7px 0 #874326,0 0 0 5px #ffda6b30,0 0 25px #ffcc58aa,inset 0 2px 5px #ffffffcc!important}
+.it-level-node.done{background:linear-gradient(145deg,#fff8bf,#ffda53 50%,#e9a22f)!important;border-color:#fff4bb!important}
+.it-level-node.locked{background:linear-gradient(145deg,#65728e,#333d65)!important;border-color:#aab6d0!important;box-shadow:0 6px 0 #202b4c,0 9px 15px #070d2b88!important;filter:saturate(.55)}
+.it-level-number{font-weight:1000!important;text-shadow:0 1px #fff8}
+.it-level-icon{filter:drop-shadow(0 2px 2px #55351f55)}
+.it-level-name{color:#fff1c8!important;text-shadow:0 2px 5px #090d2b!important;font-weight:900!important}
+.it-unlock-card{border:1px solid #ffdc8b99!important;background:radial-gradient(circle at 100% 0%,#ffdb7c33,transparent 35%),linear-gradient(135deg,#30215e,#124b60)!important;box-shadow:0 14px 32px #070d2d66,inset 0 1px #ffffff33!important}
+.it-reward-button:not(:disabled){box-shadow:0 5px 0 #8b4b1d,0 0 20px #ffca5c55}
+@keyframes it-node-pulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.035)}}
+/* MindSprint: arcade challenge cards, exam tracks and question feedback */
+.mind-mode-card,.ms-exam-card,.ms-subject-card{position:relative;overflow:hidden;box-shadow:0 7px 0 #090e2c88,0 13px 24px #060b2055,inset 0 1px #ffffff22!important}
+.mind-mode-card:before,.ms-exam-card:before,.ms-subject-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff1c,transparent 42%,#ffffff08)}
+.mind-mode-card:hover,.ms-exam-card:hover,.ms-subject-card:hover{transform:translateY(-4px) scale(1.01)!important;filter:brightness(1.12)}
+.ms-exam-card{border-color:#a7d9ff55!important;background:radial-gradient(circle at 90% 0%,#64dfff25,transparent 35%),linear-gradient(145deg,#264b7e,#252052)!important}
+.ms-subject-card{background:radial-gradient(circle at 90% 0%,#ffd36b22,transparent 38%),linear-gradient(145deg,#244c69,#292052)!important}
+.mind-panel{border:1px solid #bca4ff55!important;box-shadow:0 18px 45px #050a1e88,inset 0 1px #ffffff22!important}
+.mind-option{position:relative;overflow:hidden;min-height:56px!important;box-shadow:0 4px 0 #090e2c66;transition:transform .16s,filter .16s,border-color .16s!important}
+.mind-option:not(:disabled):hover{transform:translateY(-3px)!important;filter:brightness(1.12)}
+.mind-option.correct{box-shadow:0 4px 0 #14533f,0 0 18px #4ade8066!important}
+.mind-option.wrong{box-shadow:0 4px 0 #5b2945!important}
+.mind-result{box-shadow:0 12px 30px #090d2d77,inset 0 1px #ffffff22!important}
+.challenge-feedback{border-radius:12px;line-height:1.6}
+/* Small screens: keep controls comfortably tappable without changing layout structure */
+@media(max-width:650px){.it-level-node{width:64px!important;height:64px!important;border-radius:23px!important}.mind-option{min-height:54px!important}.ms-exam-card,.ms-subject-card{min-height:112px}}
+@media(prefers-reduced-motion:reduce){.it-level-node.open{animation:none!important}.wq-mode-card,.mind-mode-card,.ms-exam-card,.ms-subject-card,.mind-option{transition:none!important}}
