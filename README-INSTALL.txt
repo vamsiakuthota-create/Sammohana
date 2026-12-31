@@ -1,28 +1,36 @@
-SAMMOHANA – ITIHASA YATRA: MAHABHARATA CHAPTERS 6–10 UPDATE
+SAMMOHANA – ITIHASA YATRA QUIZ ACCESS FIX + 20 CHAPTERS
+
+WHY THIS FIX IS NEEDED
+The previous package did not load the quiz script from index.html, so the new question chapters had no visible entry point. It also intercepted some existing mission buttons whose IDs overlapped with quiz chapter IDs. This corrected package fixes both issues.
 
 WHAT IS INCLUDED
-- Ramayana chapters 1–10 retained (250 questions).
+- Ramayana chapters 1–10 (250 questions).
 - Mahabharata chapters 1–10 (250 questions).
-- Five new Mahabharata chapters, each with 25 bilingual English/Telugu questions.
-- Context-specific answer choices are tagged by topic (Pandavas with Pandavas, Kauravas with Kauravas, commanders with commanders, family relationships with related family roles, places with places, etc.).
-- Existing chapter IDs, progress keys, replay tracking, rewards, and styling are retained.
+- English and Telugu questions, answer choices and explanations.
+- A visible “Open 20 Chapter Quizzes” entry on the Itihasa Yatra mission screen.
+- Existing 50 interactive missions remain clickable and continue to open their original mission gameplay.
+- Quiz hub has a Back to missions button.
+- Existing progress keys and chapter IDs are retained.
 
-NEW MAHABHARATA CHAPTERS
-6. The Peace Mission and War Preparations
-7. Bhishma and Drona: The Early Days of War
-8. Abhimanyu, Karna and the Turning Point
-9. The Final Battles and the Cost of War
-10. Yudhishthira’s Reign and the Pandavas’ Final Journey
-
-INSTALL
+INSTALL — REPLACE ALL FOUR FILES
 1. Extract this ZIP.
-2. Replace itihasa-yatra-pilot.js and itihasa-yatra-pilot.css in the Sammohana repository root.
-3. Do not change index.html or other game files.
+2. Replace these files in the Sammohana repository root:
+   - index.html
+   - itihasa-yatra.js
+   - itihasa-yatra-pilot.js
+   - itihasa-yatra-pilot.css
+3. Keep all other files unchanged.
 4. Commit and push from your GitHub account.
-5. Reload the site; if the old build remains cached, clear the browser cache or use a private tab.
+5. After GitHub Pages deploys, reload the site. If needed, open it in a private/incognito tab or clear the browser cache.
 
-NOTES
+HOW TO OPEN THE QUIZZES
+1. Open Itihasa Yatra.
+2. Select Mahabharata.
+3. On the mission list, tap “Open 20 Chapter Quizzes”.
+4. Select Mahabharata chapters 1–10 and tap Start chapter.
+5. Use “Back to missions” to return to the original interactive mission list.
+
+IMPORTANT
 - No GitHub changes have been made by ChatGPT.
-- Existing progress is retained because the previous chapter IDs and storage keys are unchanged.
-- This package brings the combined epic trails to 20 chapters and 500 questions.
-- Some details can vary by regional and textual tradition; questions use wording such as “in the familiar account” where appropriate.
+- This package changes the Itihasa Yatra loading and navigation only; Word Quest and MindSprint are untouched.
+- Live mobile gameplay has not been tested in the user's browser.
