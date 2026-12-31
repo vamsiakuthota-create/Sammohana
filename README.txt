@@ -1,17 +1,16 @@
-SAMMOHANA dashboard update
+SAMMOHANA - ITIHASA YATRA QUIZ PATCH
 
-Upload/replace these five files in the ROOT of your existing Sammohana GitHub repository:
-1. sammohana-royal-arcade.css
-2. sammohana-royal-courtyard.svg
-3. word-quest-hero.svg
-4. itihasa-yatra-hero.svg
-5. mindsprint-hero.svg
+Files:
+- itihasa-yatra.js: adds a separate 10-question quiz flow to each existing mission.
+- itihasa-quiz.css: styles the quiz panel and answer feedback.
+- index.html: adds the quiz stylesheet link. All existing game script references remain in place.
 
-Keep index.html and all JavaScript files unchanged. Your index.html already loads
-sammohana-royal-arcade.css and references the four SVG assets by these names.
-This refresh changes the dashboard presentation/art only; it does not change game
-logic, launch button IDs, or saved-progress keys.
+Install:
+1. Back up your current three files.
+2. Replace the existing itihasa-yatra.js with this version.
+3. Upload itihasa-quiz.css beside index.html.
+4. Replace index.html with this version (the only change is the added stylesheet link).
+5. Hard-refresh the site after GitHub Pages finishes publishing.
 
-After committing, open the site with a cache-busting query, for example:
-https://vamsiakuthota-create.github.io/Sammohana/?refresh=royal2
-If the browser still shows old assets, clear the site cache or open in a private tab.
+Important content note:
+The quiz currently creates 25 question variants per mission from that mission's existing event, character-association, or clue data. It selects 10 per attempt and records the best score separately in localStorage under sammohana_itihasa_quiz_v1. This is a functional first quiz integration, not 1,250 individually researched/editorially authored questions. It does not mark a mission complete or change existing mission progress.

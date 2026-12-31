@@ -12,26 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="sammohana.css">
-  <link rel="stylesheet" href="sammohana-royal-arcade.css?v=1">
-  <link rel="stylesheet" href="sammohana-dashboard-refresh.css">
-  <link rel="stylesheet" href="itihasa-yatra-pilot.css">
-  <link rel="stylesheet" href="sammohana-dashboard-refresh.css?v=1">
-  <link rel="stylesheet" href="sammohana-dashboard-reference.css?v=1">
-  <link rel="stylesheet" href="sammohana-fantasy-reference.css?v=2">
+  <link rel="stylesheet" href="sammohana-royal-arcade.css">
+  <link rel="stylesheet" href="itihasa-quiz.css">
 </head>
 <body>
   <div id="view-dashboard" class="view active">
-    <section class="fantasy-reference-stage" aria-label="Sammohana fantasy portal dashboard">
-      <img class="fantasy-reference-art" src="dashboard-fantasy-reference.png" alt="Sammohana fantasy world with the Itihasa Yatra, Word Quest and MindSprint portals" />
-      <button class="fantasy-hotspot portal-itihasa" type="button" data-fantasy-action="itihasa" aria-label="Open Itihasa Yatra"></button>
-      <button class="fantasy-hotspot portal-word" type="button" data-fantasy-action="word" aria-label="Open Word Quest"></button>
-      <button class="fantasy-hotspot portal-mind" type="button" data-fantasy-action="mind" aria-label="Open MindSprint"></button>
-      <button class="fantasy-hotspot nav-daily" type="button" data-fantasy-action="daily" aria-label="Daily Quest"></button>
-      <button class="fantasy-hotspot nav-leaderboard" type="button" data-fantasy-action="leaderboard" aria-label="Leaderboard"></button>
-      <button class="fantasy-hotspot nav-rewards" type="button" data-fantasy-action="rewards" aria-label="Rewards"></button>
-      <button class="fantasy-hotspot nav-progress" type="button" data-fantasy-action="progress" aria-label="Progress"></button>
-      <button class="fantasy-hotspot nav-settings" type="button" data-fantasy-action="settings" aria-label="Settings"></button>
-    </section>
     <header class="topbar sam-topbar">
       <div class="brand sam-brand">
         <div class="brand-mark sam-mark" aria-hidden="true">✦</div>
@@ -147,7 +132,6 @@
   <script src="app.js"></script>
   <script src="word-quest.js"></script>
   <script src="itihasa-yatra.js"></script>
-  <script src="itihasa-yatra-pilot.js"></script>
   <script src="mindsprint.js"></script>
   <script src="sammohana.js"></script>
 
@@ -163,17 +147,6 @@
         settings: 'btn-settings'
       };
       const target = document.getElementById(targets[button.dataset.royalAction]);
-      if (target) target.click();
-    });
-    document.addEventListener('click', function (event) {
-      const button = event.target.closest('[data-fantasy-action]');
-      if (!button) return;
-      const targets = {
-        word: 'btn-play-word', itihasa: 'btn-play-itihasa', mind: 'btn-play-mind',
-        daily: 'btn-daily-challenge', leaderboard: 'btn-achievements',
-        rewards: 'btn-daily-reward', progress: 'btn-profile', settings: 'btn-settings'
-      };
-      const target = document.getElementById(targets[button.dataset.fantasyAction]);
       if (target) target.click();
     });
   </script>

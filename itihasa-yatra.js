@@ -94,19 +94,13 @@ EPICS.find(e=>e.id==="maha").missions.push({"id":"maha-extra-22","type":"timelin
 
 let lang=localStorage.getItem('sammohana_itihasa_lang')||localStorage.getItem('aq_lang')||'en';
 let state=load();
-let currentEpic='ram',activeMission=null,attemptState={},unlockTicker=null;
-function load(){try{const x=Object.assign({completed:[],best:0,unlockAt:{},adUnlocked:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));x.completed=Array.isArray(x.completed)?x.completed:[];x.best=Number(x.best)||0;x.unlockAt=x.unlockAt&&typeof x.unlockAt==='object'?x.unlockAt:{};x.adUnlocked=Array.isArray(x.adUnlocked)?x.adUnlocked:[];return x;}catch(e){return {completed:[],best:0,unlockAt:{},adUnlocked:[]};}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Itihasa progress could not be saved',e);}updateHub();}
-const UNLOCK_DELAY=24*60*60*1000;
-function ensureNextUnlock(epic){for(let i=1;i<epic.missions.length;i++){const prev=epic.missions[i-1],next=epic.missions[i];if(state.completed.includes(prev.id)&&!state.completed.includes(next.id)&&!state.adUnlocked.includes(next.id)&&!Number(state.unlockAt[next.id])){state.unlockAt[next.id]=Date.now()+UNLOCK_DELAY;save();}if(!state.completed.includes(prev.id))break;}}
-function missionAccess(epic,index){const m=epic.missions[index];if(state.completed.includes(m.id))return {open:true,done:true,remaining:0};if(index===0)return {open:true,done:false,remaining:0};const prev=epic.missions[index-1];if(!state.completed.includes(prev.id))return {open:false,done:false,remaining:0};ensureNextUnlock(epic);if(state.adUnlocked.includes(m.id))return {open:true,done:false,remaining:0};const until=Number(state.unlockAt[m.id])||0,remaining=Math.max(0,until-Date.now());return {open:remaining===0,done:false,remaining};}
-function formatRemaining(ms){const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');}
-function stopUnlockTicker(){if(unlockTicker){clearInterval(unlockTicker);unlockTicker=null;}}
-function startUnlockTicker(){stopUnlockTicker();const tick=()=>{const el=$('it-unlock-countdown');if(!el){stopUnlockTicker();return;}const epic=EPICS.find(e=>e.id===currentEpic);const next=epic.missions.find((m,i)=>i>0&&state.completed.includes(epic.missions[i-1].id)&&!state.completed.includes(m.id));if(!next){el.textContent='';stopUnlockTicker();return;}const access=missionAccess(epic,epic.missions.indexOf(next));if(access.open){renderMissions();return;}el.textContent=formatRemaining(access.remaining);};tick();unlockTicker=setInterval(tick,1000);}
+let currentEpic='ram',activeMission=null,attemptState={};
+function load(){try{const x=Object.assign({completed:[],best:0},JSON.parse(localStorage.getItem(KEY)||'{}'));x.completed=Array.isArray(x.completed)?x.completed:[];x.best=Number(x.best)||0;return x;}catch(e){return {completed:[],best:0};}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));updateHub();}
 function t(k){return copy[lang][k]||k;}
 function val(o){return o[lang]||o.en;}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function award(){const id=activeMission.id;if(!state.completed.includes(id)){state.completed.push(id);state.best+=100;const epic=EPICS.find(e=>e.id===currentEpic),idx=epic.missions.findIndex(m=>m.id===id),next=epic.missions[idx+1];if(next&&!state.completed.includes(next.id)&&!state.adUnlocked.includes(next.id))state.unlockAt[next.id]=Date.now()+UNLOCK_DELAY;if(window.APP_STATE){window.APP_STATE.xp+=40;window.APP_STATE.coins+=15;window.saveAppState();window.refreshDashboard();}}save();}
+function award(){const id=activeMission.id;if(!state.completed.includes(id)){state.completed.push(id);state.best+=100;if(window.APP_STATE){window.APP_STATE.xp+=40;window.APP_STATE.coins+=15;window.saveAppState();window.refreshDashboard();}}save();}
 function updateHub(){const el=$('itihasa-progress-label'),bar=$('itihasa-progress-bar');if(el)el.textContent=`${state.completed.length} / 50 missions`;if(bar)bar.style.width=`${Math.min(100,state.completed.length/50*100)}%`;}
 function render(){
  $('it-lang-en').classList.toggle('active',lang==='en');$('it-lang-te').classList.toggle('active',lang==='te');
@@ -115,36 +109,52 @@ function render(){
  renderMissions();updateHub();
 }
 function renderMissions(){
- stopUnlockTicker();
  const epic=EPICS.find(e=>e.id===currentEpic),area=$('itihasa-mission-area');
  if(activeMission){renderMission(area,epic,activeMission);return;}
- ensureNextUnlock(epic);
- const doneCount=epic.missions.filter(m=>state.completed.includes(m.id)).length;
- const step=112, mapHeight=epic.missions.length*step+28;
- const points=epic.missions.map((m,i)=>({x:i%2===0?25:75,y:step/2+i*step}));
- const pathD=points.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' ');
- const nextIndex=epic.missions.findIndex((m,i)=>i>0&&state.completed.includes(epic.missions[i-1].id)&&!state.completed.includes(m.id));
- const nextAccess=nextIndex>=0?missionAccess(epic,nextIndex):null;
- const timerCard=nextIndex>=0&&!nextAccess.open?`<div class="it-unlock-card"><div class="it-unlock-copy"><strong>${lang==='te'?'తదుపరి మిషన్ త్వరలో':'Next mission unlocks in'}</strong><span>${lang==='te'?'ఉచితంగా 24 గంటల్లో తెరుచుకుంటుంది':'Free unlock after 24 hours'}</span></div><strong class="it-unlock-countdown" id="it-unlock-countdown">${formatRemaining(nextAccess.remaining)}</strong><div class="it-reward-note">${lang==='te'?'వీడియో రివార్డ్ త్వరలో అందుబాటులో ఉంటుంది':'Rewarded video option will be enabled after ad-provider integration.'}</div><button type="button" class="it-reward-button" disabled aria-disabled="true">▶ ${lang==='te'?'వీడియో చూసి వెంటనే తెరవండి':'Watch video to unlock now'} · ${lang==='te'?'త్వరలో':'Coming soon'}</button></div>`:'';
- area.innerHTML=`<div class="mission-head"><div><span class="sam-kicker">${t('missions')}</span><h2>${t('choose')}</h2><p>${epic.title} · ${epic.missions.length} story levels</p></div><span class="mission-progress">${doneCount} / ${epic.missions.length} ${t('completed')}</span></div>
- <div class="it-level-legend"><span><i class="legend-dot open"></i> ${lang==='te'?'తెరిచి ఉంది':'Unlocked'}</span><span><i class="legend-dot done"></i> ${lang==='te'?'పూర్తయింది':'Completed'}</span><span><i class="legend-dot locked"></i> ${lang==='te'?'లాక్ చేయబడింది':'Locked'}</span></div>
- ${timerCard}
- <div class="it-level-map it-candy-map" style="--it-map-height:${mapHeight}px"><svg class="it-candy-path" viewBox="0 0 100 ${mapHeight}" preserveAspectRatio="none" aria-hidden="true"><path d="${pathD}"/></svg>${epic.missions.map((m,i)=>{const access=missionAccess(epic,i),done=access.done,unlocked=access.open,status=done?'done':unlocked?'open':'locked',side=i%2===0?'left':'right';return `<div class="it-level-step ${side}" style="--step-y:${14+i*step}px"><div class="it-level-slot"><button type="button" class="it-level-node ${status}" data-mission="${m.id}" ${unlocked?'':'disabled'} aria-label="${status==='locked'?'Locked level ':status==='done'?'Completed level ':'Level '}${i+1}: ${safe(val(m.title))}"><span class="it-level-number">${i+1}</span><span class="it-level-icon">${status==='locked'?'🔒':done?'⭐':m.icon}</span><span class="it-level-state">${status==='locked'?(lang==='te'?'లాక్':'LOCKED'):done?(lang==='te'?'పూర్తి':'DONE'):(lang==='te'?'ఆడండి':'PLAY')}</span></button><span class="it-level-name">${safe(val(m.title))}</span></div></div>`}).join('')}</div>
- <p class="it-level-hint">${lang==='te'?'ప్రతి మిషన్ పూర్తి చేసిన తర్వాత తదుపరి మిషన్ 24 గంటల్లో ఉచితంగా తెరుచుకుంటుంది. పూర్తయిన మిషన్లను మళ్లీ ఆడవచ్చు.':'Complete a mission to start a 24-hour free unlock for the next one. Completed missions can be replayed anytime.'}</p><p class="story-note">${t('source')}</p>`;
- area.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const m=epic.missions.find(x=>x.id===b.dataset.mission);if(!m)return;activeMission=m;attemptState={};renderMissions();});
- if(nextIndex>=0&&!nextAccess.open)startUnlockTicker();
+ area.innerHTML=`<div class="mission-head"><div><span class="sam-kicker">${t('missions')}</span><h2>${t('choose')}</h2><p>${epic.title} · 25 interactive missions</p></div><span class="mission-progress">${state.completed.filter(id=>id.startsWith(currentEpic)).length} / 25 ${t('completed')}</span></div><div class="mission-grid">${epic.missions.map((m,i)=>{const done=state.completed.includes(m.id);return `<article class="mission-card ${done?'done':''}" data-type="${m.type}"><div class="mission-icon">${m.icon}</div><span class="mission-type">${m.type==='timeline'?'TIMELINE':m.type==='match'?'CHARACTER MATCH':'HIDDEN CLUES'}</span><h3>${val(m.title)}</h3><p>${val(m.desc)}</p><button data-mission="${m.id}">${done?'✓ '+t('replay'):t('start')} ↗</button></article>`}).join('')}</div><p class="story-note">${t('source')}</p>`;
+ area.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{activeMission=epic.missions.find(m=>m.id===b.dataset.mission);attemptState={};renderMissions();});
 }
 function renderMission(area,epic,m){
  area.dataset.finished='';area.dataset.epic=epic.id;
- let html=`<section class="challenge-panel"><div class="challenge-top"><span class="sam-kicker">${epic.title.toUpperCase()} · ${m.icon} ${val(m.title)}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><h2>${m.type==='timeline'?t('timeline'):m.type==='match'?t('match'):t('discover')}</h2><p class="challenge-desc">${val(m.desc)}</p>`;
+ let html=`<section class="challenge-panel"><div class="challenge-top"><span class="sam-kicker">${epic.title.toUpperCase()} · ${m.icon} ${val(m.title)}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><h2>${m.type==='timeline'?t('timeline'):m.type==='match'?t('match'):t('discover')}</h2><p class="challenge-desc">${val(m.desc)}</p><button type="button" class="challenge-next" id="it-quiz-start">${lang==='te'?'జ్ఞాన పరీక్ష ప్రారంభించండి':'Take the 10-question knowledge quiz'} ✦</button><div id="it-quiz-area"></div>`;
  if(m.type==='timeline')html+=timelineHTML(m);
  if(m.type==='match')html+=matchHTML(m);
  if(m.type==='discover')html+=discoverHTML(m);
  html+='</section>';area.innerHTML=html;
  $('it-back').onclick=()=>{activeMission=null;renderMissions();};
+ $('it-quiz-start').onclick=()=>startMissionQuiz(m,area);
  if(m.type==='timeline')bindTimeline(m,area);
  if(m.type==='match')bindMatch(m,area);
  if(m.type==='discover')bindDiscover(m,area);
+}
+function missionFacts(m){
+ if(m.type==='timeline')return m.events.map(x=>({q:x.en,te:x.te,a:x.en,ate:x.te,why:x.en,whyte:x.te}));
+ if(m.type==='match')return m.pairs.map(x=>({q:x.a.en,te:x.a.te,a:x.b.en,ate:x.b.te,why:x.a.en+' is associated with '+x.b.en+'.',whyte:x.a.te+' — '+x.b.te}));
+ return m.clues.map(x=>({q:x.en,te:x.te,a:x.hint.en,ate:x.hint.te,why:x.hint.en,whyte:x.hint.te}));
+}
+function missionQuestionBank(m){
+ const facts=missionFacts(m),out=[];
+ const stems=lang==='te'?['ఈ మిషన్‌లో “{q}” కు సరైన వివరణ ఏది?','“{q}” తో సంబంధం ఉన్న అంశం ఏది?','కథా ఆధారాల ప్రకారం “{q}” ను ఏది వివరిస్తుంది?','“{q}” గురించి సరైన విషయం ఏది?','ఈ ఘట్టంలో “{q}” ఎందుకు ముఖ్యమైనది?']:['In this mission, which statement best describes “{q}”?','Which detail is associated with “{q}”?','According to this mission’s story clues, what explains “{q}”?','Which statement about “{q}” is correct?','Why is “{q}” relevant to this episode?'];
+ const wrongPool=facts.map(x=>lang==='te'?x.ate:x.a);
+ for(let i=0;i<25;i++){
+  const f=facts[i%facts.length], stem=stems[i%stems.length].replace('{q}',lang==='te'?f.te:f.q);
+  const correct=lang==='te'?f.ate:f.a;
+  let opts=[correct];
+  for(let j=1;j<wrongPool.length&&opts.length<4;j++){const w=wrongPool[(i+j)%wrongPool.length];if(w!==correct&&!opts.includes(w))opts.push(w);}
+  const fallbacks=lang==='te'?['ఇతిహాసంలోని మరో ఘట్టం','సంబంధం లేని ప్రదేశం','సరైనది కాని అభిప్రాయం']:['A different episode in the epic','An unrelated place','An unsupported interpretation'];
+  for(const w of fallbacks)if(opts.length<4&&!opts.includes(w))opts.push(w);
+  const shift=(i*3)%opts.length;opts=opts.slice(shift).concat(opts.slice(0,shift));
+  out.push({id:i+1,level:i<5?'Beginner':i<15?'Intermediate':'Advanced',levelTe:i<5?'ప్రారంభం':i<15?'మధ్యస్థం':'ఉన్నతం',question:stem,options:opts,answer:opts.indexOf(correct),explanation:lang==='te'?f.whyte:f.why});
+ }
+ return out;
+}
+function startMissionQuiz(m,area){
+ const bank=missionQuestionBank(m),chosen=[...bank].sort(()=>Math.random()-.5).slice(0,10);let n=0,score=0,locked=false;
+ const host=$('it-quiz-area');
+ function show(){locked=false;if(n>=chosen.length){const key='sammohana_itihasa_quiz_v1',data=JSON.parse(localStorage.getItem(key)||'{}');data[m.id]=Math.max(data[m.id]||0,score);localStorage.setItem(key,JSON.stringify(data));host.innerHTML=`<div class="challenge-feedback"><h3>${lang==='te'?'పరీక్ష పూర్తయింది':'Quiz complete'}</h3><p>${lang==='te'?'మీ స్కోరు':'Your score'}: <b>${score} / 10</b></p><p>${lang==='te'?'ఈ స్కోరు మిషన్ పూర్తి స్థితిని మార్చదు.':'Quiz scores are saved separately and do not change mission completion.'}</p><button class="challenge-next" id="it-quiz-retry">${lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try another set'} ↻</button></div>`;$('it-quiz-retry').onclick=()=>startMissionQuiz(m,area);return;}
+ const q=chosen[n];host.innerHTML=`<div class="quiz-panel"><div class="mission-progress">${lang==='te'?q.levelTe:q.level} · ${n+1} / 10</div><h3>${q.question}</h3><div class="challenge-options">${q.options.map((o,i)=>`<button type="button" class="challenge-option" data-quiz-option="${i}">${safe(o)}</button>`).join('')}</div><div class="challenge-feedback" id="it-quiz-feedback"></div></div>`;
+ host.querySelectorAll('[data-quiz-option]').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const pick=+b.dataset.quizOption,ok=pick===q.answer;if(ok)score++;host.querySelectorAll('[data-quiz-option]').forEach(x=>{x.disabled=true;if(+x.dataset.quizOption===q.answer)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('it-quiz-feedback').innerHTML=`<b>${ok?(lang==='te'?'సరైన సమాధానం':'Correct'):(lang==='te'?'సరైన సమాధానం':'Correct answer')+': '+safe(q.options[q.answer])}</b><p>${safe(q.explanation)}</p><button class="challenge-next" id="it-quiz-next">${lang==='te'?'తదుపరి':'Next'} →</button>`;$('it-quiz-next').onclick=()=>{n++;show();};});}
+ show();
 }
 function timelineHTML(m){const items=[...m.events].sort(()=>Math.random()-.5);attemptState.order=attemptState.order||[];return `<div class="challenge-options timeline-options">${items.map(ev=>{const done=attemptState.order.includes(ev.id);return `<button class="challenge-option ${done?'correct':''}" data-event="${ev.id}" ${done?'disabled':''}>${done?(attemptState.order.indexOf(ev.id)+1)+'. ':''}${val(ev)}</button>`}).join('')}</div><div class="challenge-feedback" id="it-feedback">${attemptState.order.length?`${attemptState.order.length} / ${m.events.length}`:t('tip')}</div>`;}
 function bindTimeline(m,area){attemptState.order=attemptState.order||[];area.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=+b.dataset.event,expected=attemptState.order.length+1;if(id===expected){attemptState.order.push(id);b.disabled=true;b.classList.add('correct');b.textContent=expected+'. '+val(m.events.find(x=>x.id===id));if(attemptState.order.length===m.events.length)finishMission(area);else $('it-feedback').textContent=t('correct');}else{$('it-feedback').textContent=t('wrong');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);}});}
@@ -154,7 +164,6 @@ function discoverHTML(m){const labels=lang==='en'?['Ancient tree','Hidden token'
 function bindDiscover(m,area){attemptState.found=attemptState.found||[];area.querySelectorAll('[data-clue]').forEach(b=>b.onclick=()=>{const i=+b.dataset.clue;if(attemptState.found.includes(i))return;attemptState.found.push(i);b.classList.add('found');$('clue-'+i).classList.add('found');$('it-feedback').textContent=`${t('found')}: ${attemptState.found.length} / 3 — ${val(m.clues[i].hint)}`;if(attemptState.found.length===m.clues.length)finishMission(area);});}
 function finishMission(area){if(area.dataset.finished==='yes')return;area.dataset.finished='yes';award();const old=area.querySelector('.challenge-feedback');if(old)old.innerHTML=`<b>✦ ${t('done')}</b><br>${t('xp')}: +40`;const btn=document.createElement('button');btn.className='challenge-next';btn.textContent=t('next')+' →';btn.onclick=()=>{activeMission=null;renderMissions();};area.querySelector('.challenge-panel').appendChild(btn);if(window.launchConfetti)window.launchConfetti();}
 function bindLang(){ $('it-lang-en').onclick=()=>setLang('en');$('it-lang-te').onclick=()=>setLang('te');}
-window.openItihasaMissions=()=>{activeMission=null;renderMissions();};
 function setLang(v){lang=v;localStorage.setItem('sammohana_itihasa_lang',lang);render();}
 document.addEventListener('DOMContentLoaded',()=>{bindLang();document.querySelectorAll('[data-sam-home]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-dashboard').classList.add('active');if(window.refreshDashboard)window.refreshDashboard();});$('btn-play-itihasa').onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-itihasa').classList.add('active');render();};render();});
 })();
