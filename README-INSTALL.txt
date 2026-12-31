@@ -1,21 +1,20 @@
-SAMMOHANA — game scrolling fix V2
+SAMMOHANA — ITIHASA YATRA DAY 1 PILOT
 
-The previous fix restored body scrolling, but the mobile browser is still not scrolling
-the game content reliably. This version makes the active game screen itself the scroll
-container (fixed to the phone viewport with overflow-y:auto and touch-action:pan-y).
-The dashboard remains locked to its artwork and the game header stays sticky.
+Upload both files to the repository root:
+- itihasa-yatra-pilot.js
+- itihasa-yatra-pilot.css
 
-Applies to:
-- Word Quest (#view-word)
-- Itihasa Yatra (#view-itihasa)
-- MindSprint (#view-mind)
+In index.html, add this line after the existing game scripts (after itihasa-yatra.js):
+<script src="itihasa-yatra-pilot.js"></script>
 
-Upload:
-1. Replace repository-root sammohana-royal-arcade.css with this file.
-2. Keep the existing sammohana-reference-lobby.png and all other files unchanged.
-3. Do not replace index.html or any game JavaScript/data files.
-4. Reload:
-   https://vamsiakuthota-create.github.io/Sammohana/?v=game-scroll-v2
+The JS automatically loads the CSS file. Do not remove or replace existing Itihasa Yatra files.
 
-This ZIP contains only the CSS and instructions. Archive integrity was checked.
-It has not been deployed or live-tested from this session.
+WHAT YOU WILL SEE
+- First Ramayana mission (The Forest Trail) becomes a 25-question learning trail.
+- Colourful story intro, progress bar, 25 MCQs, instant feedback and short explanations.
+- English and Telugu question/answer text.
+- Completion screen with XP and coin rewards.
+- Other 49 missions and Word Quest/MindSprint remain unchanged.
+
+This is a visual/interaction pilot for Day 1, not yet the complete 50-day calendar-lock rollout.
+The other missions continue using their current activity formats. Progress is stored in this browser/device.
