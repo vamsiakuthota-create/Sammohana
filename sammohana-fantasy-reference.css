@@ -1,0 +1,17 @@
+/* Exact-reference dashboard layer. Existing game views and their logic remain untouched. */
+#view-dashboard.active{min-height:100svh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 45%,#27345c 0%,#101a3b 48%,#060b20 100%)!important;padding:0!important}
+#view-dashboard>.sam-topbar,#view-dashboard>.sam-dashboard,#view-dashboard>.royal-bottom-nav{display:none!important}
+#view-dashboard .fantasy-reference-stage{position:relative;width:min(100vw,91.4svh);max-width:100%;aspect-ratio:1170/1280;flex:0 0 auto;overflow:hidden;isolation:isolate;box-shadow:0 0 55px #050817aa}
+#view-dashboard .fantasy-reference-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none}
+#view-dashboard .fantasy-hotspot{position:absolute;z-index:3;display:block;border:0;background:transparent;border-radius:18px;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#view-dashboard .fantasy-hotspot:focus-visible{outline:3px solid #fff4b8;outline-offset:-5px;background:#fff2a51c}
+#view-dashboard .portal-itihasa{left:2%;top:29%;width:31%;height:42%}
+#view-dashboard .portal-word{left:34%;top:25%;width:32%;height:46%}
+#view-dashboard .portal-mind{left:67%;top:29%;width:31%;height:42%}
+#view-dashboard .nav-daily{left:5%;top:85%;width:18%;height:12%}
+#view-dashboard .nav-leaderboard{left:23%;top:85%;width:22%;height:12%}
+#view-dashboard .nav-rewards{left:43%;top:84%;width:15%;height:14%;border-radius:50%}
+#view-dashboard .nav-progress{left:59%;top:85%;width:18%;height:12%}
+#view-dashboard .nav-settings{left:78%;top:85%;width:17%;height:12%}
+@media(max-aspect-ratio: 5/8){#view-dashboard .fantasy-reference-stage{width:min(100vw,91.4svh)}}
+@media(min-width:700px){#view-dashboard .fantasy-reference-stage{width:min(91.4svh, min(100vw,760px))}}
