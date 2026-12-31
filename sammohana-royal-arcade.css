@@ -1,91 +1,78 @@
-/* SAMMOHANA — Royal Courtyard v2
-   Dashboard-only visual rebuild. Existing game markup, IDs, scripts and progress storage remain intact. */
-:root{--royal-gold:#f5cf82;--royal-cream:#fff4d9;--royal-night:#090f25}
-#view-dashboard.active{position:relative;isolation:isolate;display:flex!important;flex-direction:column;min-height:100svh;min-height:100dvh;overflow:hidden;color:var(--royal-cream);background:#0a1530 url("sammohana-royal-courtyard.svg") center 48%/cover no-repeat!important}
-#view-dashboard.active:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,28,.84),rgba(8,19,39,.24) 28%,rgba(7,16,34,.10) 58%,rgba(5,9,24,.88))}
-#view-dashboard .sam-topbar{position:relative;z-index:5;min-height:94px;flex:0 0 auto;padding:13px 18px 10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(6,11,29,.94),rgba(11,22,43,.68))!important;border:0!important;border-bottom:1px solid rgba(244,201,115,.5)!important;box-shadow:0 8px 28px #0005!important;backdrop-filter:blur(12px)}
-#view-dashboard .sam-brand{margin:0;gap:11px}
-#view-dashboard .sam-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:2px solid #f7d48c;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f8d995,#a75c39 42%,#291a42 75%);color:#fff4c9;font-size:29px;box-shadow:0 0 0 4px #f7d48c20,0 0 25px #f6bd5c8c}
-#view-dashboard .sam-brand h1{font:900 clamp(25px,4vw,39px)/.95 Georgia,serif;letter-spacing:.09em;color:#ffe7ad;text-shadow:0 2px #67351f,0 0 18px #ffc66d}
-#view-dashboard .sam-brand .brand-sub{display:block;margin-top:7px;text-align:center;color:#f9e8c8;font:800 8px/1 "DM Sans",sans-serif;letter-spacing:.24em}
-#view-dashboard .sam-stats{position:absolute;right:16px;top:12px;display:flex;align-items:center;gap:6px;max-width:35%;flex-wrap:wrap;justify-content:flex-end}
-#view-dashboard .sam-stats .pill{padding:6px 9px;border:1px solid #eac47788;border-radius:30px;background:#101b36e8;color:#fff0c7;font-size:10px;font-weight:900}
-#view-dashboard .sam-stats button{min-height:31px;padding:5px 9px;border:1px solid #e8bd70;border-radius:10px;background:linear-gradient(#89542f,#48263b);color:#fff0cb;font-size:10px}
-#view-dashboard .sam-stats #btn-avatar,#view-dashboard .sam-stats #btn-help{display:none!important}
-#view-dashboard .sam-dashboard{position:relative;z-index:1;flex:1;width:100%;max-width:1450px;min-height:0;margin:0 auto;padding:clamp(10px,2vh,22px) clamp(12px,3vw,36px) 10px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:visible}
-#view-dashboard .sam-welcome,#view-dashboard .sam-section-head,#view-dashboard .sam-daily-strip,#view-dashboard .sam-footer{display:none!important}
-#view-dashboard .sam-game-grid{position:relative;isolation:isolate;flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1fr);grid-template-areas:"itihasa word mind";align-items:stretch;gap:clamp(10px,2vw,28px);padding:10px 2% 20px}
-#view-dashboard .sam-game-grid:before{content:"";position:absolute;z-index:-1;left:5%;right:5%;bottom:2%;height:16%;border-radius:50%;background:radial-gradient(ellipse,#ffd88a66,#2cbbd22b 46%,transparent 72%);filter:blur(16px)}
-#view-dashboard .sam-game-grid:after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:1%;height:7%;border:3px solid #dcae62;border-radius:50%;background:linear-gradient(#f4d18a55,#1a1b35e8);box-shadow:0 7px 0 #291a2d,0 0 24px #f4bb5d77;transform:perspective(500px) rotateX(12deg)}
-#view-dashboard .sam-game-card{position:relative;isolation:isolate;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow:visible;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:transform .22s ease,filter .22s ease}
-#view-dashboard .sam-itihasa-card{grid-area:itihasa;transform:translateY(2%)}
-#view-dashboard .sam-word-card{grid-area:word;z-index:2;transform:translateY(-2%)}
-#view-dashboard .sam-mind-card{grid-area:mind;transform:translateY(2%)}
-#view-dashboard .sam-game-card:before{content:"";position:absolute;z-index:-1;inset:4% 1% 7%;border:5px solid #e6b967;border-bottom:0;border-radius:49% 49% 12px 12px/20% 20% 12px 12px;background:linear-gradient(180deg,#75472cbd,#34223ced 62%,#10172ff5);box-shadow:inset 0 0 0 4px #fff0c522,0 0 30px #e8a83e66,0 16px 32px #0008}
-#view-dashboard .sam-word-card:before{inset:0 0 5%;border-color:#7ceeff;background:linear-gradient(180deg,#1c91b7bd,#173d79ed 60%,#07152ff5);box-shadow:inset 0 0 0 5px #d7ffff25,0 0 0 3px #4eddf533,0 0 42px #32d8ff99,0 18px 35px #0009}
-#view-dashboard .sam-mind-card:before{border-color:#c39aff;background:linear-gradient(180deg,#7448a7c9,#35276aed 60%,#10152ff5);box-shadow:inset 0 0 0 4px #f0d8ff20,0 0 34px #a76cff88,0 16px 32px #0008}
-#view-dashboard .sam-card-art{position:relative;z-index:1;flex:1 1 auto;min-height:0;width:100%;margin:0;padding:clamp(36px,5vh,65px) 2% 0;overflow:hidden;border-radius:48% 48% 0 0/19% 19% 0 0!important;background:transparent!important;display:flex;align-items:center;justify-content:center}
-#view-dashboard .sam-card-art img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 15px #000b);transform:scale(1.03)}
-#view-dashboard .sam-word-card .sam-card-art{padding:clamp(45px,6vh,76px) 0 0}
-#view-dashboard .sam-card-index{position:absolute;z-index:5;top:5%;left:50%;transform:translateX(-50%);max-width:94%;white-space:nowrap;padding:6px 10px;border:1px solid #f4cf7b;border-radius:30px;background:#0c1530ed;color:#fff0ce;font-size:clamp(7px,.8vw,10px);font-weight:900;letter-spacing:.07em}
-#view-dashboard .sam-art-orb{display:none!important}
-#view-dashboard .sam-card-content{position:relative;z-index:3;flex:0 0 auto;width:100%;min-height:155px;padding:0 7% 13%!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center;background:transparent!important;border:0!important}
-#view-dashboard .sam-card-label{display:block!important;margin:0;color:#ffe0a0;font-size:clamp(7px,.82vw,10px);font-weight:900;letter-spacing:.08em;text-shadow:0 2px 6px #000}
-#view-dashboard .sam-word-card .sam-card-label{color:#a9f7ff}
-#view-dashboard .sam-mind-card .sam-card-label{color:#e4caff}
-#view-dashboard .sam-card-content h3{width:100%;margin:0;padding:10px 4px;border:3px solid #ffc65b;border-radius:15px;background:linear-gradient(#a9471f,#4d1018);color:#fff4d5;font:900 clamp(15px,1.9vw,24px)/1.05 Georgia,serif;text-shadow:0 2px 2px #4b1c0a;box-shadow:inset 0 0 0 3px #ffe59f22,0 5px 0 #451b18}
-#view-dashboard .sam-word-card .sam-card-content h3{background:linear-gradient(#1667a2,#092653);border-color:#5ce9ff;box-shadow:inset 0 0 0 3px #a0f7ff22,0 5px 0 #08203d}
-#view-dashboard .sam-mind-card .sam-card-content h3{background:linear-gradient(#7135ad,#27104f);border-color:#d1a4ff;box-shadow:inset 0 0 0 3px #f0d3ff22,0 5px 0 #210e3e}
-#view-dashboard .sam-card-content p{display:block!important;min-height:0;margin:0;color:#f3e9d6;font-size:clamp(8px,.88vw,11px);line-height:1.35;text-shadow:0 2px 5px #000}
-#view-dashboard .sam-card-progress,#view-dashboard .sam-card-content>.progress-track,#view-dashboard .sam-card-foot .chip{display:none!important}
-#view-dashboard .sam-card-foot{display:block!important;margin:3px 0 0;padding:0;width:100%}
-#view-dashboard .sam-play-btn{width:100%;min-height:42px;padding:0 8px;border:2px solid #fff0bc;border-radius:999px;background:linear-gradient(#fff0b9,#efa936);color:#3a2109;font-size:clamp(8px,.9vw,11px);font-weight:1000;box-shadow:0 5px 0 #8a4c1d}
-#view-dashboard .sam-word-card .sam-play-btn{background:linear-gradient(#d9fbff,#36cbe7);border-color:#eaffff;color:#08223d;box-shadow:0 5px 0 #12678d}
-#view-dashboard .sam-mind-card .sam-play-btn{background:linear-gradient(#f4eaff,#b789ff);border-color:#fff0ff;color:#291143;box-shadow:0 5px 0 #5c328d}
-#view-dashboard .royal-bottom-nav{position:relative;z-index:8;flex:0 0 auto;width:min(96%,1040px);margin:0 auto max(9px,env(safe-area-inset-bottom));padding:8px 12px 7px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border:2px solid #d99b4d;border-radius:28px;background:linear-gradient(#392030f7,#0e0f27fa);box-shadow:0 0 0 5px #ffc14f1f,0 10px 25px #0009}
-#view-dashboard .royal-bottom-nav button{min-width:0;min-height:54px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#ffe5a0}
-#view-dashboard .royal-bottom-nav .nav-glyph{font-size:24px;line-height:1;text-shadow:0 0 12px #ffbb3da6}
-#view-dashboard .royal-bottom-nav small{font:800 clamp(7px,.9vw,10px)/1.1 "DM Sans",sans-serif;color:#fff4dc;white-space:nowrap}
-#view-dashboard .royal-bottom-nav .nav-reward{min-height:70px;margin-top:-17px;border:3px solid #f6c65f;border-radius:50%;background:radial-gradient(circle at 50% 28%,#8c3a68,#32133f 70%);box-shadow:0 0 0 5px #ffc6502e,0 0 22px #ffb1369e}
-@media(max-width:760px){
- #view-dashboard.active{background-position:center center;background-size:auto 100%;background-attachment:scroll!important}
- #view-dashboard .sam-topbar{min-height:91px;padding:8px 4px}
- #view-dashboard .sam-brand{margin:15px auto 0;gap:7px}
- #view-dashboard .sam-mark{width:37px;height:37px;flex-basis:37px;font-size:22px}
- #view-dashboard .sam-brand h1{font-size:clamp(20px,5.6vw,27px)}
- #view-dashboard .sam-brand .brand-sub{font-size:6px;letter-spacing:.13em}
- #view-dashboard .sam-stats{top:4px;left:3px;right:3px;max-width:none;justify-content:center;flex-wrap:nowrap;gap:3px}
- #view-dashboard .sam-stats .pill{font-size:7px;padding:4px 5px}
- #view-dashboard .sam-stats button{min-height:22px;font-size:7px;padding:3px 5px}
- #view-dashboard .sam-dashboard{padding:5px 4px 4px;gap:4px}
- #view-dashboard .sam-game-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.12fr) minmax(0,.96fr);gap:3px;padding:7px 1% 16px}
- #view-dashboard .sam-game-card:before{border-width:3px}
- #view-dashboard .sam-card-art{padding:34px 0 0}
- #view-dashboard .sam-word-card .sam-card-art{padding:42px 0 0}
- #view-dashboard .sam-card-content{min-height:120px;padding:0 4% 17%!important;gap:5px}
- #view-dashboard .sam-card-label{font-size:clamp(5px,1.3vw,7px);letter-spacing:0}
- #view-dashboard .sam-card-index{font-size:clamp(5px,1.35vw,7px);padding:4px 4px;letter-spacing:0}
- #view-dashboard .sam-card-content h3{font-size:clamp(9px,2.65vw,13px);padding:7px 1px;border-width:2px;border-radius:10px}
- #view-dashboard .sam-card-content p{font-size:clamp(6px,1.65vw,8px);line-height:1.25}
- #view-dashboard .sam-play-btn{min-height:31px;padding:0 3px;font-size:clamp(6px,1.55vw,8px);white-space:nowrap}
- #view-dashboard .royal-bottom-nav{width:calc(100% - 12px);padding:6px 4px 5px;gap:1px}
- #view-dashboard .royal-bottom-nav button{min-height:47px}
- #view-dashboard .royal-bottom-nav .nav-glyph{font-size:21px}
- #view-dashboard .royal-bottom-nav small{font-size:clamp(6px,1.55vw,8px)}
- #view-dashboard .royal-bottom-nav .nav-reward{min-height:61px;margin-top:-14px}
+/*
+ SAMMOHANA — reference-image dashboard build
+ Uses the exact supplied lobby artwork as the dashboard canvas.
+ Existing game views, game launch handlers, state and localStorage remain in index.html/app scripts.
+ Replace sammohana-royal-arcade.css and add sammohana-reference-lobby.png to the repository root.
+*/
+#view-dashboard.view.active{
+  position:relative!important;display:block!important;
+  width:100%;height:100vh;height:100dvh;min-height:0!important;
+  overflow:hidden!important;padding:0!important;margin:0!important;
+  background:#080d25 url("sammohana-reference-lobby.png") center center/100% 100% no-repeat!important;
+  isolation:isolate;
 }
-@media(max-width:380px){
- #view-dashboard .sam-game-grid{gap:2px}
- #view-dashboard .sam-card-content{min-height:106px}
- #view-dashboard .sam-card-content p{display:none!important}
- #view-dashboard .sam-card-content h3{font-size:9px}
- #view-dashboard .sam-card-index{font-size:5px}
+#view-dashboard.view.active:before{content:none!important}
+html,body{height:100%;min-height:0;overflow:hidden}
+#view-dashboard .sam-topbar,
+#view-dashboard .sam-dashboard{display:contents!important}
+#view-dashboard .sam-brand,
+#view-dashboard .sam-welcome,
+#view-dashboard .sam-section-head,
+#view-dashboard .sam-daily-strip,
+#view-dashboard .sam-footer,
+#view-dashboard .sam-card-art,
+#view-dashboard .sam-card-content{display:none!important}
+#view-dashboard .sam-game-grid,
+#view-dashboard .sam-game-card,
+#view-dashboard .sam-card-foot{display:contents!important}
+#view-dashboard .sam-stats{display:contents!important}
+#view-dashboard .sam-stats>*{display:none!important}
+#view-dashboard .sam-game-card .sam-play-btn{
+  position:absolute!important;z-index:10;display:block!important;
+  width:27%;height:7.2%;min-height:0!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:28px!important;background:transparent!important;
+  color:transparent!important;box-shadow:none!important;font-size:0!important;
+  left:2.5%;top:68.2%;
 }
-@media(max-height:700px) and (min-width:761px){
- #view-dashboard .sam-topbar{min-height:78px}
- #view-dashboard .sam-dashboard{padding-top:4px;padding-bottom:4px}
- #view-dashboard .sam-card-content{min-height:128px;padding-bottom:9%!important;gap:5px}
- #view-dashboard .sam-card-content p{font-size:9px}
- #view-dashboard .royal-bottom-nav{padding:4px 10px}
+#view-dashboard #btn-play-word{left:36.3%;top:67.8%;width:27.5%;height:8.4%}
+#view-dashboard #btn-play-itihasa{left:2.2%;top:67.6%;width:29%;height:8.4%}
+#view-dashboard #btn-play-mind{left:68.6%;top:67.6%;width:29%;height:8.4%}
+#view-dashboard .sam-play-btn span{display:none!important}
+#view-dashboard .royal-bottom-nav{
+  position:absolute!important;z-index:12;left:3.5%;right:3.5%;bottom:1.2%;
+  width:auto!important;height:11.8%;margin:0!important;padding:0!important;
+  display:grid!important;grid-template-columns:repeat(5,1fr);gap:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
 }
-@media(prefers-reduced-motion:reduce){#view-dashboard .sam-game-card{transition:none!important}}
+#view-dashboard .royal-bottom-nav button{
+  min-width:0!important;min-height:0!important;width:100%;height:100%;
+  padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:transparent!important;box-shadow:none!important;
+}
+#view-dashboard .royal-bottom-nav button>*{opacity:0!important}
+#view-dashboard .royal-bottom-nav button:focus-visible,
+#view-dashboard .sam-play-btn:focus-visible{
+  outline:3px solid #fff4b8!important;outline-offset:-5px!important;
+}
+#view-dashboard #btn-daily-challenge{
+  position:absolute!important;z-index:11;left:42%;top:2%;width:17%;height:5%;
+  display:block!important;opacity:0!important;pointer-events:auto!important;
+}
+#view-dashboard #btn-achievements{
+  position:absolute!important;z-index:11;left:79%;top:2%;width:13%;height:5%;
+  display:block!important;opacity:0!important;pointer-events:auto!important;
+}
+#view-dashboard #btn-settings{
+  position:absolute!important;z-index:11;left:89%;top:2%;width:9%;height:5%;
+  display:block!important;opacity:0!important;pointer-events:auto!important;
+}
+/* Dashboard image itself carries the decorative HUD. Hide unused original controls. */
+#view-dashboard #btn-daily-reward,
+#view-dashboard #btn-avatar,#view-dashboard #btn-help{display:none!important}
+@media(max-width:600px){
+  #view-dashboard.view.active{background-size:100% 100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #view-dashboard *{animation:none!important;transition:none!important}
+}
