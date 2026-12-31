@@ -1,78 +1,25 @@
-/*
- SAMMOHANA — reference-image dashboard build
- Uses the exact supplied lobby artwork as the dashboard canvas.
- Existing game views, game launch handlers, state and localStorage remain in index.html/app scripts.
- Replace sammohana-royal-arcade.css and add sammohana-reference-lobby.png to the repository root.
-*/
-#view-dashboard.view.active{
-  position:relative!important;display:block!important;
-  width:100%;height:100vh;height:100dvh;min-height:0!important;
-  overflow:hidden!important;padding:0!important;margin:0!important;
-  background:#080d25 url("sammohana-reference-lobby.png") center center/100% 100% no-repeat!important;
-  isolation:isolate;
-}
+/* SAMMOHANA reference lobby: mobile touch-zone fix */
+html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
+#view-dashboard.view.active{position:relative!important;display:block!important;width:100%;height:100vh;height:100dvh;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;isolation:isolate;background:#080d25 url("sammohana-reference-lobby.png") center center/100% 100% no-repeat!important}
 #view-dashboard.view.active:before{content:none!important}
-html,body{height:100%;min-height:0;overflow:hidden}
-#view-dashboard .sam-topbar,
-#view-dashboard .sam-dashboard{display:contents!important}
-#view-dashboard .sam-brand,
-#view-dashboard .sam-welcome,
-#view-dashboard .sam-section-head,
-#view-dashboard .sam-daily-strip,
-#view-dashboard .sam-footer,
-#view-dashboard .sam-card-art,
-#view-dashboard .sam-card-content{display:none!important}
-#view-dashboard .sam-game-grid,
-#view-dashboard .sam-game-card,
-#view-dashboard .sam-card-foot{display:contents!important}
+#view-dashboard .sam-topbar,#view-dashboard .sam-dashboard{display:contents!important}
+#view-dashboard .sam-brand,#view-dashboard .sam-welcome,#view-dashboard .sam-section-head,#view-dashboard .sam-daily-strip,#view-dashboard .sam-footer,#view-dashboard .sam-card-art{display:none!important}
+#view-dashboard .sam-game-grid,#view-dashboard .sam-game-card,#view-dashboard .sam-card-content,#view-dashboard .sam-card-foot{display:contents!important}
 #view-dashboard .sam-stats{display:contents!important}
 #view-dashboard .sam-stats>*{display:none!important}
-#view-dashboard .sam-game-card .sam-play-btn{
-  position:absolute!important;z-index:10;display:block!important;
-  width:27%;height:7.2%;min-height:0!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:28px!important;background:transparent!important;
-  color:transparent!important;box-shadow:none!important;font-size:0!important;
-  left:2.5%;top:68.2%;
-}
-#view-dashboard #btn-play-word{left:36.3%;top:67.8%;width:27.5%;height:8.4%}
-#view-dashboard #btn-play-itihasa{left:2.2%;top:67.6%;width:29%;height:8.4%}
-#view-dashboard #btn-play-mind{left:68.6%;top:67.6%;width:29%;height:8.4%}
+#view-dashboard .sam-game-card .sam-play-btn{position:absolute!important;z-index:30;display:block!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:22px!important;background:transparent!important;color:transparent!important;box-shadow:none!important;font-size:0!important;line-height:0!important;opacity:.015!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+#view-dashboard #btn-play-itihasa{left:1.5%!important;top:28%!important;width:32%!important;height:40%!important}
+#view-dashboard #btn-play-word{left:34%!important;top:24%!important;width:32%!important;height:45%!important}
+#view-dashboard #btn-play-mind{left:66.5%!important;top:28%!important;width:32%!important;height:40%!important}
 #view-dashboard .sam-play-btn span{display:none!important}
-#view-dashboard .royal-bottom-nav{
-  position:absolute!important;z-index:12;left:3.5%;right:3.5%;bottom:1.2%;
-  width:auto!important;height:11.8%;margin:0!important;padding:0!important;
-  display:grid!important;grid-template-columns:repeat(5,1fr);gap:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;
-}
-#view-dashboard .royal-bottom-nav button{
-  min-width:0!important;min-height:0!important;width:100%;height:100%;
-  padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
-  background:transparent!important;color:transparent!important;box-shadow:none!important;
-}
+#view-dashboard .sam-play-btn:focus-visible{opacity:.2!important;outline:3px solid #fff4b8!important;outline-offset:-6px!important}
+#view-dashboard .royal-bottom-nav{position:absolute!important;z-index:40;left:3.5%!important;right:3.5%!important;bottom:1.1%!important;width:auto!important;height:11.8%!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}
+#view-dashboard .royal-bottom-nav button{position:relative!important;z-index:41;display:flex!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:transparent!important;box-shadow:none!important;opacity:.015!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
 #view-dashboard .royal-bottom-nav button>*{opacity:0!important}
-#view-dashboard .royal-bottom-nav button:focus-visible,
-#view-dashboard .sam-play-btn:focus-visible{
-  outline:3px solid #fff4b8!important;outline-offset:-5px!important;
-}
-#view-dashboard #btn-daily-challenge{
-  position:absolute!important;z-index:11;left:42%;top:2%;width:17%;height:5%;
-  display:block!important;opacity:0!important;pointer-events:auto!important;
-}
-#view-dashboard #btn-achievements{
-  position:absolute!important;z-index:11;left:79%;top:2%;width:13%;height:5%;
-  display:block!important;opacity:0!important;pointer-events:auto!important;
-}
-#view-dashboard #btn-settings{
-  position:absolute!important;z-index:11;left:89%;top:2%;width:9%;height:5%;
-  display:block!important;opacity:0!important;pointer-events:auto!important;
-}
-/* Dashboard image itself carries the decorative HUD. Hide unused original controls. */
-#view-dashboard #btn-daily-reward,
-#view-dashboard #btn-avatar,#view-dashboard #btn-help{display:none!important}
-@media(max-width:600px){
-  #view-dashboard.view.active{background-size:100% 100%!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #view-dashboard *{animation:none!important;transition:none!important}
-}
+#view-dashboard #btn-daily-challenge,#view-dashboard #btn-achievements,#view-dashboard #btn-settings{position:absolute!important;z-index:42;display:block!important;opacity:.015!important;pointer-events:auto!important;cursor:pointer!important}
+#view-dashboard #btn-daily-challenge{left:41%!important;top:1%!important;width:18%!important;height:6%!important}
+#view-dashboard #btn-achievements{left:79%!important;top:1%!important;width:12%!important;height:6%!important}
+#view-dashboard #btn-settings{left:89%!important;top:1%!important;width:10%!important;height:6%!important}
+#view-dashboard #btn-daily-reward,#view-dashboard #btn-avatar,#view-dashboard #btn-help{display:none!important}
+@media(max-width:600px){#view-dashboard.view.active{background-position:center center!important;background-size:100% 100%!important}}
+@media(prefers-reduced-motion:reduce){#view-dashboard *{animation:none!important;transition:none!important}}
