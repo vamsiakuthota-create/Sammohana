@@ -2,6 +2,13 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='sammohana_itihasa_v1';
+const QUIZ_KEY='sammohana_itihasa_quiz_v1';
+let activeQuiz=null;
+function loadItihasaVisuals(){
+ if(!document.getElementById('itihasa-world-art-css')){const l=document.createElement('link');l.id='itihasa-world-art-css';l.rel='stylesheet';l.href='itihasa-world-art.css';document.head.appendChild(l);}
+ document.getElementById('itihasa-app')?.classList.add('itihasa-world-art');
+}
+
 const copy={
  en:{ram:'Ramayana',maha:'Mahabharata',ramDesc:'Follow Rama, Sita and Hanuman through forests, kingdoms and the journey to Lanka.',mahaDesc:'Explore the world of the Pandavas, Krishna and the great Kurukshetra story.',missions:'YOUR JOURNEY',choose:'Choose an epic to begin',completed:'completed',start:'Start mission',replay:'Replay mission',back:'All missions',next:'Next mission',done:'Mission complete',xp:'XP earned',source:'Story note: based on widely known epic episodes. Details can differ across regional and textual traditions.',timeline:'Put the moments in order',match:'Match the heroes and their associations',discover:'Explore the scene and find all hidden clues',correct:'Well done! The clue is correct.',wrong:'Not quite. Look carefully and try again.',found:'Clues found',complete:'All clues discovered!',tip:'Tap the glowing objects to investigate.'},
  te:{ram:'రామాయణం',maha:'మహాభారతం',ramDesc:'రాముడు, సీత, హనుమంతుల వనవాసం మరియు లంకా ప్రయాణంలోని ఘట్టాలను అన్వేషించండి.',mahaDesc:'పాండవులు, శ్రీకృష్ణుడు మరియు మహాభారతంలోని ముఖ్య ఘట్టాలను తెలుసుకోండి.',missions:'మీ యాత్ర',choose:'ప్రారంభించడానికి ఒక ఇతిహాసాన్ని ఎంచుకోండి',completed:'పూర్తి',start:'మిషన్ ప్రారంభించండి',replay:'మళ్లీ ఆడండి',back:'అన్ని మిషన్లు',next:'తదుపరి మిషన్',done:'మిషన్ పూర్తయింది',xp:'XP పొందారు',source:'కథా గమనిక: విస్తృతంగా తెలిసిన ఇతిహాస ఘట్టాల ఆధారంగా రూపొందించబడింది. ప్రాంతీయ, గ్రంథ సంప్రదాయాల ప్రకారం వివరాలు మారవచ్చు.',timeline:'ఘట్టాలను సరైన క్రమంలో అమర్చండి',match:'పాత్రలను వాటి అనుబంధాలతో జతపరచండి',discover:'దృశ్యాన్ని అన్వేషించి దాచిన ఆధారాలను కనుగొనండి',correct:'బాగుంది! సరైన ఆధారం.',wrong:'ఇంకోసారి జాగ్రత్తగా ప్రయత్నించండి.',found:'కనుగొన్న ఆధారాలు',complete:'అన్ని ఆధారాలు కనుగొన్నారు!',tip:'మెరుస్తున్న వస్తువులను తాకి పరిశీలించండి.'}
@@ -111,50 +118,22 @@ function render(){
 function renderMissions(){
  const epic=EPICS.find(e=>e.id===currentEpic),area=$('itihasa-mission-area');
  if(activeMission){renderMission(area,epic,activeMission);return;}
- area.innerHTML=`<div class="mission-head"><div><span class="sam-kicker">${t('missions')}</span><h2>${t('choose')}</h2><p>${epic.title} · 25 interactive missions</p></div><span class="mission-progress">${state.completed.filter(id=>id.startsWith(currentEpic)).length} / 25 ${t('completed')}</span></div><div class="mission-grid">${epic.missions.map((m,i)=>{const done=state.completed.includes(m.id);return `<article class="mission-card ${done?'done':''}" data-type="${m.type}"><div class="mission-icon">${m.icon}</div><span class="mission-type">${m.type==='timeline'?'TIMELINE':m.type==='match'?'CHARACTER MATCH':'HIDDEN CLUES'}</span><h3>${val(m.title)}</h3><p>${val(m.desc)}</p><button data-mission="${m.id}">${done?'✓ '+t('replay'):t('start')} ↗</button></article>`}).join('')}</div><p class="story-note">${t('source')}</p>`;
+ area.innerHTML=`<div class="mission-head"><div><span class="sam-kicker">${t('missions')}</span><h2>${t('choose')}</h2><p>${epic.title} · 25 interactive missions</p></div><span class="mission-progress">${state.completed.filter(id=>id.startsWith(currentEpic)).length} / 25 ${t('completed')}</span></div><div class="mission-grid">${epic.missions.map((m,i)=>{const done=state.completed.includes(m.id);return `<article class="mission-card ${done?'done':''}" data-type="${m.type}"><div class="mission-icon">${m.icon}</div><span class="mission-type">${m.type==='timeline'?'TIMELINE':m.type==='match'?'CHARACTER MATCH':'HIDDEN CLUES'}</span><h3>${val(m.title)}</h3><p>${val(m.desc)}</p><button data-mission="${m.id}">${done?'✓ '+t('replay'):t('start')} ↗</button><button class="mission-quiz-btn" data-mcq="${m.id}">📚 ${lang==='en'?'Chapter Quiz':'అధ్యాయ క్విజ్'}</button></article>`}).join('')}</div><p class="story-note">${t('source')}</p>`;
  area.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{activeMission=epic.missions.find(m=>m.id===b.dataset.mission);attemptState={};renderMissions();});
+ area.querySelectorAll('[data-mcq]').forEach(b=>b.onclick=()=>{activeMission=epic.missions.find(m=>m.id===b.dataset.mcq);attemptState={mode:'mcq',quizIndex:0,quizScore:0,quizAnswers:[],quizQuestions:buildQuizSet(b.dataset.mcq)};renderMissions();});
 }
 function renderMission(area,epic,m){
+ if(attemptState.mode==='mcq'){renderMcqMission(area,epic,m);return;}
  area.dataset.finished='';area.dataset.epic=epic.id;
- let html=`<section class="challenge-panel"><div class="challenge-top"><span class="sam-kicker">${epic.title.toUpperCase()} · ${m.icon} ${val(m.title)}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><h2>${m.type==='timeline'?t('timeline'):m.type==='match'?t('match'):t('discover')}</h2><p class="challenge-desc">${val(m.desc)}</p><button type="button" class="challenge-next" id="it-quiz-start">${lang==='te'?'జ్ఞాన పరీక్ష ప్రారంభించండి':'Take the 10-question knowledge quiz'} ✦</button><div id="it-quiz-area"></div>`;
+ let html=`<section class="challenge-panel"><div class="challenge-top"><span class="sam-kicker">${epic.title.toUpperCase()} · ${m.icon} ${val(m.title)}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><h2>${m.type==='timeline'?t('timeline'):m.type==='match'?t('match'):t('discover')}</h2><p class="challenge-desc">${val(m.desc)}</p>`;
  if(m.type==='timeline')html+=timelineHTML(m);
  if(m.type==='match')html+=matchHTML(m);
  if(m.type==='discover')html+=discoverHTML(m);
  html+='</section>';area.innerHTML=html;
  $('it-back').onclick=()=>{activeMission=null;renderMissions();};
- $('it-quiz-start').onclick=()=>startMissionQuiz(m,area);
  if(m.type==='timeline')bindTimeline(m,area);
  if(m.type==='match')bindMatch(m,area);
  if(m.type==='discover')bindDiscover(m,area);
-}
-function missionFacts(m){
- if(m.type==='timeline')return m.events.map(x=>({q:x.en,te:x.te,a:x.en,ate:x.te,why:x.en,whyte:x.te}));
- if(m.type==='match')return m.pairs.map(x=>({q:x.a.en,te:x.a.te,a:x.b.en,ate:x.b.te,why:x.a.en+' is associated with '+x.b.en+'.',whyte:x.a.te+' — '+x.b.te}));
- return m.clues.map(x=>({q:x.en,te:x.te,a:x.hint.en,ate:x.hint.te,why:x.hint.en,whyte:x.hint.te}));
-}
-function missionQuestionBank(m){
- const facts=missionFacts(m),out=[];
- const stems=lang==='te'?['ఈ మిషన్‌లో “{q}” కు సరైన వివరణ ఏది?','“{q}” తో సంబంధం ఉన్న అంశం ఏది?','కథా ఆధారాల ప్రకారం “{q}” ను ఏది వివరిస్తుంది?','“{q}” గురించి సరైన విషయం ఏది?','ఈ ఘట్టంలో “{q}” ఎందుకు ముఖ్యమైనది?']:['In this mission, which statement best describes “{q}”?','Which detail is associated with “{q}”?','According to this mission’s story clues, what explains “{q}”?','Which statement about “{q}” is correct?','Why is “{q}” relevant to this episode?'];
- const wrongPool=facts.map(x=>lang==='te'?x.ate:x.a);
- for(let i=0;i<25;i++){
-  const f=facts[i%facts.length], stem=stems[i%stems.length].replace('{q}',lang==='te'?f.te:f.q);
-  const correct=lang==='te'?f.ate:f.a;
-  let opts=[correct];
-  for(let j=1;j<wrongPool.length&&opts.length<4;j++){const w=wrongPool[(i+j)%wrongPool.length];if(w!==correct&&!opts.includes(w))opts.push(w);}
-  const fallbacks=lang==='te'?['ఇతిహాసంలోని మరో ఘట్టం','సంబంధం లేని ప్రదేశం','సరైనది కాని అభిప్రాయం']:['A different episode in the epic','An unrelated place','An unsupported interpretation'];
-  for(const w of fallbacks)if(opts.length<4&&!opts.includes(w))opts.push(w);
-  const shift=(i*3)%opts.length;opts=opts.slice(shift).concat(opts.slice(0,shift));
-  out.push({id:i+1,level:i<5?'Beginner':i<15?'Intermediate':'Advanced',levelTe:i<5?'ప్రారంభం':i<15?'మధ్యస్థం':'ఉన్నతం',question:stem,options:opts,answer:opts.indexOf(correct),explanation:lang==='te'?f.whyte:f.why});
- }
- return out;
-}
-function startMissionQuiz(m,area){
- const bank=missionQuestionBank(m),chosen=[...bank].sort(()=>Math.random()-.5).slice(0,10);let n=0,score=0,locked=false;
- const host=$('it-quiz-area');
- function show(){locked=false;if(n>=chosen.length){const key='sammohana_itihasa_quiz_v1',data=JSON.parse(localStorage.getItem(key)||'{}');data[m.id]=Math.max(data[m.id]||0,score);localStorage.setItem(key,JSON.stringify(data));host.innerHTML=`<div class="challenge-feedback"><h3>${lang==='te'?'పరీక్ష పూర్తయింది':'Quiz complete'}</h3><p>${lang==='te'?'మీ స్కోరు':'Your score'}: <b>${score} / 10</b></p><p>${lang==='te'?'ఈ స్కోరు మిషన్ పూర్తి స్థితిని మార్చదు.':'Quiz scores are saved separately and do not change mission completion.'}</p><button class="challenge-next" id="it-quiz-retry">${lang==='te'?'మళ్లీ ప్రయత్నించండి':'Try another set'} ↻</button></div>`;$('it-quiz-retry').onclick=()=>startMissionQuiz(m,area);return;}
- const q=chosen[n];host.innerHTML=`<div class="quiz-panel"><div class="mission-progress">${lang==='te'?q.levelTe:q.level} · ${n+1} / 10</div><h3>${q.question}</h3><div class="challenge-options">${q.options.map((o,i)=>`<button type="button" class="challenge-option" data-quiz-option="${i}">${safe(o)}</button>`).join('')}</div><div class="challenge-feedback" id="it-quiz-feedback"></div></div>`;
- host.querySelectorAll('[data-quiz-option]').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const pick=+b.dataset.quizOption,ok=pick===q.answer;if(ok)score++;host.querySelectorAll('[data-quiz-option]').forEach(x=>{x.disabled=true;if(+x.dataset.quizOption===q.answer)x.classList.add('correct');else if(x===b)x.classList.add('wrong');});$('it-quiz-feedback').innerHTML=`<b>${ok?(lang==='te'?'సరైన సమాధానం':'Correct'):(lang==='te'?'సరైన సమాధానం':'Correct answer')+': '+safe(q.options[q.answer])}</b><p>${safe(q.explanation)}</p><button class="challenge-next" id="it-quiz-next">${lang==='te'?'తదుపరి':'Next'} →</button>`;$('it-quiz-next').onclick=()=>{n++;show();};});}
- show();
 }
 function timelineHTML(m){const items=[...m.events].sort(()=>Math.random()-.5);attemptState.order=attemptState.order||[];return `<div class="challenge-options timeline-options">${items.map(ev=>{const done=attemptState.order.includes(ev.id);return `<button class="challenge-option ${done?'correct':''}" data-event="${ev.id}" ${done?'disabled':''}>${done?(attemptState.order.indexOf(ev.id)+1)+'. ':''}${val(ev)}</button>`}).join('')}</div><div class="challenge-feedback" id="it-feedback">${attemptState.order.length?`${attemptState.order.length} / ${m.events.length}`:t('tip')}</div>`;}
 function bindTimeline(m,area){attemptState.order=attemptState.order||[];area.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=+b.dataset.event,expected=attemptState.order.length+1;if(id===expected){attemptState.order.push(id);b.disabled=true;b.classList.add('correct');b.textContent=expected+'. '+val(m.events.find(x=>x.id===id));if(attemptState.order.length===m.events.length)finishMission(area);else $('it-feedback').textContent=t('correct');}else{$('it-feedback').textContent=t('wrong');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);}});}
@@ -162,8 +141,32 @@ function matchHTML(m){const right=[...m.pairs].sort(()=>Math.random()-.5);attemp
 function bindMatch(m,area){attemptState.matched=attemptState.matched||[];let selected=attemptState.selected??null;area.querySelectorAll('[data-left]').forEach(b=>b.onclick=()=>{if(attemptState.matched.includes(+b.dataset.left))return;selected=+b.dataset.left;attemptState.selected=selected;area.querySelectorAll('[data-left]').forEach(x=>x.classList.toggle('selected',x===b));});area.querySelectorAll('[data-right]').forEach(b=>b.onclick=()=>{if(selected===null)return;const r=+b.dataset.right;if(r===selected){attemptState.matched.push(r);attemptState.selected=null;area.querySelector(`[data-left="${r}"]`).disabled=true;area.querySelector(`[data-left="${r}"]`).classList.add('correct');b.disabled=true;b.classList.add('correct');selected=null;if(attemptState.matched.length===m.pairs.length)finishMission(area);else $('it-feedback').textContent=t('correct');}else{$('it-feedback').textContent=t('wrong');b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),400);}});}
 function discoverHTML(m){const labels=lang==='en'?['Ancient tree','Hidden token','Scroll']:['పురాతన వృక్షం','దాచిన గుర్తు','పత్రం'];attemptState.found=attemptState.found||[];return `<div class="scene-hunt"><div class="scene-backdrop"><span class="scene-sun"></span><span class="scene-tree tree-a"></span><span class="scene-tree tree-b"></span><span class="scene-pillar"></span><button class="hotspot hs-a ${attemptState.found.includes(0)?'found':''}" data-clue="0" aria-label="${labels[0]}">✦</button><button class="hotspot hs-b ${attemptState.found.includes(1)?'found':''}" data-clue="1" aria-label="${labels[1]}">✦</button><button class="hotspot hs-c ${attemptState.found.includes(2)?'found':''}" data-clue="2" aria-label="${labels[2]}">✦</button><div class="scene-caption">${t('tip')}</div></div></div><div class="challenge-feedback" id="it-feedback">${t('found')}: ${attemptState.found.length} / 3</div><div class="clue-list" id="it-clue-list">${m.clues.map((c,i)=>`<span class="clue-chip ${attemptState.found.includes(i)?'found':''}" id="clue-${i}">${attemptState.found.includes(i)?'✓':'◇'} ${val(c)}</span>`).join('')}</div>`;}
 function bindDiscover(m,area){attemptState.found=attemptState.found||[];area.querySelectorAll('[data-clue]').forEach(b=>b.onclick=()=>{const i=+b.dataset.clue;if(attemptState.found.includes(i))return;attemptState.found.push(i);b.classList.add('found');$('clue-'+i).classList.add('found');$('it-feedback').textContent=`${t('found')}: ${attemptState.found.length} / 3 — ${val(m.clues[i].hint)}`;if(attemptState.found.length===m.clues.length)finishMission(area);});}
+function buildQuizSet(missionId){
+ const bank=missionId.startsWith('maha')?window.SAMMOHANA_MAHABHARATA_MCQ_BANK:window.SAMMOHANA_RAMAYANA_MCQ_BANK;
+ if(!bank||!Array.isArray(bank.questions)){console.error('Itihasa quiz bank not loaded for',missionId);return [];}
+ const all=bank.questions.filter(q=>q.missionId===missionId);
+ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+ const picked=[...shuffle(all.filter(q=>q.difficulty==='beginner')).slice(0,2),...shuffle(all.filter(q=>q.difficulty==='intermediate')).slice(0,4),...shuffle(all.filter(q=>q.difficulty==='advanced')).slice(0,4)];
+ if(picked.length<10){const used=new Set(picked.map(q=>q.id));picked.push(...shuffle(all.filter(q=>!used.has(q.id))).slice(0,10-picked.length));}
+ if(picked.length!==10)console.error('Itihasa quiz mission has fewer than 10 questions:',missionId,all.length);
+ return shuffle(picked);
+}
+function renderMcqMission(area,epic,m){
+ const qs=attemptState.quizQuestions||[];
+ if(!qs.length){area.innerHTML=`<section class="challenge-panel"><button class="back-challenge" id="it-back">← ${t('back')}</button><h2>Quiz bank unavailable</h2><p>Please refresh the page and try again.</p></section>`;$('it-back').onclick=()=>{attemptState={};renderMissions();};return;}
+ const i=attemptState.quizIndex||0;
+ if(i>=qs.length){const score=attemptState.quizScore||0;if(!attemptState.quizSaved){saveQuizResult(m.id,score,qs.length);attemptState.quizSaved=true;}area.innerHTML=`<section class="challenge-panel mcq-panel"><div class="challenge-top"><span class="sam-kicker">${val(m.title)} · ${lang==='en'?'CHAPTER QUIZ':'అధ్యాయ క్విజ్'}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><div class="mcq-result"><div class="mcq-trophy">🏆</div><h2>${lang==='en'?'Quiz complete!':'క్విజ్ పూర్తయింది!'}</h2><div class="mcq-score">${score} / ${qs.length}</div><p>${lang==='en'?'Your answers have been recorded separately from mission progress.':'మీ సమాధానాలు మిషన్ ప్రగతికి వేరుగా భద్రపరచబడ్డాయి.'}</p><button class="challenge-next" id="mcq-retry">${lang==='en'?'Try another set':'మరోసారి ప్రయత్నించండి'} ↻</button></div></section>`;
+ $('it-back').onclick=()=>{attemptState={};renderMissions();};$('mcq-retry').onclick=()=>{attemptState={mode:'mcq',quizIndex:0,quizScore:0,quizAnswers:[],quizQuestions:buildQuizSet(m.id)};renderMissions();};return;}
+ const q=qs[i],selected=attemptState.quizAnswers[i],answered=selected!==undefined,correct=answered&&selected===q.answer;
+ const progress=Math.round(i/qs.length*100);
+ area.innerHTML=`<section class="challenge-panel mcq-panel"><div class="challenge-top"><span class="sam-kicker">${epic.title.toUpperCase()} · ${val(m.title)}</span><button class="back-challenge" id="it-back">← ${t('back')}</button></div><div class="mcq-meta"><span>${lang==='en'?'CHAPTER QUIZ':'అధ్యాయ క్విజ్'}</span><b>${i+1} / ${qs.length}</b></div><div class="mcq-progress"><span style="width:${progress}%"></span></div><span class="mcq-difficulty ${q.difficulty}">${q.difficulty.toUpperCase()}</span><h2 class="mcq-question">${val(q.question)}</h2><div class="mcq-options">${q.options.map(o=>{const isAnswer=o.id===q.answer,isSelected=o.id===selected;return `<button class="mcq-option ${answered&&isAnswer?'is-correct':''} ${answered&&isSelected&&!correct?'is-wrong':''}" data-answer="${o.id}" ${answered?'disabled':''}><span>${o.id.toUpperCase()}</span>${val(o.text)}</button>`}).join('')}</div><div class="mcq-feedback ${answered?(correct?'good':'bad'):''}" id="mcq-feedback">${answered?`${correct?(lang==='en'?'Correct!':'సరైన సమాధానం!'):(lang==='en'?'Not quite.':'సరైనది కాదు.')} ${val(q.explanation)}`:(lang==='en'?'Choose the best answer.':'సరైన సమాధానాన్ని ఎంచుకోండి.')}</div>${answered?`<button class="challenge-next" id="mcq-next">${i===qs.length-1?(lang==='en'?'See result':'ఫలితం చూడండి'):(lang==='en'?'Next question':'తదుపరి ప్రశ్న')} →</button>`:''}</section>`;
+ $('it-back').onclick=()=>{attemptState={};renderMissions();};
+ if(!answered)area.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{const answer=b.dataset.answer;attemptState.quizAnswers[i]=answer;if(answer===q.answer)attemptState.quizScore=(attemptState.quizScore||0)+1;renderMissions();});
+ if(answered)$('mcq-next').onclick=()=>{attemptState.quizIndex=i+1;renderMissions();};
+}
+function saveQuizResult(missionId,score,total){let data={};try{data=JSON.parse(localStorage.getItem(QUIZ_KEY)||'{}');}catch(e){}const prev=data[missionId]||{best:0,attempts:0};data[missionId]={best:Math.max(prev.best,score),attempts:prev.attempts+1,last:score,total,updatedAt:Date.now()};localStorage.setItem(QUIZ_KEY,JSON.stringify(data));}
 function finishMission(area){if(area.dataset.finished==='yes')return;area.dataset.finished='yes';award();const old=area.querySelector('.challenge-feedback');if(old)old.innerHTML=`<b>✦ ${t('done')}</b><br>${t('xp')}: +40`;const btn=document.createElement('button');btn.className='challenge-next';btn.textContent=t('next')+' →';btn.onclick=()=>{activeMission=null;renderMissions();};area.querySelector('.challenge-panel').appendChild(btn);if(window.launchConfetti)window.launchConfetti();}
 function bindLang(){ $('it-lang-en').onclick=()=>setLang('en');$('it-lang-te').onclick=()=>setLang('te');}
 function setLang(v){lang=v;localStorage.setItem('sammohana_itihasa_lang',lang);render();}
-document.addEventListener('DOMContentLoaded',()=>{bindLang();document.querySelectorAll('[data-sam-home]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-dashboard').classList.add('active');if(window.refreshDashboard)window.refreshDashboard();});$('btn-play-itihasa').onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-itihasa').classList.add('active');render();};render();});
+document.addEventListener('DOMContentLoaded',()=>{loadItihasaVisuals();bindLang();document.querySelectorAll('[data-sam-home]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-dashboard').classList.add('active');if(window.refreshDashboard)window.refreshDashboard();});$('btn-play-itihasa').onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-itihasa').classList.add('active');render();};render();});
 })();
