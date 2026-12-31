@@ -1,0 +1,62 @@
+SAMMOHANA — ALL THREE GAMES INTEGRATED UPGRADE
+Release: 2026-12-31
+
+WHAT'S INCLUDED
+
+1) WORD QUEST
+- Preserves the approved Sammohana dashboard and existing Word Quest engine.
+- Retains the 365-level / 8-chapter campaign, six puzzle modes, beginner on-ramp, hint flow, rewards and existing local progress key.
+- Keeps the existing colourful adventure-world and puzzle-scene styling from the latest V14 source.
+
+2) ITIHASA YATRA
+- Expanded to 25 missions in Ramayana and 25 in Mahabharata (50 total).
+- Adds a winding, touch-friendly level path with locked, unlocked and completed states.
+- Completing a mission unlocks the next mission in that epic; completed missions remain replayable.
+- Preserves existing mission IDs and completion storage; English and Telugu are supported.
+- The map styling is integrated into sammohana.css; no dashboard redesign is included.
+
+3) MINDSPRINT
+- Retains five playable modes: Speed Rush, Brain Battle, Map Master, Sequence Master and Final Boss.
+- Adds a more vivid arcade presentation for mode cards, question panels, answer states, timer and results.
+- Fixes duplicate XP/coin awarding: per-answer and end-of-round rewards no longer award the same score twice. Round rewards are settled once at completion.
+
+PLATFORM
+- Keeps the approved dashboard structure and game navigation.
+- Keeps local browser save behaviour; no account backend, cloud sync or online leaderboard is added.
+- Crazy Kitchen remains outside this three-game release.
+
+UPLOAD
+1. Download and extract this ZIP.
+2. Upload/replace the included files in the ROOT of the existing Sammohana GitHub repository.
+3. Keep the files together in the root; do not place them inside an extra folder.
+4. Commit from your GitHub account and allow GitHub Pages to publish.
+5. Open the live site and hard-refresh once if cached assets appear.
+
+PROGRESS NOTE
+Word Quest progress uses its existing CK_WQ_APP_STATE_V2 key. Itihasa Yatra uses its existing Sammohana Itihasa key and mission IDs. MindSprint retains its existing Sammohana MindSprint key. Progress is browser/device-local and does not automatically transfer between browsers or devices.
+
+TESTS RUN ON THIS PACKAGE
+- node --check passed for all seven JavaScript files.
+- Word Quest validator: 365 levels, 8 chapters, 6 modes, 60-word bank; 0 errors and 0 warnings.
+- HTML parser check: 60 IDs, all unique.
+- Source bundle and local assets included.
+
+NOT CLAIMED
+- The live GitHub Pages site was not modified or tested from this package build.
+- Full real-device gameplay smoke testing still needs to be done after upload.
+
+
+ITIHASA YATRA MAP UPDATE — 31 DECEMBER 2026
+- Replaced the compact horizontal five-node rows with a vertical, alternating left/right winding trail inspired by casual puzzle-map games.
+- Added a dotted gold connector path, larger mission tiles, distinct unlocked/completed/locked states, and a subtle pulse on the next playable mission.
+- Applied to both Ramayana and Mahabharata (25 missions each). Existing mission IDs, completion storage key, quiz gameplay, dashboard, Word Quest and MindSprint are preserved.
+- Automated JavaScript syntax checks and Word Quest data validation pass. Live GitHub Pages/mobile visual testing remains for after upload.
+
+ITIHASA YATRA DAILY UNLOCK UPDATE
+---------------------------------
+- Completing a mission starts a 24-hour free-unlock timer for the next mission in that epic.
+- Ramayana and Mahabharata maintain independent timers.
+- Unlock timestamps persist in the existing Itihasa localStorage state; completed missions remain replayable.
+- The map displays a live HH:MM:SS countdown for the next pending mission.
+- Rewarded video UI is present but disabled as Coming soon. A production rewarded-ad SDK and trusted reward verification are not configured in this static GitHub Pages build; no ad reward is simulated.
+- Client-only timing is affected by device clock changes. Use a backend for tamper-resistant timing and reward verification.

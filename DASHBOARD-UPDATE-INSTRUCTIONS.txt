@@ -1,0 +1,7 @@
+SAMMOHONA — DASHBOARD ICON-FIRST UPDATE
+
+This is a complete site bundle. Upload ALL files and folders inside SAMMOHONA-FINAL-REPAIR to the ROOT of your existing Sammohana GitHub repository, replacing files when prompted. Do not upload the outer ZIP folder itself.
+
+Dashboard change: replaces the tall three-arch portal layout with three compact, icon-first game tiles for Itihasa Yatra, Word Quest and MindSprint. Keeps the existing game buttons, shared stats, bottom navigation and all game screens/scripts.
+
+Important: This bundle is based on the previously assembled full SAMMOHONA repair bundle. It has not been pushed to GitHub. After upload, refresh the site; if the old layout remains, open the URL in a private/incognito tab to bypass browser cache.
