@@ -1,15 +1,17 @@
-SAMMOHANA — clickability fix
+SAMMOHANA — remove duplicate dashboard text
 
-The previous CSS hid .sam-card-content with display:none. The original launch buttons
-were inside that hidden container, so they could not be tapped. This update changes the
-wrappers to display:contents and puts the original game buttons into large transparent
-touch zones over each gateway. The existing app.js, itihasa-yatra.js and mindsprint.js
-launch handlers are preserved.
+This is a small correction to the reference-image dashboard. The fantasy background
+already contains the game titles, captions, progress-free game art and bottom bar.
+The original HTML card headings/descriptions were still showing over the artwork.
+This CSS hides those duplicate text elements while retaining the actual game launch
+buttons and their existing click handlers.
 
 Upload:
-1. Replace root sammohana-royal-arcade.css with the included CSS.
-2. Keep sammohana-reference-lobby.png in the repository root (add included copy only if missing).
-3. Leave index.html, game scripts and game data unchanged.
-4. Open https://vamsiakuthota-create.github.io/Sammohana/?v=touchfix-2
+1. Replace repository-root sammohana-royal-arcade.css with this file.
+2. Keep sammohana-reference-lobby.png in the repository root; add the included copy
+   only if it is missing.
+3. Do not modify index.html or any game JavaScript/data files.
+4. Reload with:
+   https://vamsiakuthota-create.github.io/Sammohana/?v=clean-dashboard-3
 
-ZIP integrity checked. Not deployed or live-device tested from this session.
+ZIP integrity checked. This is not deployed to GitHub from this session.

@@ -23,3 +23,27 @@ html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden}
 #view-dashboard #btn-daily-reward,#view-dashboard #btn-avatar,#view-dashboard #btn-help{display:none!important}
 @media(max-width:600px){#view-dashboard.view.active{background-position:center center!important;background-size:100% 100%!important}}
 @media(prefers-reduced-motion:reduce){#view-dashboard *{animation:none!important;transition:none!important}}
+
+
+/* FINAL CLEANUP: the background artwork already contains all game names and captions.
+   Hide the original HTML card copy, but keep the real launch buttons alive. */
+#view-dashboard .sam-card-content > .sam-card-label,
+#view-dashboard .sam-card-content > h3,
+#view-dashboard .sam-card-content > p,
+#view-dashboard .sam-card-content > .sam-card-progress,
+#view-dashboard .sam-card-content > .progress-track,
+#view-dashboard .sam-card-foot > span,
+#view-dashboard .sam-card-foot > .chip,
+#view-dashboard .sam-card-foot > small,
+#view-dashboard .sam-card-foot > .sam-card-progress{
+  display:none!important;
+  visibility:hidden!important;
+}
+#view-dashboard .sam-card-content,
+#view-dashboard .sam-card-foot{
+  visibility:visible!important;
+}
+#view-dashboard .sam-card-foot > .sam-play-btn{
+  display:block!important;
+  visibility:visible!important;
+}
