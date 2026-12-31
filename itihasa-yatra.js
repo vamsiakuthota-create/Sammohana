@@ -94,13 +94,19 @@ EPICS.find(e=>e.id==="maha").missions.push({"id":"maha-extra-22","type":"timelin
 
 let lang=localStorage.getItem('sammohana_itihasa_lang')||localStorage.getItem('aq_lang')||'en';
 let state=load();
-let currentEpic='ram',activeMission=null,attemptState={};
-function load(){try{const x=Object.assign({completed:[],best:0},JSON.parse(localStorage.getItem(KEY)||'{}'));x.completed=Array.isArray(x.completed)?x.completed:[];x.best=Number(x.best)||0;return x;}catch(e){return {completed:[],best:0};}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));updateHub();}
+let currentEpic='ram',activeMission=null,attemptState={},unlockTicker=null;
+function load(){try{const x=Object.assign({completed:[],best:0,unlockAt:{},adUnlocked:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));x.completed=Array.isArray(x.completed)?x.completed:[];x.best=Number(x.best)||0;x.unlockAt=x.unlockAt&&typeof x.unlockAt==='object'?x.unlockAt:{};x.adUnlocked=Array.isArray(x.adUnlocked)?x.adUnlocked:[];return x;}catch(e){return {completed:[],best:0,unlockAt:{},adUnlocked:[]};}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){console.warn('Itihasa progress could not be saved',e);}updateHub();}
+const UNLOCK_DELAY=24*60*60*1000;
+function ensureNextUnlock(epic){for(let i=1;i<epic.missions.length;i++){const prev=epic.missions[i-1],next=epic.missions[i];if(state.completed.includes(prev.id)&&!state.completed.includes(next.id)&&!state.adUnlocked.includes(next.id)&&!Number(state.unlockAt[next.id])){state.unlockAt[next.id]=Date.now()+UNLOCK_DELAY;save();}if(!state.completed.includes(prev.id))break;}}
+function missionAccess(epic,index){const m=epic.missions[index];if(state.completed.includes(m.id))return {open:true,done:true,remaining:0};if(index===0)return {open:true,done:false,remaining:0};const prev=epic.missions[index-1];if(!state.completed.includes(prev.id))return {open:false,done:false,remaining:0};ensureNextUnlock(epic);if(state.adUnlocked.includes(m.id))return {open:true,done:false,remaining:0};const until=Number(state.unlockAt[m.id])||0,remaining=Math.max(0,until-Date.now());return {open:remaining===0,done:false,remaining};}
+function formatRemaining(ms){const sec=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');}
+function stopUnlockTicker(){if(unlockTicker){clearInterval(unlockTicker);unlockTicker=null;}}
+function startUnlockTicker(){stopUnlockTicker();const tick=()=>{const el=$('it-unlock-countdown');if(!el){stopUnlockTicker();return;}const epic=EPICS.find(e=>e.id===currentEpic);const next=epic.missions.find((m,i)=>i>0&&state.completed.includes(epic.missions[i-1].id)&&!state.completed.includes(m.id));if(!next){el.textContent='';stopUnlockTicker();return;}const access=missionAccess(epic,epic.missions.indexOf(next));if(access.open){renderMissions();return;}el.textContent=formatRemaining(access.remaining);};tick();unlockTicker=setInterval(tick,1000);}
 function t(k){return copy[lang][k]||k;}
 function val(o){return o[lang]||o.en;}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function award(){const id=activeMission.id;if(!state.completed.includes(id)){state.completed.push(id);state.best+=100;if(window.APP_STATE){window.APP_STATE.xp+=40;window.APP_STATE.coins+=15;window.saveAppState();window.refreshDashboard();}}save();}
+function award(){const id=activeMission.id;if(!state.completed.includes(id)){state.completed.push(id);state.best+=100;const epic=EPICS.find(e=>e.id===currentEpic),idx=epic.missions.findIndex(m=>m.id===id),next=epic.missions[idx+1];if(next&&!state.completed.includes(next.id)&&!state.adUnlocked.includes(next.id))state.unlockAt[next.id]=Date.now()+UNLOCK_DELAY;if(window.APP_STATE){window.APP_STATE.xp+=40;window.APP_STATE.coins+=15;window.saveAppState();window.refreshDashboard();}}save();}
 function updateHub(){const el=$('itihasa-progress-label'),bar=$('itihasa-progress-bar');if(el)el.textContent=`${state.completed.length} / 50 missions`;if(bar)bar.style.width=`${Math.min(100,state.completed.length/50*100)}%`;}
 function render(){
  $('it-lang-en').classList.toggle('active',lang==='en');$('it-lang-te').classList.toggle('active',lang==='te');
@@ -109,16 +115,24 @@ function render(){
  renderMissions();updateHub();
 }
 function renderMissions(){
+ stopUnlockTicker();
  const epic=EPICS.find(e=>e.id===currentEpic),area=$('itihasa-mission-area');
  if(activeMission){renderMission(area,epic,activeMission);return;}
+ ensureNextUnlock(epic);
  const doneCount=epic.missions.filter(m=>state.completed.includes(m.id)).length;
- const rows=[];
- for(let i=0;i<epic.missions.length;i+=5) rows.push(epic.missions.slice(i,i+5));
+ const step=112, mapHeight=epic.missions.length*step+28;
+ const points=epic.missions.map((m,i)=>({x:i%2===0?25:75,y:step/2+i*step}));
+ const pathD=points.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' ');
+ const nextIndex=epic.missions.findIndex((m,i)=>i>0&&state.completed.includes(epic.missions[i-1].id)&&!state.completed.includes(m.id));
+ const nextAccess=nextIndex>=0?missionAccess(epic,nextIndex):null;
+ const timerCard=nextIndex>=0&&!nextAccess.open?`<div class="it-unlock-card"><div class="it-unlock-copy"><strong>${lang==='te'?'తదుపరి మిషన్ త్వరలో':'Next mission unlocks in'}</strong><span>${lang==='te'?'ఉచితంగా 24 గంటల్లో తెరుచుకుంటుంది':'Free unlock after 24 hours'}</span></div><strong class="it-unlock-countdown" id="it-unlock-countdown">${formatRemaining(nextAccess.remaining)}</strong><div class="it-reward-note">${lang==='te'?'వీడియో రివార్డ్ త్వరలో అందుబాటులో ఉంటుంది':'Rewarded video option will be enabled after ad-provider integration.'}</div><button type="button" class="it-reward-button" disabled aria-disabled="true">▶ ${lang==='te'?'వీడియో చూసి వెంటనే తెరవండి':'Watch video to unlock now'} · ${lang==='te'?'త్వరలో':'Coming soon'}</button></div>`:'';
  area.innerHTML=`<div class="mission-head"><div><span class="sam-kicker">${t('missions')}</span><h2>${t('choose')}</h2><p>${epic.title} · ${epic.missions.length} story levels</p></div><span class="mission-progress">${doneCount} / ${epic.missions.length} ${t('completed')}</span></div>
  <div class="it-level-legend"><span><i class="legend-dot open"></i> ${lang==='te'?'తెరిచి ఉంది':'Unlocked'}</span><span><i class="legend-dot done"></i> ${lang==='te'?'పూర్తయింది':'Completed'}</span><span><i class="legend-dot locked"></i> ${lang==='te'?'లాక్ చేయబడింది':'Locked'}</span></div>
- <div class="it-level-map">${rows.map((row,ri)=>`<div class="it-level-row ${ri%2?'reverse':''}">${row.map((m,local)=>{const i=ri*5+local,done=state.completed.includes(m.id),unlocked=i===0||state.completed.includes(epic.missions[i-1].id),status=done?'done':unlocked?'open':'locked';return `<div class="it-level-slot"><button type="button" class="it-level-node ${status}" data-mission="${m.id}" ${unlocked?'':'disabled'} aria-label="${status==='locked'?'Locked level ':status==='done'?'Completed level ':'Level '}${i+1}: ${safe(val(m.title))}"><span class="it-level-number">${i+1}</span><span class="it-level-icon">${status==='locked'?'🔒':done?'⭐':m.icon}</span><span class="it-level-state">${status==='locked'?(lang==='te'?'లాక్':'LOCKED'):done?(lang==='te'?'పూర్తి':'DONE'):(lang==='te'?'ఆడండి':'PLAY')}</span></button><span class="it-level-name">${safe(val(m.title))}</span></div>`}).join('')}</div>`).join('')}</div>
- <p class="it-level-hint">${lang==='te'?'తదుపరి స్థాయిని తెరవడానికి ముందు స్థాయిని పూర్తి చేయండి. పూర్తయిన స్థాయిలను మళ్లీ ఆడవచ్చు.':'Complete a level to unlock the next one. Completed levels can be replayed anytime.'}</p><p class="story-note">${t('source')}</p>`;
+ ${timerCard}
+ <div class="it-level-map it-candy-map" style="--it-map-height:${mapHeight}px"><svg class="it-candy-path" viewBox="0 0 100 ${mapHeight}" preserveAspectRatio="none" aria-hidden="true"><path d="${pathD}"/></svg>${epic.missions.map((m,i)=>{const access=missionAccess(epic,i),done=access.done,unlocked=access.open,status=done?'done':unlocked?'open':'locked',side=i%2===0?'left':'right';return `<div class="it-level-step ${side}" style="--step-y:${14+i*step}px"><div class="it-level-slot"><button type="button" class="it-level-node ${status}" data-mission="${m.id}" ${unlocked?'':'disabled'} aria-label="${status==='locked'?'Locked level ':status==='done'?'Completed level ':'Level '}${i+1}: ${safe(val(m.title))}"><span class="it-level-number">${i+1}</span><span class="it-level-icon">${status==='locked'?'🔒':done?'⭐':m.icon}</span><span class="it-level-state">${status==='locked'?(lang==='te'?'లాక్':'LOCKED'):done?(lang==='te'?'పూర్తి':'DONE'):(lang==='te'?'ఆడండి':'PLAY')}</span></button><span class="it-level-name">${safe(val(m.title))}</span></div></div>`}).join('')}</div>
+ <p class="it-level-hint">${lang==='te'?'ప్రతి మిషన్ పూర్తి చేసిన తర్వాత తదుపరి మిషన్ 24 గంటల్లో ఉచితంగా తెరుచుకుంటుంది. పూర్తయిన మిషన్లను మళ్లీ ఆడవచ్చు.':'Complete a mission to start a 24-hour free unlock for the next one. Completed missions can be replayed anytime.'}</p><p class="story-note">${t('source')}</p>`;
  area.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const m=epic.missions.find(x=>x.id===b.dataset.mission);if(!m)return;activeMission=m;attemptState={};renderMissions();});
+ if(nextIndex>=0&&!nextAccess.open)startUnlockTicker();
 }
 function renderMission(area,epic,m){
  area.dataset.finished='';area.dataset.epic=epic.id;

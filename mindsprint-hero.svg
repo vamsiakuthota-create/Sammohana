@@ -1,10 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
-<defs><linearGradient id="v" x2="0" y2="1"><stop stop-color="#e5b5ff"/><stop offset=".3" stop-color="#8c55d7"/><stop offset="1" stop-color="#15143d"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="#fff2ff"/><stop offset="1" stop-color="#62e7ff"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="18"/></filter></defs>
-<ellipse cx="300" cy="450" rx="230" ry="380" fill="#b77cff" opacity=".27" filter="url(#gl)"/>
-<path d="M85 820V300Q85 65 300 45Q515 65 515 300V820Z" fill="url(#v)" stroke="#d5a5ff" stroke-width="18"/>
-<path d="M125 810V305Q125 95 300 78Q475 95 475 305V810" fill="none" stroke="#f5ddff" stroke-width="5" opacity=".55"/>
-<g fill="none" stroke="#9cefff" stroke-width="8" opacity=".7"><path d="M130 270h340M145 300h310M160 330h280"/></g>
-<path d="M340 170 180 490h115l-35 245 175-360H320z" fill="url(#l)" stroke="#9ff4ff" stroke-width="14" stroke-linejoin="round"/>
-<g fill="#fff0ff"><circle cx="160" cy="410" r="8"/><circle cx="440" cy="470" r="10"/><circle cx="205" cy="610" r="7"/><path d="m300 100 10 27 27 10-27 10-10 27-10-27-27-10 27-10z"/></g>
-<circle cx="300" cy="460" r="190" fill="none" stroke="#edcaff" stroke-opacity=".35" stroke-width="4" stroke-dasharray="10 18"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071329"/><stop offset=".55" stop-color="#17275a"/><stop offset="1" stop-color="#421c68"/></linearGradient>
+ <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="520" rx="38" fill="url(#bg)"/>
+<g opacity=".22" stroke="#67e8f9"><path d="M0 80H900M0 160H900M0 240H900M0 320H900M0 400H900"/><path d="M100 0V520M200 0V520M300 0V520M400 0V520M500 0V520M600 0V520M700 0V520M800 0V520"/></g>
+<circle cx="680" cy="190" r="150" fill="#8b5cf6" opacity=".18" filter="url(#glow)"/>
+<path d="M0 420L120 320 210 370 310 245 410 360 520 260 640 365 760 220 900 350V520H0Z" fill="#101d3b"/>
+<g filter="url(#glow)" transform="translate(270 100)">
+ <path d="M180 0L340 65V190Q340 310 180 380Q20 310 20 190V65Z" fill="#101c43" stroke="url(#beam)" stroke-width="8"/>
+ <path d="M205 60L110 205H185L150 305 270 165H195Z" fill="#e0f2fe" stroke="#67e8f9" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g fill="#67e8f9"><circle cx="130" cy="145" r="5"/><circle cx="750" cy="100" r="4"/><circle cx="790" cy="400" r="5"/><circle cx="170" cy="370" r="4"/></g>
+<g fill="none" stroke="#a78bfa" stroke-width="4" opacity=".8"><path d="M100 220l25-25 25 25-25 25z"/><path d="M760 275l22-22 22 22-22 22z"/><circle cx="180" cy="95" r="18"/><circle cx="800" cy="165" r="12"/></g>
+<path d="M50 470H850" stroke="url(#beam)" stroke-width="3" opacity=".7"/>
 </svg>

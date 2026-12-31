@@ -60,3 +60,13 @@ No build step, package installation, server-side code or external API is require
 ## Important
 
 The new platform intentionally launches only Word Quest, Itihasa Yatra and MindSprint. Crazy Kitchen is not linked from this Sammohana dashboard. Its old files are not needed for this build.
+
+### MindSprint — Competitive Exam tracks (starter release)
+MindSprint now includes five selectable exam-preparation tracks:
+- UPSC Civil Services (Prelims-oriented starter practice)
+- SSC CGL
+- IBPS PO
+- RRB NTPC
+- NEET-UG
+
+Each track opens its own subject selector and a short subject-focused practice set with answer explanations. The included questions are original starter questions, not official previous-year questions or a complete syllabus/question bank. Exam practice uses a simple +4 / −1 score and a five-minute session timer; this is a practice setting and must not be interpreted as the current official marking scheme for every exam. Check the latest official notification for exam pattern, syllabus and marking rules. Competitive-exam question content in this starter release is English; the existing MindSprint language selector remains available for the arcade UI.
