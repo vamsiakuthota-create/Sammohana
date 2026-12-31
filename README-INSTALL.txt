@@ -1,36 +1,31 @@
-SAMMOHANA – ITIHASA YATRA QUIZ ACCESS FIX + 20 CHAPTERS
+SAMMOHANA — RESTORED DASHBOARD + ITIHASA YATRA QUIZ FIX
 
-WHY THIS FIX IS NEEDED
-The previous package did not load the quiz script from index.html, so the new question chapters had no visible entry point. It also intercepted some existing mission buttons whose IDs overlapped with quiz chapter IDs. This corrected package fixes both issues.
+This package restores the existing Sammohana dashboard styling and navigation while keeping the Itihasa Yatra quiz integration.
 
-WHAT IS INCLUDED
-- Ramayana chapters 1–10 (250 questions).
-- Mahabharata chapters 1–10 (250 questions).
-- English and Telugu questions, answer choices and explanations.
-- A visible “Open 20 Chapter Quizzes” entry on the Itihasa Yatra mission screen.
-- Existing 50 interactive missions remain clickable and continue to open their original mission gameplay.
-- Quiz hub has a Back to missions button.
-- Existing progress keys and chapter IDs are retained.
+Included:
+- index.html based on the preserved Sammohana dashboard source, including the royal arcade stylesheet and bottom navigation.
+- itihasa-yatra.js
+- itihasa-yatra-pilot.js
+- itihasa-yatra-pilot.css
 
-INSTALL — REPLACE ALL FOUR FILES
+INSTALL:
 1. Extract this ZIP.
-2. Replace these files in the Sammohana repository root:
+2. Replace these four files in the repository root:
    - index.html
    - itihasa-yatra.js
    - itihasa-yatra-pilot.js
    - itihasa-yatra-pilot.css
-3. Keep all other files unchanged.
+3. Do not replace styles.css, sammohana.css, sammohana-royal-arcade.css, app.js, word-quest.js, mindsprint.js, sammohana.js, or any game assets.
 4. Commit and push from your GitHub account.
-5. After GitHub Pages deploys, reload the site. If needed, open it in a private/incognito tab or clear the browser cache.
+5. Reload the site. If cached, test in a private/incognito tab.
 
-HOW TO OPEN THE QUIZZES
-1. Open Itihasa Yatra.
-2. Select Mahabharata.
-3. On the mission list, tap “Open 20 Chapter Quizzes”.
-4. Select Mahabharata chapters 1–10 and tap Start chapter.
-5. Use “Back to missions” to return to the original interactive mission list.
+Dashboard preservation:
+- The original Sammohana dashboard markup is retained.
+- The sammohana-royal-arcade.css stylesheet is linked in index.html.
+- The royal bottom navigation and its action bridge are retained.
 
-IMPORTANT
-- No GitHub changes have been made by ChatGPT.
-- This package changes the Itihasa Yatra loading and navigation only; Word Quest and MindSprint are untouched.
-- Live mobile gameplay has not been tested in the user's browser.
+Itihasa Yatra:
+- The quiz pilot script loads after itihasa-yatra.js.
+- Existing quiz integration files are included.
+
+No GitHub changes were made. Live mobile deployment has not been tested in your browser.
