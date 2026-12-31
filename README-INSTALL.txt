@@ -1,31 +1,25 @@
-SAMMOHANA — RESTORED DASHBOARD + ITIHASA YATRA QUIZ FIX
+SAMMOHANA — REFERENCE DASHBOARD PATCH
 
-This package restores the existing Sammohana dashboard styling and navigation while keeping the Itihasa Yatra quiz integration.
+This patch locks the main dashboard to the exact supplied reference-screen composition.
+It does not replace Word Quest, Itihasa Yatra, MindSprint, their scripts, or saved progress.
 
-Included:
-- index.html based on the preserved Sammohana dashboard source, including the royal arcade stylesheet and bottom navigation.
-- itihasa-yatra.js
-- itihasa-yatra-pilot.js
-- itihasa-yatra-pilot.css
+1. Copy these three files into the SAME GitHub Pages folder as index.html:
+   - sammohana-reference-dashboard.png
+   - sammohana-reference-dashboard.css
+   - sammohana-reference-dashboard.js
 
-INSTALL:
-1. Extract this ZIP.
-2. Replace these four files in the repository root:
-   - index.html
-   - itihasa-yatra.js
-   - itihasa-yatra-pilot.js
-   - itihasa-yatra-pilot.css
-3. Do not replace styles.css, sammohana.css, sammohana-royal-arcade.css, app.js, word-quest.js, mindsprint.js, sammohana.js, or any game assets.
-4. Commit and push from your GitHub account.
-5. Reload the site. If cached, test in a private/incognito tab.
+2. In index.html, add this line AFTER the existing sammohana-royal-arcade.css link:
+   <link rel="stylesheet" href="sammohana-reference-dashboard.css">
 
-Dashboard preservation:
-- The original Sammohana dashboard markup is retained.
-- The sammohana-royal-arcade.css stylesheet is linked in index.html.
-- The royal bottom navigation and its action bridge are retained.
+3. Add this script AFTER the existing game scripts and dashboard click-handler script,
+   immediately before </body>:
+   <script src="sammohana-reference-dashboard.js"></script>
 
-Itihasa Yatra:
-- The quiz pilot script loads after itihasa-yatra.js.
-- Existing quiz integration files are included.
+4. Commit/upload the changed index.html and the three patch files.
 
-No GitHub changes were made. Live mobile deployment has not been tested in your browser.
+The visible artwork is the supplied reference screenshot. Transparent tap zones route the
+three portals and five bottom-nav items to the existing working controls. The reference
+image's displayed sample level/currency figures are artwork, not live counters.
+
+If your current index.html has changed substantially, do not replace it with an older copy;
+only add the two lines above and upload the three patch files.
