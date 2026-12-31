@@ -1,1 +1,0 @@
-document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('btn-daily-challenge-bottom');if(b)b.addEventListener('click',function(){if(window.openDailyChallengeModal)window.openDailyChallengeModal();});});
