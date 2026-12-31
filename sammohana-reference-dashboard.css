@@ -1,0 +1,33 @@
+/* SAMMOHANA — exact supplied reference-screen dashboard.
+   Add this AFTER sammohana-royal-arcade.css. Existing game views and engines are untouched. */
+#view-dashboard.active{
+  position:relative!important;display:block!important;min-height:100svh;min-height:100dvh;
+  height:100svh;height:100dvh;overflow:hidden!important;padding:0!important;margin:0!important;
+  background:#080d24 url('sammohana-reference-dashboard.png') center center/100% 100% no-repeat!important;
+}
+/* The reference image contains the complete visual dashboard. Keep original controls in the DOM
+   for compatibility, but move them out of view; invisible hotspots below call those controls. */
+#view-dashboard.active > header,
+#view-dashboard.active > main,
+#view-dashboard.active > nav{display:none!important;}
+#view-dashboard .sam-reference-hotspots{position:absolute;inset:0;z-index:50;pointer-events:none;}
+#view-dashboard .sam-reference-hotspots button{position:absolute;display:block;padding:0;margin:0;border:0;border-radius:18px;background:transparent;color:transparent;opacity:.01;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+#view-dashboard .sam-reference-hotspots button:focus-visible{opacity:1;outline:3px solid #fff2a6;background:#ffffff22;}
+/* Portal hit areas */
+#view-dashboard .sam-hit-itihasa{left:3%;top:27%;width:31%;height:39%;}
+#view-dashboard .sam-hit-word{left:34%;top:24%;width:33%;height:42%;}
+#view-dashboard .sam-hit-mind{left:67%;top:27%;width:30%;height:39%;}
+/* Bottom navigation hit areas */
+#view-dashboard .sam-hit-daily{left:4%;bottom:1.5%;width:19%;height:11%;}
+#view-dashboard .sam-hit-leaderboard{left:23%;bottom:1.5%;width:19%;height:11%;}
+#view-dashboard .sam-hit-rewards{left:41%;bottom:0;width:18%;height:14%;}
+#view-dashboard .sam-hit-progress{left:60%;bottom:1.5%;width:19%;height:11%;}
+#view-dashboard .sam-hit-settings{left:79%;bottom:1.5%;width:18%;height:11%;}
+/* The art is a portrait composition; fit the whole scene on phones without cropping the portals/nav. */
+@media (max-aspect-ratio: 3/4){
+  #view-dashboard.active{background-size:100% 100%!important;background-position:center!important;}
+}
+@media (min-aspect-ratio: 3/4){
+  #view-dashboard.active{background-size:auto 100%!important;background-position:center!important;background-color:#080d24!important;}
+  #view-dashboard .sam-reference-hotspots{width:min(100vw,75vh);left:50%;right:auto;transform:translateX(-50%);}
+}
