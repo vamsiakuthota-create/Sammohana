@@ -149,6 +149,25 @@
       #wq-container.wq-theme-ocean .wq-mode-card{border-color:rgba(34,211,238,.35)}
       #wq-container.wq-theme-sunset .wq-mode-card{border-color:rgba(251,146,60,.35)}
       #wq-container.wq-theme-cosmic .wq-mode-card{border-color:rgba(167,139,250,.4)}
+      /* Word Quest 3.2: illustrated, compact quick-play screen */
+      #wq-container .wq-v32-hero{position:relative;isolation:isolate;overflow:hidden;min-height:300px;padding:24px 22px;border:1px solid rgba(250,214,116,.55);border-radius:28px;background:radial-gradient(ellipse at 78% 20%,rgba(62,194,213,.35),transparent 38%),linear-gradient(125deg,#123d5b 0%,#14516a 48%,#172b53 100%);box-shadow:inset 0 0 45px rgba(3,15,35,.25),0 14px 34px rgba(0,0,0,.2);color:#fff}
+      #wq-container .wq-v32-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 12% 15%,rgba(255,255,255,.16) 0 3px,transparent 4px),radial-gradient(circle at 82% 25%,rgba(255,226,139,.2) 0 3px,transparent 4px);background-size:48px 48px,65px 65px;opacity:.7}
+      #wq-container .wq-v32-hero-copy{position:relative;z-index:2;max-width:76%}#wq-container .wq-v32-kicker{display:inline-block;padding:7px 13px;border:1px solid rgba(255,218,119,.5);border-radius:99px;color:#ffda75;font-weight:900;letter-spacing:.12em;font-size:.76rem}
+      #wq-container .wq-v32-hero h2{font-size:clamp(1.65rem,5vw,2.5rem);line-height:1.08;margin:15px 0 8px;color:#fff;text-shadow:0 3px 12px #07172d}#wq-container .wq-v32-hero p{color:#d8eafa;margin:0 0 12px;font-size:.98rem}
+      #wq-container .wq-v32-progress{height:11px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;max-width:480px}#wq-container .wq-v32-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b9f56d,#18d6c0)}
+      #wq-container .wq-v32-meta{display:flex;justify-content:space-between;gap:8px;color:#d8eaff;font-size:.82rem;font-weight:800;margin:7px 0 13px}
+      #wq-container .wq-v32-play{width:100%;max-width:480px;min-height:58px;border:2px solid #ffe17a;border-radius:99px;background:linear-gradient(180deg,#ffd44f,#f59e0b);color:#17243b;font-size:1.08rem;font-weight:1000;box-shadow:0 0 0 4px rgba(255,199,55,.16),0 8px 20px rgba(0,0,0,.25)}
+      #wq-container .wq-v32-fox{position:absolute;right:12px;bottom:8px;width:31%;max-width:190px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));font-size:clamp(4rem,16vw,8rem);text-align:center;line-height:1}
+      #wq-container .wq-v32-heading{text-align:center;margin:20px 0 13px;color:#fff;font-size:1.45rem;font-weight:1000;text-shadow:0 2px 8px #000}#wq-container .wq-v32-heading:before,#wq-container .wq-v32-heading:after{content:'✦';color:#a9dc85;font-size:.9em;margin:0 12px}
+      #wq-container .wq-v32-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      #wq-container .wq-v32-game{position:relative;display:block;width:100%;min-width:0;aspect-ratio:1.78/1;border:2px solid rgba(255,255,255,.3);border-radius:23px;overflow:hidden;padding:0;background:#153c68;box-shadow:0 8px 18px rgba(0,0,0,.24);cursor:pointer;transition:transform .16s,filter .16s}
+      #wq-container .wq-v32-game:active{transform:scale(.97);filter:brightness(1.15)}#wq-container .wq-v32-game img{display:block;width:100%;height:100%;object-fit:cover}#wq-container .wq-v32-game:focus-visible{outline:3px solid #ffe17a;outline-offset:3px}
+      #wq-container .wq-v32-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+      #wq-container .wq-v32-secondary button{min-height:64px;border:1px solid rgba(143,181,226,.3);border-radius:18px;background:linear-gradient(145deg,#15345a,#101d37);color:#f5f8ff;font-weight:850;font-size:.82rem;padding:8px 5px}
+      #wq-container .wq-v32-streak{position:absolute;right:14px;top:14px;border:1px solid rgba(255,196,82,.6);border-radius:99px;padding:7px 11px;background:rgba(63,31,14,.72);color:#ffe5a0;font-weight:900;font-size:.82rem}
+      @media(max-width:520px){#wq-container .wq-v32-hero{min-height:260px;padding:19px 15px}#wq-container .wq-v32-hero-copy{max-width:82%}#wq-container .wq-v32-fox{right:3px;bottom:10px;width:25%;font-size:4.5rem}#wq-container .wq-v32-game{border-radius:17px}#wq-container .wq-v32-secondary button{font-size:.72rem;min-height:58px}}
+      @media(max-width:370px){#wq-container .wq-v32-games{gap:8px}#wq-container .wq-v32-game{aspect-ratio:1.55/1}}
+
       .wq-map-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:14px 16px;border:1px solid rgba(148,190,255,.22);border-radius:18px;background:linear-gradient(135deg,rgba(22,45,82,.95),rgba(17,25,52,.96))}
       .wq-map-intro strong{display:block;font-size:1.02rem;color:#f8fbff}.wq-map-intro small{display:block;color:#b7c9e5;margin-top:3px}.wq-map-progress{min-width:118px;text-align:right;color:#f9d76b;font-weight:900;font-size:.82rem}
       .wq-map-progressbar{height:7px;width:140px;max-width:100%;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:7px 0 0 auto}.wq-map-progressbar span{display:block;height:100%;background:linear-gradient(90deg,#5eead4,#facc15);border-radius:inherit}
@@ -246,72 +265,55 @@
   function ensureWQAdventureMapStyles() { ensureWQEnhancementStyles(); }
 
   window.renderWQ2Home = function () {
-    clearCleanup();
-    ensureWQEnhancementStyles();
-    const s = st();
-    const done = completedLevelCount();
+    clearCleanup(); ensureWQEnhancementStyles();
+    const s = st(); const done = completedLevelCount();
     if (!s.wqSelectedTheme) s.wqSelectedTheme = 'forest';
     const currentLevel = Math.max(1, Math.min(365, s.unlockedLevel || 1));
     const ch = window.WQ2_CHAPTERS.find((c) => currentLevel >= c.range[0] && currentLevel <= c.range[1]) || window.WQ2_CHAPTERS[0];
+    const progressPct = Math.min(100, (done / 365) * 100);
     const mainModes = PRIMARY_MODE_IDS.map((id) => window.WQ2_MODES.find((m) => m.id === id)).filter(Boolean);
-    const bonusModes = BONUS_MODE_IDS.map((id) => window.WQ2_MODES.find((m) => m.id === id)).filter(Boolean);
-    activeChapter = ch.id;
-    $('wq-header-title').textContent = 'Word Quest • Adventure Edition';
-
-    $('wq-container').classList.add('wq-compact');
-    const chapterStories = {
-      1: ['💎', 'The Lost Word Crystals', 'Help the valley guardian recover the scattered word crystals hidden along the forest trail.'],
-      2: ['🔮', 'The Crystal Caves', 'Restore the glowing cave crystals by solving clever word puzzles.'],
-      3: ['🐚', 'Secrets of the Ocean', 'Explore the sunken kingdom and uncover its forgotten vocabulary.'],
-      4: ['🏛️', 'The Ancient Temple', 'Decode inscriptions and unlock the temple gates.'],
-      5: ['🐉', 'Dragon Valley', 'Help the young dragon rediscover the words that power its magic.'],
-      6: ['☁️', 'The Sky Kingdom', 'Climb the cloud bridges and awaken the floating islands.'],
-      7: ['🗝️', 'The Mystic Lands', 'Find the keys to the hidden library through word challenges.'],
-      8: ['🌌', 'The Cosmic Library', 'Complete the grand quest and restore the universe of words.']
-    };
-    const story = chapterStories[ch.id] || chapterStories[1];
-    const chapterDone = window.WQ2_LEVELS.filter(l => l.chapter === ch.id && (s.levelStars[l.level] || 0) > 0).length;
-    const chapterTotal = window.WQ2_LEVELS.filter(l => l.chapter === ch.id).length;
-    const progressPct = done ? Math.max(1, Math.round((done / 365) * 100)) : 0;
+    const artFiles = { crossword:'wq-crossword-card.webp', hunter:'wq-hunter-card.webp', sentence:'wq-sentence-card.webp' };
+    activeChapter = ch.id; $('wq-header-title').textContent = 'Word Quest • Adventure Edition';
     $('wq-container').innerHTML = `
-      <section class="wq-hub wq-hub-v3">
-        <div class="wq-hub-copy">
-          <span class="wq-hub-kicker">✨ WORD QUEST • CHAPTER ${ch.id}</span>
+      <section class="wq-v32-hero">
+        <span class="wq-v32-streak">🔥 ${s.streak || 1} Day Streak</span>
+        <div class="wq-v32-hero-copy">
+          <span class="wq-v32-kicker">✦ WORD QUEST · CHAPTER ${ch.id}</span>
           <h2>${esc(ch.name)}</h2>
-          <p>${done} of 365 levels cleared · ${esc(story[1])} awaits.</p>
-          <div class="wq-progress-line"><span style="width:${progressPct}%"></span></div>
-          <div class="wq-progress-meta"><span>${progressPct}% journey complete</span><strong>${done}/365</strong></div>
-          <div class="wq-hub-actions"><button id="wq-continue" class="btn-gold">▶ Continue · Level ${currentLevel}</button><button id="wq-map-btn" class="btn-ghost">🗺 Adventure Map</button></div>
+          <p>Level ${currentLevel} of 365 · Your adventure awaits!</p>
+          <div class="wq-v32-progress"><span style="width:${progressPct}%"></span></div>
+          <div class="wq-v32-meta"><span>${progressPct.toFixed(1)}% complete</span><strong>${done}/365</strong></div>
+          <button type="button" id="wq-continue" class="wq-v32-play">▶ CONTINUE ADVENTURE</button>
         </div>
-        <div class="wq-hub-art" aria-hidden="true"><span class="wq-hub-star one">✦</span><span class="wq-hub-star two">✧</span><span class="wq-hub-star three">✦</span><div class="wq-hub-portal">WQ</div><div class="wq-companion-bubble">Ready for another word adventure?</div><div class="wq-companion" title="Your adventure companion">🦊</div></div>
+        <div class="wq-v32-fox" aria-hidden="true">🦊</div>
       </section>
-      <div class="wq-quick-streak"><span>🔥 ${s.streak || 1} day streak</span><span>${done}/365 levels</span></div>
-      <div class="wq-hub-section"><strong>Choose a game</strong><small>Pick up and play</small></div>
-      <div class="wq-mode-launchers wq-mode-launchers-premium">
-        ${mainModes.map((m) => `<button type="button" class="wq-mode-launch wq-game-${m.id}" data-mode="${m.id}"><span class="emoji">${({crossword:'🧩',hunter:'🔎',sentence:'✍️'})[m.id] || '🎯'}</span><b>${esc(m.name.replace(' Quest','').replace(' Master',''))}</b><small>${({crossword:'Solve word puzzles',hunter:'Find hidden words',sentence:'Build sentences'})[m.id] || 'Play now'}</small></button>`).join('')}
-        <button type="button" id="wq-daily-card" class="wq-mode-launch wq-game-daily"><span class="emoji">🎁</span><b>Daily Puzzle</b><small>A new challenge every day</small></button>
+      <h3 class="wq-v32-heading">Choose a Game</h3>
+      <section class="wq-v32-games" aria-label="Choose a game">
+        ${mainModes.map((m) => `<button type="button" class="wq-v32-game" data-mode="${m.id}" aria-label="${esc(m.name)}: ${esc(m.desc)}"><img src="${artFiles[m.id]}" alt="${esc(m.name)}"></button>`).join('')}
+        <button type="button" class="wq-v32-game" id="wq-daily-card" aria-label="Daily Puzzle"><img src="wq-daily-card.webp" alt="Daily Puzzle"></button>
+      </section>
+      <nav class="wq-v32-secondary" aria-label="More Word Quest options">
+        <button type="button" id="wq-map-btn">🗺️<br>Adventure Map</button>
+        <button type="button" id="wq-badges-btn">🏆<br>Rewards</button>
+        <button type="button" id="wq-themes-btn">🎨<br>Themes</button>
+      </nav>
+      <div class="wq-v32-secondary" style="margin-top:8px">
+        <button type="button" id="wq-nb-btn">📖 Word Notebook</button>
+        <button type="button" id="wq-photo-btn">📸 Photo Detective</button>
+        <button type="button" id="wq-more-toggle">＋ More Tools</button>
       </div>
-      <div class="wq-hub-footer wq-hub-footer-premium"><button id="wq-map-btn-secondary" class="btn-ghost">🗺️ Adventure Map</button><button id="wq-badges-card" class="btn-ghost">🏆 Rewards</button><button id="wq-themes-btn" class="btn-ghost">🎨 Themes</button></div>
-      <div class="wq-hidden-tools"><button id="wq-daily-btn" type="button">Daily Challenge</button><button id="wq-tools-btn" type="button">More Tools</button></div>
+      <div id="wq-more-panel" hidden class="wq-secondary-modes">${BONUS_MODE_IDS.map((id) => window.WQ2_MODES.find((m) => m.id === id)).filter(Boolean).map((m) => modeCardMarkup(m,true)).join('')}</div>
     `;
     applyWQTheme();
-    $('wq-themes-btn').onclick = openWQThemeModal;
     $('wq-continue').onclick = () => openLevel(window.WQ2_LEVELS[currentLevel - 1], recommendedModeForLevel(currentLevel));
-    $('wq-map-btn').onclick = renderChapterMap;
-    $('wq-map-btn-secondary').onclick = renderChapterMap;
-    $('wq-daily-btn').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
+    $('wq-map-btn').onclick = renderChapterMap; $('wq-badges-btn').onclick = () => $('btn-achievements').click();
+    $('wq-themes-btn').onclick = openWQThemeModal;
     $('wq-daily-card').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
-    $('wq-badges-card').onclick = () => $('btn-achievements') && $('btn-achievements').click();
-    $('wq-tools-btn').onclick = () => window.openModal('Word Quest • More Tools', `<div class="wq-tools-modal"><button class="wq-theme-choice" id="wq-tool-notebook">📖 Word Notebook <span>Review learned words</span></button><button class="wq-theme-choice" id="wq-tool-badges">🏆 Achievements <span>View your milestones</span></button><button class="wq-theme-choice" id="wq-tool-photo">📸 Photo Detective <span>Play an image clue challenge</span></button><button class="wq-theme-choice" id="wq-tool-modes">🎮 More puzzle modes <span>Explore extra ways to play</span></button></div>`);
-    $('wq-container').querySelectorAll('.wq-mode-launch').forEach((btn) => { btn.onclick = () => { activeMode = btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel - 1], activeMode); }; });
-    $('wq-tools-btn').addEventListener('click', () => setTimeout(() => {
-      const bind = (id, fn) => { const el = $(id); if (el) el.onclick = () => { $('modal-close').click(); fn(); }; };
-      bind('wq-tool-notebook', openNotebookModal);
-      bind('wq-tool-badges', () => $('btn-achievements').click());
-      bind('wq-tool-photo', () => window.openPhotoDetectiveModal && window.openPhotoDetectiveModal());
-      bind('wq-tool-modes', () => window.openModal('More Puzzle Modes', BONUS_MODE_IDS.map(id => window.WQ2_MODES.find(m=>m.id===id)).filter(Boolean).map(m=>`<button class="wq-theme-choice" data-extra-mode="${m.id}">${esc(m.name)} <span>${esc(m.desc || '')}</span></button>`).join('')));
-      document.querySelectorAll('[data-extra-mode]').forEach(el => el.onclick = () => { const mode=el.dataset.extraMode; $('modal-close').click(); openLevel(window.WQ2_LEVELS[currentLevel - 1], mode); });
-    }, 0));
+    $('wq-nb-btn').onclick = openNotebookModal;
+    $('wq-photo-btn').onclick = () => window.openPhotoDetectiveModal && window.openPhotoDetectiveModal();
+    $('wq-more-toggle').onclick = () => { const p=$('wq-more-panel'); p.hidden=!p.hidden; };
+    $('wq-container').querySelectorAll('.wq-v32-game[data-mode]').forEach((btn) => btn.onclick = () => { activeMode=btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel-1],activeMode); });
+    $('wq-container').querySelectorAll('.wq-secondary-modes .wq-mode-card').forEach((btn) => btn.onclick = () => { activeMode=btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel-1],activeMode); });
   };
 
   function renderMapInto(target) {
