@@ -118,17 +118,35 @@ function render(){
 function renderMissions(){
  const epic=EPICS.find(e=>e.id===currentEpic),area=$('itihasa-mission-area');
  if(activeMission){renderMission(area,epic,activeMission);return;}
- const chapters=lang==='en'?['The Beginning','The Royal Journey','Into the Forest','The Great Search','The Final Quest']:['ఆరంభం','రాజప్రస్థానం','అరణ్య యాత్ర','మహా అన్వేషణ','చివరి ఘట్టం'];
- const chapterNames=lang==='en'?(currentEpic==='ram'?['Bala Kanda','Ayodhya Kanda','Aranya Kanda','Kishkindha Kanda','Sundara & Yuddha']:['Adi Parva','Sabha Parva','Vana Parva','Virata & Udyoga','Bhishma to Svargarohana']):['మొదటి అధ్యాయం','రెండవ అధ్యాయం','మూడవ అధ్యాయం','నాలుగవ అధ్యాయం','ఐదవ అధ్యాయం'];
- const start=activeChapter*5,items=epic.missions.slice(start,start+5),doneCount=state.completed.filter(id=>id.startsWith(currentEpic)).length;
+ const ramGroups=[
+  {name:{en:'Bala Kanda',te:'బాలకాండ'},heading:{en:'The Beginning',te:'ఆరంభం'},ids:['ram-match','ram-extra-01','ram-extra-02','ram-extra-05']},
+  {name:{en:'Ayodhya Kanda',te:'అయోధ్యకాండ'},heading:{en:'The Royal Promise',te:'రాజధర్మం మరియు ప్రతిజ్ఞ'},ids:['ram-extra-03','ram-extra-04','ram-extra-21']},
+  {name:{en:'Aranya Kanda',te:'అరణ్యకాండ'},heading:{en:'Into the Forest',te:'అరణ్య యాత్ర'},ids:['ram-order','ram-extra-06','ram-extra-07','ram-extra-08']},
+  {name:{en:'Kishkindha Kanda',te:'కిష్కింధకాండ'},heading:{en:'The Great Search',te:'మహా అన్వేషణ'},ids:['ram-extra-09','ram-extra-10','ram-extra-11']},
+  {name:{en:'Sundara Kanda',te:'సుందరకాండ'},heading:{en:'Hanuman’s Journey',te:'హనుమంతుని యాత్ర'},ids:['ram-find','ram-extra-12','ram-extra-13','ram-extra-14','ram-extra-15']},
+  {name:{en:'Yuddha Kanda',te:'యుద్ధకాండ'},heading:{en:'The Battle for Lanka',te:'లంకా యుద్ధం'},ids:['ram-extra-16','ram-extra-17','ram-extra-18','ram-extra-19','ram-extra-20']},
+  {name:{en:'Uttara Kanda',te:'ఉత్తరకాండ'},heading:{en:'The Later Journey',te:'తదనంతర ఘట్టాలు'},ids:['ram-extra-22']}
+ ];
+ const mahaGroups=[
+  {name:{en:'Adi Parva',te:'ఆదిపర్వం'},heading:{en:'The Beginning',te:'ఆరంభం'}},
+  {name:{en:'Sabha Parva',te:'సభాపర్వం'},heading:{en:'The Royal Assembly',te:'రాజసభ'}},
+  {name:{en:'Vana Parva',te:'వనపర్వం'},heading:{en:'The Forest Exile',te:'అరణ్యవాసం'}},
+  {name:{en:'Virata & Udyoga',te:'విరాట, ఉద్యోగ పర్వాలు'},heading:{en:'The Road to War',te:'యుద్ధానికి సన్నాహం'}},
+  {name:{en:'Bhishma to Svargarohana',te:'భీష్మం నుంచి స్వర్గారోహణం వరకు'},heading:{en:'The Great War and Beyond',te:'మహాయుద్ధం మరియు తదనంతరం'}}
+ ];
+ const groups=currentEpic==='ram'?ramGroups:mahaGroups;
+ const chapter=groups[activeChapter]||groups[0];
+ const items=currentEpic==='ram'?chapter.ids.map(id=>epic.missions.find(m=>m.id===id)).filter(Boolean):epic.missions.slice(activeChapter*5,activeChapter*5+5);
+ const doneCount=state.completed.filter(id=>id.startsWith(currentEpic)).length;
  const firstOpen=items.find((m,i)=>!state.completed.includes(m.id)&&(i===0||state.completed.includes(items[i-1].id)))||items.find(m=>state.completed.includes(m.id))||items[0];
  if(!items.some(m=>m.id===selectedMissionId)) selectedMissionId=firstOpen?.id;
  const selected=items.find(m=>m.id===selectedMissionId)||firstOpen;
  const locked=(m,i)=>i>0&&!state.completed.includes(items[i-1].id);
- area.innerHTML=`<div class="iy-map-head"><div><span class="sam-kicker">${t('missions')} · ${chapterNames[activeChapter]}</span><h2>${chapters[activeChapter]}</h2><p>${lang==='en'?'Choose a trial to see its story and begin.':'ఒక మిషన్‌ను ఎంచుకుని కథను తెలుసుకొని ప్రారంభించండి.'}</p></div><div class="iy-total-progress"><b>${doneCount}/25</b><span>${lang==='en'?'completed':'పూర్తి'}</span></div></div>
- <nav class="iy-chapter-tabs" aria-label="Chapters">${chapterNames.map((name,i)=>`<button class="iy-chapter-tab ${activeChapter===i?'active':''} ${epic.missions.slice(i*5,i*5+5).every(m=>state.completed.includes(m.id))?'done':''}" data-chapter="${i}"><span>${i+1}</span><b>${name}</b></button>`).join('')}</nav>
- <section class="iy-compact-missions"><div class="iy-compact-title">${lang==='en'?'CHOOSE A MISSION':'మిషన్ ఎంచుకోండి'}</div><div class="iy-mission-tiles">${items.map((m,i)=>{const done=state.completed.includes(m.id),isLocked=locked(m,i),isSelected=selected&&selected.id===m.id;return `<button class="iy-mission-tile ${done?'done':''} ${isLocked?'locked':''} ${isSelected?'selected':''}" data-pick="${m.id}" ${isLocked?'disabled':''}><span class="iy-tile-status">${done?'✓':isLocked?'🔒':i+1}</span><b>${val(m.title)}</b><small>${done?(lang==='en'?'Completed':'పూర్తయింది'):isLocked?(lang==='en'?'Locked':'లాక్'):m.type==='timeline'?'Timeline':m.type==='match'?'Character Quest':'Hidden Clues'}</small></button>`}).join('')}</div>
- <div class="iy-selected-mission">${selected?`<span class="iy-selected-kicker">${lang==='en'?'SELECTED MISSION':'ఎంచుకున్న మిషన్'} · ${start+items.indexOf(selected)+1}</span><h3>${val(selected.title)}</h3><p>${val(selected.desc)}</p><div class="iy-selected-actions"><button class="iy-start-btn" id="iy-start-selected">${state.completed.includes(selected.id)?'↻ '+t('replay'):t('start')} ↗</button><button class="iy-quiz-btn" id="iy-quiz-selected">📚 ${lang==='en'?'Chapter Quiz':'క్విజ్'}</button></div>`:''}</div></section>
+ const missionNumber=m=>epic.missions.findIndex(x=>x.id===m.id)+1;
+ area.innerHTML=`<div class="iy-map-head"><div><span class="sam-kicker">${t('missions')} · ${val(chapter.name)}</span><h2>${val(chapter.heading)}</h2><p>${lang==='en'?'Choose a trial to see its story and begin.':'ఒక మిషన్‌ను ఎంచుకుని కథను తెలుసుకొని ప్రారంభించండి.'}</p></div><div class="iy-total-progress"><b>${doneCount}/25</b><span>${lang==='en'?'completed':'పూర్తి'}</span></div></div>
+ <nav class="iy-chapter-tabs ${currentEpic==='ram'?'iy-ram-kanda-tabs':''}" aria-label="${currentEpic==='ram'?'Ramayana Kandas':'Mahabharata Parvas'}">${groups.map((g,i)=>{const gItems=currentEpic==='ram'?g.ids.map(id=>epic.missions.find(m=>m.id===id)).filter(Boolean):epic.missions.slice(i*5,i*5+5);return `<button class="iy-chapter-tab ${activeChapter===i?'active':''} ${gItems.length&&gItems.every(m=>state.completed.includes(m.id))?'done':''}" data-chapter="${i}"><span>${i+1}</span><b>${val(g.name)}</b></button>`}).join('')}</nav>
+ <section class="iy-compact-missions"><div class="iy-compact-title">${lang==='en'?'CHOOSE A MISSION':'మిషన్ ఎంచుకోండి'} · ${items.length}</div><div class="iy-mission-tiles">${items.map((m,i)=>{const done=state.completed.includes(m.id),isLocked=locked(m,i),isSelected=selected&&selected.id===m.id;return `<button class="iy-mission-tile ${done?'done':''} ${isLocked?'locked':''} ${isSelected?'selected':''}" data-pick="${m.id}" ${isLocked?'disabled':''}><span class="iy-tile-status">${done?'✓':isLocked?'🔒':missionNumber(m)}</span><b>${val(m.title)}</b><small>${done?(lang==='en'?'Completed':'పూర్తయింది'):isLocked?(lang==='en'?'Locked':'లాక్'):m.type==='timeline'?'Timeline':m.type==='match'?'Character Quest':'Hidden Clues'}</small></button>`}).join('')}</div>
+ <div class="iy-selected-mission">${selected?`<span class="iy-selected-kicker">${lang==='en'?'SELECTED MISSION':'ఎంచుకున్న మిషన్'} · ${missionNumber(selected)}</span><h3>${val(selected.title)}</h3><p>${val(selected.desc)}</p><div class="iy-selected-actions"><button class="iy-start-btn" id="iy-start-selected">${state.completed.includes(selected.id)?'↻ '+t('replay'):t('start')} ↗</button><button class="iy-quiz-btn" id="iy-quiz-selected">📚 ${lang==='en'?'Chapter Quiz':'క్విజ్'}</button></div>`:''}</div></section>
  <p class="story-note">${t('source')}</p>`;
  area.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>{activeChapter=Number(b.dataset.chapter);selectedMissionId=null;renderMissions();});
  area.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(b.disabled)return;selectedMissionId=b.dataset.pick;renderMissions();});

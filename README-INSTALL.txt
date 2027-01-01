@@ -1,23 +1,27 @@
-SAMMOHANA – ITIHASA YATRA COMPACT EPIC PORTALS + MISSION GRID
+SAMMOHANA – Itihasa Yatra: Ramayana Seven-Kanda Update
 
-This update applies the agreed screen changes:
-- Removes the large scrolling introduction/hero.
-- Uses the existing Ramayana and Mahabharata artwork as compact, selectable epic portals.
-- Keeps the dark navy and gold visual style.
-- Keeps five compact mission tiles visible together for the selected chapter.
-- Shows mission details only after a tile is selected.
-- Starts the existing activity or chapter quiz from the selected-mission panel.
-- Preserves the existing bilingual content, mission data, quiz-bank integration and progress storage.
+This update implements the Ramayana chapter structure first. The seven traditional Kandas are now selectable:
+1. Bala Kanda
+2. Ayodhya Kanda
+3. Aranya Kanda
+4. Kishkindha Kanda
+5. Sundara Kanda
+6. Yuddha Kanda
+7. Uttara Kanda
 
-UPLOAD
-1. Replace itihasa-yatra.js
-2. Replace itihasa-world-art.css
-3. Upload/replace these artwork files in the repository root:
-   - itihasa-ramayana-art.webp
-   - itihasa-mahabharata-art.webp
-   - itihasa-journey-map.webp
+Existing 25 Ramayana missions are grouped into these Kandas without changing their mission IDs, quiz bank IDs, or saved completion IDs. Existing bilingual English/Telugu content, mission mechanics, quiz entry points, and player progress are retained.
 
-Do not replace index.html, Word Quest, MindSprint, or the SAMMOHANA dashboard.
-Keep these files in the same repository root so the CSS image paths resolve.
+Mahabharata is intentionally left on its current five-section layout for this phase. Its full 18-Parva structure will be developed separately next.
 
-After uploading, hard-refresh the site on mobile (or clear the site cache) before testing.
+Files to upload to the SAME repository root, replacing matching files:
+- itihasa-yatra.js
+- itihasa-world-art.css
+- itihasa-ramayana-art.webp
+- itihasa-mahabharata-art.webp
+- itihasa-journey-map.webp
+
+Keep index.html and all other SAMMOHANA files unchanged. The existing index.html must already load itihasa-world-art.css and itihasa-yatra.js as it does in the current build.
+
+After upload, hard-refresh the page on mobile. Check both epic portals, all seven Ramayana Kanda tabs, mission selection, starting/replaying a mission, Chapter Quiz, and existing completion progress.
+
+Content note: Kanda boundaries and some episode details can vary across Ramayana textual and regional traditions. This update organizes the current game missions into the seven widely recognized Kandas; it does not claim every mission is a comprehensive retelling of a Kanda.
