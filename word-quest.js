@@ -264,6 +264,16 @@
         #wq-container .wq-v32-game{aspect-ratio:1.78/1}
       }
       @media(max-width:370px){#wq-container .wq-v32-hero-copy p{max-width:72%}#wq-container .wq-v32-play{width:calc(100% - 36px);font-size:.82rem}#wq-container .wq-v32-fox{width:21%}}
+      /* Word Quest 3.5: final hero clearance — visible top edge and fox kept outside the primary action */
+      #wq-container .wq-v32-hero{margin-top:14px;padding-bottom:28px}
+      #wq-container .wq-v32-play{position:relative;z-index:2;width:calc(100% - 108px);max-width:410px}
+      #wq-container .wq-v32-fox{right:9px;bottom:12px;width:clamp(64px,19vw,96px);max-width:96px;font-size:clamp(3.2rem,13vw,5rem);z-index:3}
+      @media(max-width:520px){
+        #wq-container .wq-v32-hero{margin-top:14px;min-height:276px;padding:19px 15px 26px}
+        #wq-container .wq-v32-play{width:calc(100% - 100px);min-height:54px;font-size:clamp(.78rem,3.6vw,.98rem)}
+        #wq-container .wq-v32-fox{right:7px;bottom:12px;width:clamp(62px,18vw,82px);font-size:clamp(3.1rem,12vw,4.1rem)}
+      }
+      @media(max-width:370px){#wq-container .wq-v32-play{width:calc(100% - 88px);font-size:.76rem}#wq-container .wq-v32-fox{width:60px;font-size:3rem;right:6px}}
       @media(prefers-reduced-motion:reduce){#wq-container .wq-v32-fox,#wq-container .wq-v32-play{animation:none}#wq-container .wq-v32-game,#wq-container .wq-v32-play,#wq-container .wq-v32-secondary button,#wq-container .wq-v32-tool-link,#wq-container .wq-v32-more-toggle{transition:none}}
     `;
     document.head.appendChild(style);
