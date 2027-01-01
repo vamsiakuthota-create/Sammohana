@@ -1,25 +1,8 @@
-SAMMOHANA — REFERENCE DASHBOARD PATCH
+SAMMOHANA – Itihasa Yatra required update files
 
-This patch locks the main dashboard to the exact supplied reference-screen composition.
-It does not replace Word Quest, Itihasa Yatra, MindSprint, their scripts, or saved progress.
+Upload the 8 operational files in this ZIP to the ROOT of your existing GitHub repository, replacing matching files. Keep all unrelated Word Quest, MindSprint, dashboard and other assets unchanged.
 
-1. Copy these three files into the SAME GitHub Pages folder as index.html:
-   - sammohana-reference-dashboard.png
-   - sammohana-reference-dashboard.css
-   - sammohana-reference-dashboard.js
+index.html is included because it must load itihasa-quiz-banks.js BEFORE itihasa-yatra.js. If you have made other manual edits to index.html since this base version, preserve those edits and add this script tag before the Itihasa runtime script:
+<script src="itihasa-quiz-banks.js"></script>
 
-2. In index.html, add this line AFTER the existing sammohana-royal-arcade.css link:
-   <link rel="stylesheet" href="sammohana-reference-dashboard.css">
-
-3. Add this script AFTER the existing game scripts and dashboard click-handler script,
-   immediately before </body>:
-   <script src="sammohana-reference-dashboard.js"></script>
-
-4. Commit/upload the changed index.html and the three patch files.
-
-The visible artwork is the supplied reference screenshot. Transparent tap zones route the
-three portals and five bottom-nav items to the existing working controls. The reference
-image's displayed sample level/currency figures are artwork, not live counters.
-
-If your current index.html has changed substantially, do not replace it with an older copy;
-only add the two lines above and upload the three patch files.
+This package includes the existing 50 Itihasa missions, bilingual quiz bank and visual assets/integration. It does not include the additional proposed gameplay modes as new mechanics.
