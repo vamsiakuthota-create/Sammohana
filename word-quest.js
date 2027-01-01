@@ -6,6 +6,7 @@
 
   let activeMode = 'crossword';
   let activeChapter = 1;
+  let mapPage = 0;
   let cleanupFn = null;
 
   function clearCleanup() {
@@ -102,10 +103,124 @@
     </button>`;
   }
 
+  const WQ_THEMES = [
+    { id: 'forest', name: 'Enchanted Forest', icon: '🌿', unlockAt: 0, desc: 'The original Word Quest world.' },
+    { id: 'ocean', name: 'Ocean Realm', icon: '🌊', unlockAt: 25, desc: 'A cool, luminous ocean palette.' },
+    { id: 'sunset', name: 'Sunset Kingdom', icon: '🌅', unlockAt: 75, desc: 'Warm amber and sunset tones.' },
+    { id: 'cosmic', name: 'Cosmic Library', icon: '🌌', unlockAt: 150, desc: 'A deep celestial puzzle world.' }
+  ];
+
+  function completedLevelCount() {
+    return Object.values(st().levelStars || {}).filter((v) => (+v || 0) > 0).length;
+  }
+
+  function unlockedWQThemes() {
+    const done = completedLevelCount();
+    return WQ_THEMES.filter((t) => done >= t.unlockAt);
+  }
+
+  function applyWQTheme() {
+    const root = $('wq-container');
+    if (!root) return;
+    const s = st();
+    const available = unlockedWQThemes();
+    let selected = WQ_THEMES.some((t) => t.id === s.wqSelectedTheme && available.some((u) => u.id === t.id)) ? s.wqSelectedTheme : 'forest';
+    s.wqSelectedTheme = selected;
+    root.classList.remove('wq-theme-forest', 'wq-theme-ocean', 'wq-theme-sunset', 'wq-theme-cosmic');
+    root.classList.add(`wq-theme-${selected}`);
+  }
+
+  function ensureWQEnhancementStyles() {
+    if (document.getElementById('wq-preandroid-enhancement-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'wq-preandroid-enhancement-styles';
+    style.textContent = `
+      .wq-player-pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+      .wq-pulse-item{padding:10px 12px;border:1px solid rgba(148,163,184,.2);border-radius:15px;background:linear-gradient(145deg,rgba(18,34,59,.94),rgba(28,42,70,.92));color:#eaf2ff;min-width:0}
+      .wq-pulse-item strong{display:block;font-size:1.05rem;color:#f8d978}.wq-pulse-item small{display:block;margin-top:2px;color:#b9c9df;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wq-theme-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 16px;padding:12px 14px;border:1px solid rgba(148,190,255,.22);border-radius:16px;background:rgba(12,28,52,.72);color:#f8fbff}
+      .wq-theme-launch strong{display:block}.wq-theme-launch small{display:block;color:#b8c9e0;margin-top:2px}.wq-theme-launch button{flex:0 0 auto}
+      .wq-theme-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:8px 0;padding:12px;border:1px solid rgba(148,163,184,.28);border-radius:14px;background:#172b49;color:#f8fafc;text-align:left}
+      .wq-theme-choice:disabled{opacity:.52}.wq-theme-choice.active{border-color:#facc15;box-shadow:0 0 0 2px rgba(250,204,21,.16)}
+      .wq-theme-choice strong,.wq-theme-choice small{display:block}.wq-theme-choice small{color:#c3d2e5;margin-top:3px}
+      #wq-container.wq-theme-ocean .wq-home-hero{border-color:rgba(34,211,238,.42)}
+      #wq-container.wq-theme-sunset .wq-home-hero{border-color:rgba(251,146,60,.48)}
+      #wq-container.wq-theme-cosmic .wq-home-hero{border-color:rgba(167,139,250,.5)}
+      #wq-container.wq-theme-ocean .wq-mode-card{border-color:rgba(34,211,238,.35)}
+      #wq-container.wq-theme-sunset .wq-mode-card{border-color:rgba(251,146,60,.35)}
+      #wq-container.wq-theme-cosmic .wq-mode-card{border-color:rgba(167,139,250,.4)}
+      .wq-map-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:14px 16px;border:1px solid rgba(148,190,255,.22);border-radius:18px;background:linear-gradient(135deg,rgba(22,45,82,.95),rgba(17,25,52,.96))}
+      .wq-map-intro strong{display:block;font-size:1.02rem;color:#f8fbff}.wq-map-intro small{display:block;color:#b7c9e5;margin-top:3px}.wq-map-progress{min-width:118px;text-align:right;color:#f9d76b;font-weight:900;font-size:.82rem}
+      .wq-map-progressbar{height:7px;width:140px;max-width:100%;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:7px 0 0 auto}.wq-map-progressbar span{display:block;height:100%;background:linear-gradient(90deg,#5eead4,#facc15);border-radius:inherit}
+      .wq-level-map{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:15px;max-width:560px;margin:0 auto;padding:20px 12px 28px;overflow:hidden;border:1px solid rgba(148,163,184,.16);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.15),transparent 45%),linear-gradient(180deg,#122b4b,#10243e 48%,#172d42)}
+      .wq-level-map:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:5px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,rgba(255,255,255,.55) 0 9px,transparent 9px 18px);opacity:.35;border-radius:99px}
+      .wq-map-node{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:72px;height:72px;flex:0 0 72px;border:3px solid rgba(255,255,255,.78);border-radius:24px 24px 28px 28px;color:#fff;background:linear-gradient(145deg,#38bdf8,#2563eb);box-shadow:0 6px 0 #173d75,0 10px 18px rgba(0,0,0,.28);font-weight:1000;cursor:pointer;transition:transform .16s,filter .16s}
+      .wq-map-node:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.28);border-radius:17px;pointer-events:none}.wq-map-node:hover:not(:disabled){filter:brightness(1.08)}
+      .wq-map-node .wq-map-num{font-size:1.02rem;line-height:1.1}.wq-map-node .wq-map-stars{font-size:.68rem;letter-spacing:1px;color:#fff2a6;white-space:nowrap}
+      .wq-map-node.done{background:linear-gradient(145deg,#fcd34d,#d97706);box-shadow:0 6px 0 #92400e,0 10px 18px rgba(0,0,0,.28);color:#4a2508;border-color:#fff1a8}.wq-map-node.done .wq-map-stars{color:#713f12}
+      .wq-map-node.current{width:82px;height:82px;flex-basis:82px;border-radius:27px;background:linear-gradient(145deg,#5eead4,#0f9f92);box-shadow:0 0 0 7px rgba(94,234,212,.16),0 7px 0 #075e58,0 12px 24px rgba(0,0,0,.35);animation:wqCurrentPulse 2.1s ease-in-out infinite}
+      .wq-map-node.locked{background:linear-gradient(145deg,#64748b,#334155);box-shadow:0 6px 0 #1e293b,0 8px 14px rgba(0,0,0,.2);border-color:rgba(203,213,225,.45);opacity:.68;cursor:not-allowed}
+      .wq-map-node.boss{border-radius:50%;background:linear-gradient(145deg,#c084fc,#7c3aed);box-shadow:0 6px 0 #4c1d95,0 10px 20px rgba(0,0,0,.3)}.wq-map-node.boss.done{background:linear-gradient(145deg,#fde68a,#d97706);box-shadow:0 6px 0 #92400e}
+      .wq-map-node:nth-child(6n+1){align-self:center;transform:translateX(-88px)}.wq-map-node:nth-child(6n+2){align-self:center;transform:translateX(-48px)}.wq-map-node:nth-child(6n+3){align-self:center;transform:translateX(48px)}.wq-map-node:nth-child(6n+4){align-self:center;transform:translateX(88px)}.wq-map-node:nth-child(6n+5){align-self:center;transform:translateX(48px)}.wq-map-node:nth-child(6n){align-self:center;transform:translateX(-48px)}
+      .wq-map-node .wq-map-lock{font-size:1.1rem;line-height:1}.wq-map-node .wq-map-tag{font-size:.52rem;letter-spacing:.8px;text-transform:uppercase;opacity:.9}
+      .wq-map-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:#cbd5e1;font-size:.72rem;margin:12px 0 0}.wq-map-legend span{display:inline-flex;align-items:center;gap:5px}.wq-map-dot{width:10px;height:10px;border-radius:50%;display:inline-block}.wq-map-dot.open{background:#2dd4bf}.wq-map-dot.done{background:#fbbf24}.wq-map-dot.locked{background:#64748b}
+      @keyframes wqCurrentPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
+      @media(max-width:420px){.wq-level-map{gap:13px;padding:17px 8px 24px}.wq-map-node{width:64px;height:64px;flex-basis:64px}.wq-map-node.current{width:74px;height:74px;flex-basis:74px}.wq-map-node:nth-child(6n+1){transform:translateX(-70px)}.wq-map-node:nth-child(6n+2){transform:translateX(-38px)}.wq-map-node:nth-child(6n+3){transform:translateX(38px)}.wq-map-node:nth-child(6n+4){transform:translateX(70px)}.wq-map-node:nth-child(6n+5){transform:translateX(38px)}.wq-map-node:nth-child(6n){transform:translateX(-38px)}.wq-map-progress{min-width:100%;text-align:left}.wq-map-progressbar{margin-left:0}}
+      @media(prefers-reduced-motion:reduce){.wq-map-node.current{animation:none}.wq-map-node{transition:none}}
+      /* Word Quest 2.1: compact, app-like adventure hub */
+      #wq-container.wq-compact{min-height:0;overflow:hidden}
+      .wq-hub{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(190px,.85fr);gap:14px;min-height:250px;padding:clamp(16px,3vw,24px);overflow:hidden;border:1px solid rgba(157,196,255,.28);border-radius:24px;background:radial-gradient(ellipse at 78% 18%,rgba(251,191,36,.2),transparent 30%),linear-gradient(135deg,#102b4a 0%,#153d58 52%,#182c4b 100%);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+      .wq-hub:after{content:"";position:absolute;z-index:-1;inset:auto -8% -58% 24%;height:190px;border-radius:50%;background:linear-gradient(90deg,#176b64,#3b7d69 50%,#b07a39);filter:blur(2px);opacity:.65}
+      .wq-hub-copy{align-self:center;min-width:0}.wq-hub-kicker{color:#f8d879;font-size:.72rem;font-weight:900;letter-spacing:1.8px}.wq-hub h2{margin:8px 0;font-size:clamp(1.35rem,3vw,2rem);line-height:1.12;color:#fff}.wq-hub p{margin:0 0 13px;color:#c5d8e9;font-size:.88rem}.wq-hub-art{position:relative;min-height:190px;display:grid;place-items:center}.wq-hub-portal{width:clamp(130px,20vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:7px solid rgba(255,232,157,.82);background:radial-gradient(circle at 50% 38%,#fef3c7 0 8%,#8bd8bd 9% 24%,#246b73 25% 44%,#182e55 45% 66%,#101c37 67%);box-shadow:0 0 0 9px rgba(250,204,21,.12),0 0 38px rgba(94,234,212,.3),inset 0 0 22px rgba(255,255,255,.22);color:#fff;font-size:2.7rem;text-shadow:0 3px 10px #10213a}.wq-hub-star{position:absolute;color:#ffe99a;font-size:1.3rem;animation:wqFloat 3s ease-in-out infinite}.wq-hub-star.one{top:12%;left:13%}.wq-hub-star.two{right:8%;top:24%;animation-delay:.8s}.wq-hub-star.three{bottom:12%;left:20%;animation-delay:1.3s}
+      .wq-hub-actions{display:flex;gap:9px;flex-wrap:wrap}.wq-hub-actions button{min-height:43px}.wq-hub-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0}.wq-hub-stat{min-width:0;padding:9px 11px;border:1px solid rgba(148,190,255,.17);border-radius:14px;background:linear-gradient(145deg,rgba(18,34,59,.92),rgba(28,42,70,.86));color:#eaf2ff}.wq-hub-stat b{display:block;color:#f9d879;font-size:1rem}.wq-hub-stat small{display:block;color:#b9c9df;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wq-hub-section{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 8px}.wq-hub-section strong{color:#f7faff;font-size:.95rem}.wq-hub-section small{color:#9fb5d0;font-size:.72rem}
+      .wq-mode-launchers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.wq-mode-launch{min-width:0;min-height:94px;padding:12px 8px;border:1px solid rgba(148,190,255,.22);border-radius:17px;background:linear-gradient(145deg,rgba(24,48,79,.96),rgba(17,30,55,.96));color:#f8fbff;text-align:center;box-shadow:0 5px 14px rgba(0,0,0,.16)}.wq-mode-launch:active{transform:translateY(2px)}.wq-mode-launch .emoji{display:block;font-size:1.65rem;margin-bottom:4px}.wq-mode-launch b{display:block;font-size:.78rem;line-height:1.2}.wq-mode-launch small{display:block;color:#aebfd6;font-size:.64rem;margin-top:4px}
+      .wq-hub-footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wq-hub-footer button{flex:1;min-width:105px;font-size:.76rem;padding:9px 10px}
+      .wq-chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.wq-chapter-card{position:relative;min-height:116px;padding:13px;text-align:left;border:1px solid color-mix(in srgb,var(--ch-color,#60a5fa) 50%,transparent);border-radius:18px;background:linear-gradient(145deg,rgba(25,47,77,.98),rgba(13,28,52,.98));color:#f8fbff;overflow:hidden}.wq-chapter-card:after{content:"";position:absolute;width:90px;height:90px;right:-22px;bottom:-38px;border-radius:50%;background:var(--ch-color,#60a5fa);opacity:.16}.wq-chapter-card strong,.wq-chapter-card small,.wq-chapter-card span{display:block;position:relative;z-index:1}.wq-chapter-card .chapter-emoji{font-size:1.35rem}.wq-chapter-card strong{font-size:.9rem;margin:3px 0}.wq-chapter-card small{color:#b8c9df;font-size:.68rem}.wq-chapter-card .chapter-progress{margin-top:8px;color:#f9d879;font-size:.68rem;font-weight:800}
+      .wq-level-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.wq-level-toolbar strong{color:#fff;font-size:.82rem}.wq-level-toolbar button{padding:8px 11px}.wq-level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:12px;border:1px solid rgba(148,163,184,.16);border-radius:20px;background:radial-gradient(ellipse at 50% 0%,rgba(56,189,248,.16),transparent 58%),linear-gradient(180deg,#122b4b,#10243e)}
+      .wq-level-grid .wq-map-node{width:100%;height:auto;aspect-ratio:1;min-width:0;flex-basis:auto;border-radius:18px;transform:none!important}.wq-level-grid .wq-map-node.current{width:100%;height:auto;aspect-ratio:1}.wq-level-grid .wq-map-node .wq-map-tag{font-size:.45rem}.wq-level-grid .wq-map-node .wq-map-num{font-size:1rem}.wq-level-grid .wq-map-node .wq-map-stars{font-size:.58rem}
+      .wq-map-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.wq-map-pager span{color:#c4d4e8;font-size:.75rem}
+      .wq-arena-compact .arena-top{position:relative;z-index:2}.wq-arena-compact #arena-stage{padding-bottom:12px}
+      @keyframes wqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      @media(max-width:560px){.wq-hub{grid-template-columns:1fr;min-height:0;padding:15px}.wq-hub-art{position:absolute;right:-25px;top:30px;min-height:0;opacity:.28;pointer-events:none}.wq-hub-portal{width:155px}.wq-hub-copy{position:relative;z-index:1}.wq-hub-copy p{max-width:75%}.wq-mode-launchers{gap:7px}.wq-mode-launch{min-height:88px;padding:9px 5px}.wq-mode-launch .emoji{font-size:1.4rem}.wq-chapter-grid{gap:8px}.wq-chapter-card{min-height:108px;padding:10px}.wq-level-grid{gap:7px;padding:9px}.wq-level-grid .wq-map-node{border-width:2px;border-radius:14px}.wq-level-grid .wq-map-node .wq-map-tag{font-size:.38rem}.wq-level-grid .wq-map-node .wq-map-num{font-size:.9rem}.wq-level-grid .wq-map-node .wq-map-stars{font-size:.5rem}}
+      @media(prefers-reduced-motion:reduce){.wq-hub-star{animation:none}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function openWQThemeModal() {
+    const s = st();
+    const done = completedLevelCount();
+    const available = unlockedWQThemes();
+    const selected = s.wqSelectedTheme || 'forest';
+    window.openModal('Word Quest • World Themes', `
+      <p>Unlock new worlds as you complete more levels. Your selected theme is saved on this device.</p>
+      ${WQ_THEMES.map((t) => {
+        const unlocked = available.some((u) => u.id === t.id);
+        const active = selected === t.id && unlocked;
+        return `<button type="button" class="wq-theme-choice ${active ? 'active' : ''}" data-theme="${t.id}" ${unlocked ? '' : 'disabled'}><span><strong>${t.icon} ${esc(t.name)} ${active ? '✓' : ''}</strong><small>${esc(t.desc)}</small></span><span>${unlocked ? (active ? 'Selected' : 'Use theme') : `🔒 ${t.unlockAt} levels`}</span></button>`;
+      }).join('')}
+      <p class="muted">Progress: ${done}/365 levels completed.</p>
+    `);
+    document.querySelectorAll('.wq-theme-choice:not(:disabled)').forEach((btn) => {
+      btn.onclick = () => {
+        s.wqSelectedTheme = btn.dataset.theme;
+        window.saveAppState();
+        $('modal-close').click();
+        applyWQTheme();
+        window.renderWQ2Home();
+      };
+    });
+  }
+
+  function ensureWQAdventureMapStyles() { ensureWQEnhancementStyles(); }
+
   window.renderWQ2Home = function () {
     clearCleanup();
+    ensureWQEnhancementStyles();
     const s = st();
-    const done = Object.values(s.levelStars).filter((v) => (+v || 0) > 0).length;
+    const done = completedLevelCount();
+    if (!s.wqSelectedTheme) s.wqSelectedTheme = 'forest';
     const currentLevel = Math.max(1, Math.min(365, s.unlockedLevel || 1));
     const ch = window.WQ2_CHAPTERS.find((c) => currentLevel >= c.range[0] && currentLevel <= c.range[1]) || window.WQ2_CHAPTERS[0];
     const progressPct = Math.round((done / 365) * 100);
@@ -114,101 +229,62 @@
     activeChapter = ch.id;
     $('wq-header-title').textContent = 'Word Quest 2.0';
 
+    $('wq-container').classList.add('wq-compact');
     $('wq-container').innerHTML = `
-      <section class="wq-home-hero wq-home-hero-v2">
-        <div class="wq-world-art" aria-hidden="true"><i class="world-sun"></i><i class="world-cloud cloud-one"></i><i class="world-cloud cloud-two"></i><i class="world-mountain mountain-one"></i><i class="world-mountain mountain-two"></i><i class="world-hill hill-one"></i><i class="world-hill hill-two"></i><i class="world-river"></i><i class="world-tree tree-one"></i><i class="world-tree tree-two"></i><i class="world-flower flower-one">✿</i><i class="world-flower flower-two">✿</i></div>
-        <div class="wq-hero-copy">
-          <span class="eyebrow">YOUR WORD ADVENTURE • CHAPTER ${ch.id}</span>
-          <h2>One level at a time. A world of words to discover.</h2>
-          <p class="muted">${esc(ch.name)} · ${done} of 365 levels completed · Level ${currentLevel} is ready.</p>
+      <section class="wq-hub">
+        <div class="wq-hub-copy">
+          <span class="wq-hub-kicker">WORD QUEST • CHAPTER ${ch.id}</span>
+          <h2>${esc(ch.name)}</h2>
+          <p>${done} of 365 levels cleared · Your next adventure is waiting.</p>
           <div class="wq-progress-line"><span style="width:${progressPct}%"></span></div>
-          <div class="wq-progress-meta"><span>${progressPct}% journey completed</span><strong>${done}/365</strong></div>
-          <div class="wq-hero-actions">
-            <button id="wq-continue" class="btn-gold">▶ Continue Adventure · Lv. ${currentLevel}</button>
-            <button id="wq-map-btn" class="btn-ghost">🗺 Browse Levels</button>
-          </div>
+          <div class="wq-progress-meta"><span>${progressPct}% journey complete</span><strong>${done}/365</strong></div>
+          <div class="wq-hub-actions"><button id="wq-continue" class="btn-gold">▶ Continue · Level ${currentLevel}</button><button id="wq-map-btn" class="btn-ghost">🗺 Adventure Map</button></div>
         </div>
-        <div class="wq-hero-art" aria-hidden="true">
-          <div class="wq-art-orbit"></div><div class="wq-art-tile tile-a">W</div><div class="wq-art-tile tile-b">?</div><div class="wq-art-tile tile-c">A</div>
-          <span>THINK · PLAY · GROW</span>
-        </div>
+        <div class="wq-hub-art" aria-hidden="true"><span class="wq-hub-star one">✦</span><span class="wq-hub-star two">✧</span><span class="wq-hub-star three">✦</span><div class="wq-hub-portal">WQ</div></div>
       </section>
-
-      <div class="wq-quick-tools">
-        <button id="wq-daily-btn" class="btn-ghost">🎯 Daily Challenge</button>
-        <button id="wq-nb-btn" class="btn-ghost">📖 Word Notebook</button>
-        <button id="wq-badges-btn" class="btn-ghost">🏆 Achievements</button>
-        <button id="wq-photo-btn" class="btn-ghost">📸 Photo Detective</button>
-      </div>
-
-      <section class="wq-play-section">
-        <div class="wq-section-heading"><div><span class="eyebrow">START PLAYING</span><h3>Choose your puzzle</h3><p>Three easy-to-understand games to get you started.</p></div><span class="wq-count-pill">3 MAIN GAMES</span></div>
-        <div class="wq-primary-modes">${mainModes.map((m) => modeCardMarkup(m, false)).join('')}</div>
-      </section>
-
-      <section class="wq-more-section">
-        <button type="button" id="wq-more-toggle" class="wq-more-toggle" aria-expanded="false"><span><strong>More ways to play</strong><small>Extra challenges when you feel ready</small></span><span id="wq-more-chevron">＋</span></button>
-        <div id="wq-more-panel" class="wq-more-panel" hidden>
-          <div class="wq-secondary-modes">${bonusModes.map((m) => modeCardMarkup(m, true)).join('')}</div>
-          <p class="wq-freeplay-note">Free Play: choose any unlocked level from Browse Levels, then switch to any puzzle mode before or during play. Completed levels can be replayed anytime.</p>
-        </div>
-      </section>
-      <div class="wq-bottom-links"><button id="wq-all-maps" class="btn-ghost">Open 8-Chapter Adventure Map →</button></div>
+      <div class="wq-hub-stats"><div class="wq-hub-stat"><b>🔥 ${s.streak || 1}</b><small>Day streak</small></div><div class="wq-hub-stat"><b>⭐ ${Object.values(s.levelStars || {}).reduce((a,v)=>a+(+v||0),0)}</b><small>Stars earned</small></div><div class="wq-hub-stat"><b>📚 ${(s.learnedWords || []).length}</b><small>Words learned</small></div></div>
+      <div class="wq-hub-section"><strong>Choose your adventure</strong><small>Quick play</small></div>
+      <div class="wq-mode-launchers">${mainModes.map((m) => `<button type="button" class="wq-mode-launch" data-mode="${m.id}"><span class="emoji">${({crossword:'🧩',hunter:'🔎',connect:'🔤'})[m.id] || '🎯'}</span><b>${esc(m.name)}</b><small>${esc(m.short || 'Play this puzzle')}</small></button>`).join('')}</div>
+      <div class="wq-hub-footer"><button id="wq-daily-btn" class="btn-ghost">🎯 Daily Challenge</button><button id="wq-themes-btn" class="btn-ghost">🌍 Worlds & Themes</button><button id="wq-tools-btn" class="btn-ghost">＋ More Tools</button></div>
     `;
-
+    applyWQTheme();
+    $('wq-themes-btn').onclick = openWQThemeModal;
     $('wq-continue').onclick = () => openLevel(window.WQ2_LEVELS[currentLevel - 1], recommendedModeForLevel(currentLevel));
     $('wq-map-btn').onclick = renderChapterMap;
-    $('wq-all-maps').onclick = renderChapterMap;
     $('wq-daily-btn').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
-    $('wq-nb-btn').onclick = openNotebookModal;
-    $('wq-badges-btn').onclick = () => $('btn-achievements').click();
-    $('wq-photo-btn').onclick = () => window.openPhotoDetectiveModal && window.openPhotoDetectiveModal();
-    $('wq-more-toggle').onclick = () => {
-      const panel = $('wq-more-panel');
-      const expanded = $('wq-more-toggle').getAttribute('aria-expanded') === 'true';
-      $('wq-more-toggle').setAttribute('aria-expanded', String(!expanded));
-      panel.hidden = expanded;
-      $('wq-more-chevron').textContent = expanded ? '＋' : '−';
-    };
-    $('wq-container').querySelectorAll('.wq-mode-card').forEach((btn) => {
-      btn.onclick = () => {
-        activeMode = btn.dataset.mode;
-        openLevel(window.WQ2_LEVELS[currentLevel - 1], activeMode);
-      };
-    });
+    $('wq-tools-btn').onclick = () => window.openModal('Word Quest • More Tools', `<div class="wq-tools-modal"><button class="wq-theme-choice" id="wq-tool-notebook">📖 Word Notebook <span>Review learned words</span></button><button class="wq-theme-choice" id="wq-tool-badges">🏆 Achievements <span>View your milestones</span></button><button class="wq-theme-choice" id="wq-tool-photo">📸 Photo Detective <span>Play an image clue challenge</span></button><button class="wq-theme-choice" id="wq-tool-modes">🎮 More puzzle modes <span>Explore extra ways to play</span></button></div>`);
+    $('wq-container').querySelectorAll('.wq-mode-launch').forEach((btn) => { btn.onclick = () => { activeMode = btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel - 1], activeMode); }; });
+    $('wq-tools-btn').addEventListener('click', () => setTimeout(() => {
+      const bind = (id, fn) => { const el = $(id); if (el) el.onclick = () => { $('modal-close').click(); fn(); }; };
+      bind('wq-tool-notebook', openNotebookModal);
+      bind('wq-tool-badges', () => $('btn-achievements').click());
+      bind('wq-tool-photo', () => window.openPhotoDetectiveModal && window.openPhotoDetectiveModal());
+      bind('wq-tool-modes', () => window.openModal('More Puzzle Modes', BONUS_MODE_IDS.map(id => window.WQ2_MODES.find(m=>m.id===id)).filter(Boolean).map(m=>`<button class="wq-theme-choice" data-extra-mode="${m.id}">${esc(m.name)} <span>${esc(m.desc || '')}</span></button>`).join('')));
+      document.querySelectorAll('[data-extra-mode]').forEach(el => el.onclick = () => { const mode=el.dataset.extraMode; $('modal-close').click(); openLevel(window.WQ2_LEVELS[currentLevel - 1], mode); });
+    }, 0));
   };
 
   function renderMapInto(target) {
     const s = st();
-    target.innerHTML = `
-      <div class="map-path">
-        ${window.WQ2_CHAPTERS.map((ch) => {
-          const lvls = window.WQ2_LEVELS.filter((l) => l.chapter === ch.id);
-          const cleared = lvls.filter((l) => (s.levelStars[l.level] || 0) > 0).length;
-          return `
-            <button class="chapter-node" data-ch="${ch.id}" style="--ch-color:${ch.color}">
-              <div class="ch-num">Chapter ${ch.id} • Lv. ${ch.range[0]}–${ch.range[1]}</div>
-              <strong>${esc(ch.name)}</strong>
-              <div class="muted">${esc(ch.desc)}</div>
-              <div class="ch-meta">${cleared}/${lvls.length} cleared • Bonus +${ch.bonusCoins} coins</div>
-            </button>
-          `;
-        }).join('')}
-      </div>
-    `;
-    target.querySelectorAll('.chapter-node').forEach((btn) => {
-      btn.onclick = () => renderChapterLevels(+btn.dataset.ch);
-    });
+    const icons = ['🌲','💎','🌊','🏛️','🐉','☁️','🔮','🌌'];
+    target.innerHTML = `<div class="wq-chapter-grid">${window.WQ2_CHAPTERS.map((ch, i) => {
+      const lvls = window.WQ2_LEVELS.filter((l) => l.chapter === ch.id);
+      const cleared = lvls.filter((l) => (s.levelStars[l.level] || 0) > 0).length;
+      const unlocked = lvls.some(l => l.level <= s.unlockedLevel);
+      return `<button class="wq-chapter-card" data-ch="${ch.id}" style="--ch-color:${ch.color}" ${unlocked ? '' : 'disabled aria-disabled="true"'}><span class="chapter-emoji">${icons[i] || '✨'}</span><strong>${esc(ch.name)}</strong><small>Chapter ${ch.id} · Levels ${ch.range[0]}–${ch.range[1]}</small><span class="chapter-progress">${cleared}/${lvls.length} complete ${unlocked ? '→' : '🔒'}</span></button>`;
+    }).join('')}</div>`;
+    target.querySelectorAll('.wq-chapter-card').forEach((btn) => { btn.onclick = () => { mapPage = 0; renderChapterLevels(+btn.dataset.ch); }; });
   }
 
   function renderChapterMap() {
     clearCleanup();
+    ensureWQEnhancementStyles();
+    applyWQTheme();
     $('wq-header-title').textContent = 'Adventure Map • 8 Chapters';
+    $('wq-container').classList.add('wq-compact');
     $('wq-container').innerHTML = `
-      <div class="arena-top">
-        <button id="map-back" class="btn-ghost">← Word Quest Home</button>
-        <strong>Select a Destination</strong>
-      </div>
+      <div class="arena-top"><button id="map-back" class="btn-ghost">← Word Quest</button><strong>Choose a World</strong></div>
+      <p class="muted">Eight illustrated worlds · 365 levels · Your journey is saved automatically.</p>
       <div id="map-body"></div>
     `;
     $('map-back').onclick = window.renderWQ2Home;
@@ -217,34 +293,45 @@
 
   function renderChapterLevels(chId) {
     clearCleanup();
+    ensureWQAdventureMapStyles();
     activeChapter = chId;
     const s = st();
     const ch = window.WQ2_CHAPTERS[chId - 1];
     const lvls = window.WQ2_LEVELS.filter((l) => l.chapter === chId);
     const cleared = lvls.filter((l) => (s.levelStars[l.level] || 0) > 0).length;
     const canClaimBonus = cleared === lvls.length && !s.chapterBonusesClaimed[chId];
+    const chapterUnlocked = lvls.some((l) => l.level <= s.unlockedLevel);
+    const progressPct = lvls.length ? Math.round((cleared / lvls.length) * 100) : 0;
+    const pageSize = 10;
+    const pageCount = Math.ceil(lvls.length / pageSize);
+    mapPage = Math.max(0, Math.min(mapPage, pageCount - 1));
+    const visibleLevels = lvls.slice(mapPage * pageSize, (mapPage + 1) * pageSize);
 
     $('wq-header-title').textContent = `${ch.name} (${cleared}/${lvls.length})`;
     $('wq-container').innerHTML = `
       <div class="arena-top">
         <button id="lvl-back-map" class="btn-ghost">← Chapter Map</button>
-        ${canClaimBonus ? `<button id="claim-ch-bonus" class="btn-gold">Claim +${ch.bonusCoins} Coins</button>` : `<span class="chip chip-muted">${s.chapterBonusesClaimed[chId] ? 'Bonus Claimed' : `Boss Lv. ${ch.range[1]}`}</span>`}
+        ${canClaimBonus ? `<button id="claim-ch-bonus" class="btn-gold">Claim +${ch.bonusCoins} Coins</button>` : `<span class="chip chip-muted">${s.chapterBonusesClaimed[chId] ? 'Bonus Claimed' : `🏆 Boss Level ${ch.range[1]}`}</span>`}
       </div>
-      <div class="levels-grid">
-        ${lvls.map((l) => {
+      <div class="wq-map-intro"><div><strong>${esc(ch.name)}</strong><small>${chapterUnlocked ? 'Follow the trail. Complete a level to unlock the next.' : 'This world is waiting to be unlocked. Complete the previous chapter to enter.'}</small></div><div class="wq-map-progress">${cleared}/${lvls.length} cleared<div class="wq-map-progressbar"><span style="width:${progressPct}%"></span></div></div></div>
+      <div class="wq-level-toolbar"><strong>Choose a level · ${lvls.length} adventures</strong><span>Page ${mapPage + 1} of ${pageCount}</span></div>
+      <div class="wq-level-grid" aria-label="${esc(ch.name)} level selection">
+        ${visibleLevels.map((l) => {
           const stars = s.levelStars[l.level] || 0;
           const unlocked = l.level <= s.unlockedLevel;
           const isCurrent = l.level === s.unlockedLevel;
-          return `
-            <button class="lvl-node ${stars ? 'done' : ''} ${isCurrent ? 'current' : ''} ${unlocked ? '' : 'locked'}" data-lvl="${l.level}" ${unlocked ? '' : 'disabled'}>
-              <span>${l.isBoss ? '👑 ' : ''}${l.level}</span>
-              <span class="lvl-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</span>
-            </button>
-          `;
+          const stateClass = stars ? 'done' : isCurrent ? 'current' : 'locked';
+          const tag = l.isBoss ? 'BOSS' : isCurrent ? 'NEXT' : stars ? 'CLEAR' : unlocked ? 'OPEN' : 'LOCKED';
+          const starText = stars ? '★'.repeat(stars) + '☆'.repeat(3-stars) : (unlocked ? '▶' : '🔒');
+          return `<button type="button" class="wq-map-node ${stateClass} ${l.isBoss ? 'boss' : ''}" data-lvl="${l.level}" ${unlocked ? '' : 'disabled'} aria-label="Level ${l.level}, ${tag}"><span class="wq-map-tag">${l.isBoss ? '👑 BOSS' : tag}</span><span class="wq-map-num">${l.level}</span><span class="wq-map-stars">${starText}</span></button>`;
         }).join('')}
       </div>
+      <div class="wq-map-pager"><button id="wq-page-prev" class="btn-ghost" ${mapPage === 0 ? 'disabled' : ''}>← Previous</button><span>Levels ${visibleLevels[0]?.level || 0}–${visibleLevels[visibleLevels.length - 1]?.level || 0}</span><button id="wq-page-next" class="btn-ghost" ${mapPage >= pageCount - 1 ? 'disabled' : ''}>Next →</button></div>
+      <div class="wq-map-legend"><span><i class="wq-map-dot open"></i> Ready</span><span><i class="wq-map-dot done"></i> Completed</span><span><i class="wq-map-dot locked"></i> Locked</span></div>
     `;
     $('lvl-back-map').onclick = renderChapterMap;
+    $('wq-page-prev').onclick = () => { mapPage = Math.max(0, mapPage - 1); renderChapterLevels(chId); };
+    $('wq-page-next').onclick = () => { mapPage = Math.min(pageCount - 1, mapPage + 1); renderChapterLevels(chId); };
     if ($('claim-ch-bonus')) {
       $('claim-ch-bonus').onclick = () => {
         s.chapterBonusesClaimed[chId] = true;
@@ -256,13 +343,17 @@
         renderChapterLevels(chId);
       };
     }
-    $('wq-container').querySelectorAll('.lvl-node:not(.locked)').forEach((btn) => {
+    $('wq-container').querySelectorAll('.wq-map-node:not(:disabled)').forEach((btn) => {
       btn.onclick = () => { const level = +btn.dataset.lvl; openLevel(window.WQ2_LEVELS[level - 1], recommendedModeForLevel(level)); };
     });
+    const current = $('wq-container').querySelector('.wq-map-node.current');
+    if (current) current.setAttribute('aria-current', 'step');
   }
 
   function openLevel(levelObj, modeId) {
     clearCleanup();
+    ensureWQEnhancementStyles();
+    applyWQTheme();
     activeMode = modeId || levelObj.mode || 'crossword';
     const s = st();
     s.modesPlayed[activeMode] = true;
@@ -272,8 +363,9 @@
     const modeMeta = window.WQ2_MODES.find((m) => m.id === activeMode) || window.WQ2_MODES[0];
     $('wq-header-title').textContent = `Lv. ${levelObj.level} • ${modeMeta.name}`;
 
+    $('wq-container').classList.add('wq-compact');
     $('wq-container').innerHTML = `
-      <div class="arena wq-arena-${activeMode}">
+      <div class="arena wq-arena-${activeMode} wq-arena-compact">
         <div class="arena-scenery" aria-hidden="true"><i class="scene-sun"></i><i class="scene-cloud scene-cloud-a"></i><i class="scene-cloud scene-cloud-b"></i><i class="scene-mountain scene-mountain-a"></i><i class="scene-mountain scene-mountain-b"></i><i class="scene-hill scene-hill-a"></i><i class="scene-hill scene-hill-b"></i><i class="scene-tree scene-tree-a"></i><i class="scene-tree scene-tree-b"></i></div>
         <div class="arena-top">
           <button id="arena-back" class="btn-ghost">← Levels</button>
