@@ -28,3 +28,50 @@
 #itihasa-app .mcq-trophy{font-size:54px}
 #itihasa-app .mcq-score{font-size:42px;font-weight:900;color:#ffda8b;margin:10px}
 @media(max-width:600px){#itihasa-epic-select .epic-card{min-height:180px}#itihasa-app .mission-grid{padding:9px}#itihasa-app .mcq-option{padding:12px}}
+
+/* Itihasa Yatra: compact, chapter-based adventure map */
+#itihasa-app .itihasa-hero{display:none!important}
+#itihasa-app{padding-top:12px}
+#itihasa-epic-select{margin:8px 0 18px}
+#itihasa-epic-select .iy-epic-heading{display:grid;gap:10px}
+#itihasa-epic-select .iy-epic-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#itihasa-epic-select .iy-epic-pill{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;min-width:0;text-align:left;padding:11px;border-radius:16px;background:linear-gradient(145deg,#1b2949,#101a34);border:1px solid rgba(220,185,117,.25);color:#f4f5ff}
+#itihasa-epic-select .iy-epic-pill>span{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#35415d;font-size:20px}
+#itihasa-epic-select .iy-epic-pill b{font-size:13px;line-height:1.2}
+#itihasa-epic-select .iy-epic-pill small{color:#d7b875;font-size:11px;white-space:nowrap}
+#itihasa-epic-select .iy-epic-pill.active{border-color:#e5b967;background:linear-gradient(145deg,#3a3150,#172b48);box-shadow:0 0 0 1px rgba(229,185,103,.12)}
+#itihasa-app .iy-map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:12px 0 16px}
+#itihasa-app .iy-map-head h2{font-size:clamp(24px,5vw,34px);margin:5px 0}
+#itihasa-app .iy-map-head p{margin:0;color:#aab9d2;font-size:13px;line-height:1.45}
+#itihasa-app .iy-total-progress{flex:0 0 auto;text-align:right;color:#e9c477}
+#itihasa-app .iy-total-progress b{display:block;font-size:22px}
+#itihasa-app .iy-total-progress span{font-size:10px;color:#aab9d2}
+#itihasa-app .iy-chapter-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0}
+#itihasa-app .iy-chapter-tab{min-width:0;padding:8px 3px;border-radius:11px;border:1px solid #2e3d60;background:#172442;color:#b8c7e1;display:grid;justify-items:center;gap:4px}
+#itihasa-app .iy-chapter-tab span{font-size:12px;font-weight:900}
+#itihasa-app .iy-chapter-tab b{font-size:9px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+#itihasa-app .iy-chapter-tab.active{background:#473b2a;border-color:#e5b967;color:#ffe0a0}
+#itihasa-app .iy-chapter-tab.done{border-color:#3d927e}
+#itihasa-app .iy-journey-map{position:relative;overflow:hidden;border-radius:22px;padding:16px 12px 12px;background:linear-gradient(180deg,rgba(10,19,43,.90),rgba(13,22,48,.96)),url("itihasa-journey-map.webp") center/cover;border:1px solid rgba(220,185,117,.25)}
+#itihasa-app .iy-map-caption{text-align:center;color:#e8c47e;font-size:10px;letter-spacing:.2em;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+#itihasa-app .iy-path-nodes{position:relative;display:grid;gap:12px}
+#itihasa-app .iy-path-nodes:before{content:"";position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:linear-gradient(#d9b66d,#506d9b);opacity:.65}
+#itihasa-app .iy-node-row{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center}
+#itihasa-app .iy-node-row.right{grid-template-columns:minmax(0,1fr) 54px}
+#itihasa-app .iy-node-row.right .iy-mission-node{grid-column:2;grid-row:1}
+#itihasa-app .iy-node-row.right .iy-node-info{grid-column:1;grid-row:1;text-align:right}
+#itihasa-app .iy-mission-node{z-index:1;width:48px;height:48px;border-radius:50%;border:2px solid #d6ae62;background:linear-gradient(145deg,#39466a,#1b2948);color:#ffe0a0;box-shadow:0 5px 18px #050b1b;display:grid;place-items:center;position:relative}
+#itihasa-app .iy-mission-node:disabled{opacity:.72;border-color:#53617e;filter:saturate(.55)}
+#itihasa-app .iy-mission-node.done{background:linear-gradient(145deg,#176d61,#17453f);border-color:#63d6b6;color:#fff}
+#itihasa-app .iy-node-icon{font-size:19px}
+#itihasa-app .iy-node-number{position:absolute;right:-3px;bottom:-3px;background:#e6bd70;color:#18213a;border-radius:20px;min-width:18px;height:18px;display:grid;place-items:center;font-size:10px;font-weight:900}
+#itihasa-app .iy-node-info{min-width:0;padding:10px 12px;border-radius:14px;background:linear-gradient(145deg,rgba(39,51,83,.94),rgba(20,30,56,.96));border:1px solid rgba(218,183,112,.22);display:grid;gap:4px}
+#itihasa-app .iy-node-type{font-size:9px;letter-spacing:.14em;color:#e6bd70;font-weight:900}
+#itihasa-app .iy-node-info>b{font-size:14px;line-height:1.25;color:#f4f5ff}
+#itihasa-app .iy-node-info>small{font-size:11px;line-height:1.35;color:#aebbd3}
+#itihasa-app .iy-node-actions{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+#itihasa-app .iy-node-row.right .iy-node-actions{justify-content:flex-end}
+#itihasa-app .iy-node-actions button{padding:7px 9px;border-radius:9px;border:1px solid rgba(230,189,112,.45);background:#273754;color:#ffdc98;font-size:10px;font-weight:800}
+#itihasa-app .iy-node-actions button:disabled{opacity:.35}
+#itihasa-app .iy-map-foot{text-align:center;color:#91a4c6;font-size:10px;margin-top:14px}
+@media(max-width:420px){#itihasa-app .iy-epic-pill{grid-template-columns:30px 1fr;gap:6px;padding:9px}#itihasa-app .iy-epic-pill>span{width:29px;height:29px;font-size:17px}#itihasa-app .iy-epic-pill small{grid-column:2}#itihasa-app .iy-node-info{padding:9px}#itihasa-app .iy-node-info>b{font-size:12px}#itihasa-app .iy-node-actions button{font-size:9px;padding:7px 6px}}
