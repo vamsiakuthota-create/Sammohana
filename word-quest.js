@@ -242,6 +242,29 @@
       .wq-hub-footer-premium button{min-width:0;padding:11px 5px;border-radius:15px;font-size:.72rem;font-weight:800}
       .wq-hidden-tools{display:none!important}
       @media(max-width:560px){.wq-mode-launchers-premium{gap:10px}.wq-hub-v3 .wq-mode-launchers-premium .wq-mode-launch{min-height:140px}.wq-hub-v3 .wq-mode-launchers-premium .emoji{width:68px;height:64px;font-size:3rem}.wq-hub-footer-premium button{font-size:.66rem;padding:10px 3px}}
+
+      /* Word Quest 3.4: final mobile polish, gentle motion and accessible touch feedback */
+      @keyframes wqFoxIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+      @keyframes wqPlayGlow{0%,100%{box-shadow:0 0 0 4px rgba(255,199,55,.14),0 8px 20px rgba(0,0,0,.24)}50%{box-shadow:0 0 0 6px rgba(255,199,55,.2),0 0 22px rgba(255,194,50,.34),0 8px 20px rgba(0,0,0,.24)}}
+      #wq-container .wq-v32-fox{transform-origin:50% 100%;animation:wqFoxIdle 3.8s ease-in-out infinite;pointer-events:none}
+      #wq-container .wq-v32-play{animation:wqPlayGlow 3.2s ease-in-out infinite;transition:transform .16s,filter .16s}
+      #wq-container .wq-v32-play:active{transform:scale(.975);filter:brightness(1.08)}
+      #wq-container .wq-v32-game:hover{transform:translateY(-2px);filter:brightness(1.06)}
+      #wq-container .wq-v32-game:active,#wq-container .wq-v32-secondary button:active,#wq-container .wq-v32-tool-link:active,#wq-container .wq-v32-more-toggle:active{transform:scale(.975);filter:brightness(1.12)}
+      #wq-container .wq-v32-secondary button,#wq-container .wq-v32-tool-link,#wq-container .wq-v32-more-toggle{cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}
+      #wq-container .wq-v32-secondary button:focus-visible,#wq-container .wq-v32-tool-link:focus-visible,#wq-container .wq-v32-more-toggle:focus-visible,#wq-container .wq-v32-play:focus-visible{outline:3px solid #ffe17a;outline-offset:3px}
+      #wq-container .wq-v32-game img{user-select:none;-webkit-user-drag:none}
+      @media(max-width:520px){
+        #wq-container .wq-v32-hero{min-height:270px;padding:18px 14px 20px}
+        #wq-container .wq-v32-hero-copy{max-width:100%;padding-right:12px}
+        #wq-container .wq-v32-hero-copy p{max-width:78%;font-size:.92rem}
+        #wq-container .wq-v32-play{width:calc(100% - 44px);max-width:390px;min-height:54px;font-size:clamp(.82rem,3.8vw,1.02rem);position:relative;z-index:2}
+        #wq-container .wq-v32-fox{right:0;bottom:7px;width:23%;font-size:clamp(3.4rem,15vw,4.4rem);z-index:1}
+        #wq-container .wq-v32-heading{margin:18px 0 12px}
+        #wq-container .wq-v32-game{aspect-ratio:1.78/1}
+      }
+      @media(max-width:370px){#wq-container .wq-v32-hero-copy p{max-width:72%}#wq-container .wq-v32-play{width:calc(100% - 36px);font-size:.82rem}#wq-container .wq-v32-fox{width:21%}}
+      @media(prefers-reduced-motion:reduce){#wq-container .wq-v32-fox,#wq-container .wq-v32-play{animation:none}#wq-container .wq-v32-game,#wq-container .wq-v32-play,#wq-container .wq-v32-secondary button,#wq-container .wq-v32-tool-link,#wq-container .wq-v32-more-toggle{transition:none}}
     `;
     document.head.appendChild(style);
   }
