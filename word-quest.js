@@ -159,14 +159,23 @@
       #wq-container .wq-v32-play{width:100%;max-width:480px;min-height:58px;border:2px solid #ffe17a;border-radius:99px;background:linear-gradient(180deg,#ffd44f,#f59e0b);color:#17243b;font-size:1.08rem;font-weight:1000;box-shadow:0 0 0 4px rgba(255,199,55,.16),0 8px 20px rgba(0,0,0,.25)}
       #wq-container .wq-v32-fox{position:absolute;right:12px;bottom:8px;width:31%;max-width:190px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));font-size:clamp(4rem,16vw,8rem);text-align:center;line-height:1}
       #wq-container .wq-v32-heading{text-align:center;margin:20px 0 13px;color:#fff;font-size:1.45rem;font-weight:1000;text-shadow:0 2px 8px #000}#wq-container .wq-v32-heading:before,#wq-container .wq-v32-heading:after{content:'✦';color:#a9dc85;font-size:.9em;margin:0 12px}
-      #wq-container .wq-v32-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-      #wq-container .wq-v32-game{position:relative;display:block;width:100%;min-width:0;aspect-ratio:1.78/1;border:2px solid rgba(255,255,255,.3);border-radius:23px;overflow:hidden;padding:0;background:#153c68;box-shadow:0 8px 18px rgba(0,0,0,.24);cursor:pointer;transition:transform .16s,filter .16s}
-      #wq-container .wq-v32-game:active{transform:scale(.97);filter:brightness(1.15)}#wq-container .wq-v32-game img{display:block;width:100%;height:100%;object-fit:cover}#wq-container .wq-v32-game:focus-visible{outline:3px solid #ffe17a;outline-offset:3px}
-      #wq-container .wq-v32-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px}
-      #wq-container .wq-v32-secondary button{min-height:64px;border:1px solid rgba(143,181,226,.3);border-radius:18px;background:linear-gradient(145deg,#15345a,#101d37);color:#f5f8ff;font-weight:850;font-size:.82rem;padding:8px 5px}
+      #wq-container .wq-v32-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+      #wq-container .wq-v32-game{position:relative;display:block;width:100%;min-width:0;aspect-ratio:1.82/1;border:2px solid rgba(255,255,255,.42);border-radius:22px;overflow:hidden;padding:0;background:#153c68;box-shadow:0 8px 18px rgba(0,0,0,.24);cursor:pointer;transition:transform .16s,filter .16s}
+      #wq-container .wq-v32-game:active{transform:scale(.97);filter:brightness(1.15)}#wq-container .wq-v32-game img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}#wq-container .wq-v32-game:focus-visible{outline:3px solid #ffe17a;outline-offset:3px}
+      #wq-container .wq-v32-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:17px 0 9px}
+      #wq-container .wq-v32-secondary button{min-height:78px;border:1px solid rgba(143,181,226,.36);border-radius:20px;background:linear-gradient(155deg,#173b64,#101d37);color:#f5f8ff;font-weight:850;font-size:.82rem;padding:9px 5px;box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 12px rgba(0,0,0,.18)}
+      #wq-container .wq-v32-secondary button .wq-tool-icon{display:block;font-size:1.45rem;line-height:1.2;margin-bottom:4px}
+      #wq-container .wq-v32-more-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:8px 0 10px;padding:0 16px;border:1px solid rgba(143,181,226,.28);border-radius:16px;background:rgba(17,31,55,.88);color:#eaf2ff;font-weight:850;font-size:.9rem}
+      #wq-container .wq-v32-more-toggle .wq-chevron{font-size:1.2rem;color:#ffda75;transition:transform .18s}
+      #wq-container .wq-v32-more-toggle[aria-expanded="true"] .wq-chevron{transform:rotate(180deg)}
+      #wq-container .wq-v32-tools[hidden]{display:none!important}
+      #wq-container .wq-v32-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 16px;padding:12px;border:1px solid rgba(119,163,210,.22);border-radius:18px;background:rgba(12,25,46,.72)}
+      #wq-container .wq-v32-tool-link{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px;border:1px solid rgba(143,181,226,.22);border-radius:14px;background:linear-gradient(145deg,#1a3455,#111d34);color:#f5f8ff;text-align:left;font-weight:800;font-size:.82rem}
+      #wq-container .wq-v32-tool-link .wq-tool-icon{font-size:1.35rem;flex:0 0 auto}
+      #wq-container .wq-v32-tools .wq-mode-card{min-width:0;margin:0;padding:10px;border-radius:14px;font-size:.8rem}
       #wq-container .wq-v32-streak{position:absolute;right:14px;top:14px;border:1px solid rgba(255,196,82,.6);border-radius:99px;padding:7px 11px;background:rgba(63,31,14,.72);color:#ffe5a0;font-weight:900;font-size:.82rem}
-      @media(max-width:520px){#wq-container .wq-v32-hero{min-height:260px;padding:19px 15px}#wq-container .wq-v32-hero-copy{max-width:82%}#wq-container .wq-v32-fox{right:3px;bottom:10px;width:25%;font-size:4.5rem}#wq-container .wq-v32-game{border-radius:17px}#wq-container .wq-v32-secondary button{font-size:.72rem;min-height:58px}}
-      @media(max-width:370px){#wq-container .wq-v32-games{gap:8px}#wq-container .wq-v32-game{aspect-ratio:1.55/1}}
+      @media(max-width:520px){#wq-container .wq-v32-hero{min-height:260px;padding:19px 15px}#wq-container .wq-v32-hero-copy{max-width:82%}#wq-container .wq-v32-fox{right:3px;bottom:10px;width:25%;font-size:4.5rem}#wq-container .wq-v32-game{border-radius:17px}#wq-container .wq-v32-secondary button{font-size:.72rem;min-height:68px}#wq-container .wq-v32-tools{gap:7px;padding:9px}}
+      @media(max-width:370px){#wq-container .wq-v32-games{gap:8px}#wq-container .wq-v32-game{aspect-ratio:1.72/1}#wq-container .wq-v32-secondary{gap:7px}}
 
       .wq-map-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px;padding:14px 16px;border:1px solid rgba(148,190,255,.22);border-radius:18px;background:linear-gradient(135deg,rgba(22,45,82,.95),rgba(17,25,52,.96))}
       .wq-map-intro strong{display:block;font-size:1.02rem;color:#f8fbff}.wq-map-intro small{display:block;color:#b7c9e5;margin-top:3px}.wq-map-progress{min-width:118px;text-align:right;color:#f9d76b;font-weight:900;font-size:.82rem}
@@ -292,17 +301,19 @@
         ${mainModes.map((m) => `<button type="button" class="wq-v32-game" data-mode="${m.id}" aria-label="${esc(m.name)}: ${esc(m.desc)}"><img src="${artFiles[m.id]}" alt="${esc(m.name)}"></button>`).join('')}
         <button type="button" class="wq-v32-game" id="wq-daily-card" aria-label="Daily Puzzle"><img src="wq-daily-card.webp" alt="Daily Puzzle"></button>
       </section>
-      <nav class="wq-v32-secondary" aria-label="More Word Quest options">
-        <button type="button" id="wq-map-btn">🗺️<br>Adventure Map</button>
-        <button type="button" id="wq-badges-btn">🏆<br>Rewards</button>
-        <button type="button" id="wq-themes-btn">🎨<br>Themes</button>
+      <nav class="wq-v32-secondary" aria-label="Word Quest extras">
+        <button type="button" id="wq-map-btn"><span class="wq-tool-icon">🗺️</span>Adventure Map</button>
+        <button type="button" id="wq-badges-btn"><span class="wq-tool-icon">🏆</span>Rewards</button>
+        <button type="button" id="wq-themes-btn"><span class="wq-tool-icon">🎨</span>Themes</button>
       </nav>
-      <div class="wq-v32-secondary" style="margin-top:8px">
-        <button type="button" id="wq-nb-btn">📖 Word Notebook</button>
-        <button type="button" id="wq-photo-btn">📸 Photo Detective</button>
-        <button type="button" id="wq-more-toggle">＋ More Tools</button>
-      </div>
-      <div id="wq-more-panel" hidden class="wq-secondary-modes">${BONUS_MODE_IDS.map((id) => window.WQ2_MODES.find((m) => m.id === id)).filter(Boolean).map((m) => modeCardMarkup(m,true)).join('')}</div>
+      <button type="button" id="wq-more-toggle" class="wq-v32-more-toggle" aria-expanded="false" aria-controls="wq-more-panel">
+        <span>＋ More tools & collections</span><span class="wq-chevron" aria-hidden="true">⌄</span>
+      </button>
+      <section id="wq-more-panel" class="wq-v32-tools" hidden aria-label="More Word Quest tools">
+        <button type="button" id="wq-nb-btn" class="wq-v32-tool-link"><span class="wq-tool-icon">📖</span><span>Word Notebook</span></button>
+        <button type="button" id="wq-photo-btn" class="wq-v32-tool-link"><span class="wq-tool-icon">📸</span><span>Photo Detective</span></button>
+        ${BONUS_MODE_IDS.map((id) => window.WQ2_MODES.find((m) => m.id === id)).filter(Boolean).map((m) => modeCardMarkup(m,true)).join('')}
+      </section>
     `;
     applyWQTheme();
     $('wq-continue').onclick = () => openLevel(window.WQ2_LEVELS[currentLevel - 1], recommendedModeForLevel(currentLevel));
@@ -311,7 +322,7 @@
     $('wq-daily-card').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
     $('wq-nb-btn').onclick = openNotebookModal;
     $('wq-photo-btn').onclick = () => window.openPhotoDetectiveModal && window.openPhotoDetectiveModal();
-    $('wq-more-toggle').onclick = () => { const p=$('wq-more-panel'); p.hidden=!p.hidden; };
+    $('wq-more-toggle').onclick = () => { const p=$('wq-more-panel'); p.hidden=!p.hidden; $('wq-more-toggle').setAttribute('aria-expanded',String(!p.hidden)); };
     $('wq-container').querySelectorAll('.wq-v32-game[data-mode]').forEach((btn) => btn.onclick = () => { activeMode=btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel-1],activeMode); });
     $('wq-container').querySelectorAll('.wq-secondary-modes .wq-mode-card').forEach((btn) => btn.onclick = () => { activeMode=btn.dataset.mode; openLevel(window.WQ2_LEVELS[currentLevel-1],activeMode); });
   };
