@@ -198,6 +198,22 @@
       @keyframes wqFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
       @media(max-width:560px){.wq-hub{grid-template-columns:1fr;min-height:0;padding:15px}.wq-hub-art{position:absolute;right:-25px;top:30px;min-height:0;opacity:.28;pointer-events:none}.wq-hub-portal{width:155px}.wq-hub-copy{position:relative;z-index:1}.wq-hub-copy p{max-width:75%}.wq-mode-launchers{gap:7px}.wq-mode-launch{min-height:88px;padding:9px 5px}.wq-mode-launch .emoji{font-size:1.4rem}.wq-chapter-grid{gap:8px}.wq-chapter-card{min-height:108px;padding:10px}.wq-level-grid{gap:7px;padding:9px}.wq-level-grid .wq-map-node{border-width:2px;border-radius:14px}.wq-level-grid .wq-map-node .wq-map-tag{font-size:.38rem}.wq-level-grid .wq-map-node .wq-map-num{font-size:.9rem}.wq-level-grid .wq-map-node .wq-map-stars{font-size:.5rem}}
       @media(prefers-reduced-motion:reduce){.wq-hub-star{animation:none}}
+      /* Word Quest 3.1: fast-play home with large illustrated-feel game tiles */
+      .wq-quick-streak{display:flex;justify-content:space-between;gap:10px;margin:9px 2px 12px;color:#c9d9ee;font-size:.76rem;font-weight:800}
+      .wq-mode-launchers-premium{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .wq-hub-v3 .wq-mode-launchers-premium .wq-mode-launch{min-height:154px;padding:13px 9px 12px;border-radius:23px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:2px solid rgba(255,255,255,.28);box-shadow:0 8px 0 rgba(0,0,0,.22),0 12px 24px rgba(0,0,0,.22);transition:transform .16s,filter .16s,box-shadow .16s}
+      .wq-mode-launchers-premium .wq-mode-launch:active{transform:scale(.97);filter:brightness(1.12);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+      .wq-hub-v3 .wq-mode-launchers-premium .emoji{display:grid;place-items:center;width:78px;height:72px;margin:0 0 5px;font-size:3.35rem;line-height:1;filter:drop-shadow(0 5px 5px rgba(0,0,0,.35))}
+      .wq-mode-launchers-premium .wq-mode-launch b{font-size:.92rem;text-transform:uppercase;letter-spacing:.35px}
+      .wq-mode-launchers-premium .wq-mode-launch small{font-size:.7rem;color:#f1f5ff}
+      .wq-mode-launchers-premium .wq-game-crossword{background:radial-gradient(circle at 50% 22%,rgba(81,190,255,.5),transparent 45%),linear-gradient(145deg,#0878cb,#063c83 75%);border-color:#43b9ff}
+      .wq-mode-launchers-premium .wq-game-hunter{background:radial-gradient(circle at 50% 22%,rgba(82,230,191,.42),transparent 45%),linear-gradient(145deg,#087d70,#06453f 75%);border-color:#58e8c4}
+      .wq-mode-launchers-premium .wq-game-sentence{background:radial-gradient(circle at 50% 22%,rgba(211,133,255,.45),transparent 45%),linear-gradient(145deg,#8439b9,#42146f 75%);border-color:#d18aff}
+      .wq-mode-launchers-premium .wq-game-daily{background:radial-gradient(circle at 50% 22%,rgba(255,205,92,.48),transparent 45%),linear-gradient(145deg,#a85a12,#63300b 75%);border-color:#ffc04d}
+      .wq-hub-footer-premium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+      .wq-hub-footer-premium button{min-width:0;padding:11px 5px;border-radius:15px;font-size:.72rem;font-weight:800}
+      .wq-hidden-tools{display:none!important}
+      @media(max-width:560px){.wq-mode-launchers-premium{gap:10px}.wq-hub-v3 .wq-mode-launchers-premium .wq-mode-launch{min-height:140px}.wq-hub-v3 .wq-mode-launchers-premium .emoji{width:68px;height:64px;font-size:3rem}.wq-hub-footer-premium button{font-size:.66rem;padding:10px 3px}}
     `;
     document.head.appendChild(style);
   }
@@ -269,17 +285,20 @@
         </div>
         <div class="wq-hub-art" aria-hidden="true"><span class="wq-hub-star one">✦</span><span class="wq-hub-star two">✧</span><span class="wq-hub-star three">✦</span><div class="wq-hub-portal">WQ</div><div class="wq-companion-bubble">Ready for another word adventure?</div><div class="wq-companion" title="Your adventure companion">🦊</div></div>
       </section>
-      <div class="wq-hub-stats"><div class="wq-hub-stat"><b>🔥 ${s.streak || 1}</b><small>Day streak</small></div><div class="wq-hub-stat"><b>⭐ ${Object.values(s.levelStars || {}).reduce((a,v)=>a+(+v||0),0)}</b><small>Stars earned</small></div><div class="wq-hub-stat"><b>📚 ${(s.learnedWords || []).length}</b><small>Words learned</small></div></div>
-      <div class="wq-story-strip"><span class="wq-story-icon">${story[0]}</span><span><strong>${esc(story[1])}</strong><small>${esc(story[2])} · Chapter progress ${chapterDone}/${chapterTotal}</small></span></div>
-      <div class="wq-hub-section"><strong>Choose your adventure</strong><small>Pick a puzzle</small></div>
-      <div class="wq-mode-launchers">${mainModes.map((m) => `<button type="button" class="wq-mode-launch" data-mode="${m.id}"><span class="emoji">${({crossword:'🧩',hunter:'🔎',sentence:'✍️'})[m.id] || '🎯'}</span><b>${esc(m.name)}</b><small>${esc(m.short || 'Play this puzzle')}</small></button>`).join('')}</div>
-      <div class="wq-quest-row"><button type="button" id="wq-daily-card" class="wq-quest-card primary"><span class="quest-art">🎁</span><span><strong>Daily Mystery Quest</strong><small>A fresh challenge and rewards await</small></span></button><button type="button" id="wq-badges-card" class="wq-quest-card"><span class="quest-art">🏆</span><span><strong>Badge Collection</strong><small>Celebrate your milestones</small></span></button></div>
-      <div class="wq-hub-footer"><button id="wq-daily-btn" class="btn-ghost">🎯 Daily Challenge</button><button id="wq-themes-btn" class="btn-ghost">🌍 Worlds & Themes</button><button id="wq-tools-btn" class="btn-ghost">＋ More Tools</button></div>
+      <div class="wq-quick-streak"><span>🔥 ${s.streak || 1} day streak</span><span>${done}/365 levels</span></div>
+      <div class="wq-hub-section"><strong>Choose a game</strong><small>Pick up and play</small></div>
+      <div class="wq-mode-launchers wq-mode-launchers-premium">
+        ${mainModes.map((m) => `<button type="button" class="wq-mode-launch wq-game-${m.id}" data-mode="${m.id}"><span class="emoji">${({crossword:'🧩',hunter:'🔎',sentence:'✍️'})[m.id] || '🎯'}</span><b>${esc(m.name.replace(' Quest','').replace(' Master',''))}</b><small>${({crossword:'Solve word puzzles',hunter:'Find hidden words',sentence:'Build sentences'})[m.id] || 'Play now'}</small></button>`).join('')}
+        <button type="button" id="wq-daily-card" class="wq-mode-launch wq-game-daily"><span class="emoji">🎁</span><b>Daily Puzzle</b><small>A new challenge every day</small></button>
+      </div>
+      <div class="wq-hub-footer wq-hub-footer-premium"><button id="wq-map-btn-secondary" class="btn-ghost">🗺️ Adventure Map</button><button id="wq-badges-card" class="btn-ghost">🏆 Rewards</button><button id="wq-themes-btn" class="btn-ghost">🎨 Themes</button></div>
+      <div class="wq-hidden-tools"><button id="wq-daily-btn" type="button">Daily Challenge</button><button id="wq-tools-btn" type="button">More Tools</button></div>
     `;
     applyWQTheme();
     $('wq-themes-btn').onclick = openWQThemeModal;
     $('wq-continue').onclick = () => openLevel(window.WQ2_LEVELS[currentLevel - 1], recommendedModeForLevel(currentLevel));
     $('wq-map-btn').onclick = renderChapterMap;
+    $('wq-map-btn-secondary').onclick = renderChapterMap;
     $('wq-daily-btn').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
     $('wq-daily-card').onclick = () => window.openDailyChallengeModal && window.openDailyChallengeModal();
     $('wq-badges-card').onclick = () => $('btn-achievements') && $('btn-achievements').click();
