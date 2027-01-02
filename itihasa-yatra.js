@@ -187,11 +187,49 @@ function bindMatch(m,area){attemptState.matched=attemptState.matched||[];let sel
 function discoverHTML(m){const labels=lang==='en'?['Ancient tree','Hidden token','Scroll']:['పురాతన వృక్షం','దాచిన గుర్తు','పత్రం'];attemptState.found=attemptState.found||[];return `<div class="scene-hunt"><div class="scene-backdrop"><span class="scene-sun"></span><span class="scene-tree tree-a"></span><span class="scene-tree tree-b"></span><span class="scene-pillar"></span><button class="hotspot hs-a ${attemptState.found.includes(0)?'found':''}" data-clue="0" aria-label="${labels[0]}">✦</button><button class="hotspot hs-b ${attemptState.found.includes(1)?'found':''}" data-clue="1" aria-label="${labels[1]}">✦</button><button class="hotspot hs-c ${attemptState.found.includes(2)?'found':''}" data-clue="2" aria-label="${labels[2]}">✦</button><div class="scene-caption">${t('tip')}</div></div></div><div class="challenge-feedback" id="it-feedback">${t('found')}: ${attemptState.found.length} / 3</div><div class="clue-list" id="it-clue-list">${m.clues.map((c,i)=>`<span class="clue-chip ${attemptState.found.includes(i)?'found':''}" id="clue-${i}">${attemptState.found.includes(i)?'✓':'◇'} ${val(c)}</span>`).join('')}</div>`;}
 function bindDiscover(m,area){attemptState.found=attemptState.found||[];area.querySelectorAll('[data-clue]').forEach(b=>b.onclick=()=>{const i=+b.dataset.clue;if(attemptState.found.includes(i))return;attemptState.found.push(i);b.classList.add('found');$('clue-'+i).classList.add('found');$('it-feedback').textContent=`${t('found')}: ${attemptState.found.length} / 3 — ${val(m.clues[i].hint)}`;if(attemptState.found.length===m.clues.length)finishMission(area);});}
 function buildQuizSet(missionId){
- const bank=missionId.startsWith('maha')?window.SAMMOHANA_MAHABHARATA_MCQ_BANK:window.SAMMOHANA_RAMAYANA_MCQ_BANK;
- if(!bank||!Array.isArray(bank.questions))return [];
- const all=bank.questions.filter(q=>q.missionId===missionId);
- const take=(level,n)=>{const a=all.filter(q=>q.difficulty===level);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);};
- return [...take('beginner',2),...take('intermediate',4),...take('advanced',4)].sort(()=>Math.random()-.5);
+ const epic=EPICS.find(e=>e.missions.some(m=>m.id===missionId));
+ const mission=epic&&epic.missions.find(m=>m.id===missionId);
+ if(!mission)return [];
+ // Build a story-grounded set from the actual mission activity, not the old
+ // generic template bank. Every mission receives 15 bilingual questions.
+ const facts=[];
+ if(Array.isArray(mission.events)) mission.events.forEach((x,i)=>facts.push({en:x.en,te:x.te,kind:'event',index:i+1}));
+ if(Array.isArray(mission.pairs)) mission.pairs.forEach((x,i)=>facts.push({en:`${x.a.en} — ${x.b.en}`,te:`${x.a.te} — ${x.b.te}`,kind:'pair',index:i+1}));
+ if(Array.isArray(mission.clues)) mission.clues.forEach((x,i)=>facts.push({en:`${x.en}: ${x.hint.en}`,te:`${x.te}: ${x.hint.te}`,kind:'clue',index:i+1}));
+ if(facts.length<2)return [];
+ const unique=facts.filter((f,i,a)=>a.findIndex(z=>z.en===f.en)===i);
+ const questionForms=[
+  {en:'Which detail is part of this mission?',te:'ఈ మిషన్‌లో భాగమైన అంశం ఏది?'},
+  {en:'Choose the story detail that is described here.',te:'ఇక్కడ వివరించిన కథా అంశాన్ని ఎంచుకోండి.'},
+  {en:'Which statement correctly matches this chapter?',te:'ఈ అధ్యాయానికి సరిగ్గా సరిపోయే వాక్యం ఏది?'},
+  {en:'What should a learner remember from this episode?',te:'ఈ ఘట్టం నుంచి అభ్యాసకుడు గుర్తుంచుకోవాల్సిన విషయం ఏది?'},
+  {en:'Select the accurate event or association.',te:'సరైన ఘట్టం లేదా అనుబంధాన్ని ఎంచుకోండి.'}
+ ];
+ const questions=[];
+ for(let n=0;n<15;n++){
+  const factIndex=n%unique.length, fact=unique[factIndex], form=questionForms[n%questionForms.length];
+  const distractors=[];
+  for(let step=1;step<unique.length&&distractors.length<3;step++){
+   const candidate=unique[(factIndex+step+(Math.floor(n/unique.length)))%unique.length];
+   if(candidate.en!==fact.en&&!distractors.some(x=>x.en===candidate.en))distractors.push(candidate);
+  }
+  // For short activities, use distinct, clearly labelled context clues from the epic's
+  // other missions only as distractors; the correct answer always comes from this mission.
+  if(distractors.length<3){
+   epic.missions.forEach(other=>{
+    const pool=[...(other.events||[]).map(x=>({en:x.en,te:x.te})),...(other.pairs||[]).map(x=>({en:`${x.a.en} — ${x.b.en}`,te:`${x.a.te} — ${x.b.te}`})),...(other.clues||[]).map(x=>({en:x.en,te:x.te}))];
+    pool.forEach(x=>{if(distractors.length<3&&x.en!==fact.en&&!distractors.some(y=>y.en===x.en))distractors.push(x);});
+   });
+  }
+  const choices=[{en:fact.en,te:fact.te},...distractors.slice(0,3)];
+  // Stable per-question shuffle, so the answer is not always option A.
+  for(let j=choices.length-1;j>0;j--){const k=(n*7+j*3)% (j+1);[choices[j],choices[k]]=[choices[k],choices[j]];}
+  const answerIndex=choices.findIndex(x=>x.en===fact.en), ids=['a','b','c','d'];
+  const explainEn=fact.kind==='event'?`This event is one of the moments presented in ${mission.title.en}. It helps place the episode in the story and understand how the journey develops.`:fact.kind==='pair'?`This pairing reflects the association used in ${mission.title.en}. Remembering both sides helps connect the character or idea with its role in the epic.`:`This clue is included in ${mission.title.en} because it points to an element of the episode. The hint explains why that detail matters in the scene.`;
+  const explainTe=fact.kind==='event'?`ఈ ఘట్టం ${mission.title.te}లో చూపించిన ముఖ్య సంఘటనల్లో ఒకటి. కథా ప్రయాణంలో ఈ సంఘటన స్థానం, దాని ప్రాధాన్యాన్ని అర్థం చేసుకోవడానికి ఇది సహాయపడుతుంది.`:fact.kind==='pair'?`ఈ జత ${mission.title.te}లో ఇచ్చిన అనుబంధాన్ని తెలియజేస్తుంది. పాత్ర లేదా భావనను దాని పాత్రతో కలిపి గుర్తుంచుకోవడానికి ఇది ఉపయోగపడుతుంది.`:`ఈ ఆధారం ${mission.title.te}లోని ఒక ముఖ్య అంశాన్ని సూచిస్తుంది. సూచన ఆ దృశ్యంలో ఆ అంశం ఎందుకు ప్రాధాన్యమో వివరిస్తుంది.`;
+  questions.push({id:`${missionId}-story-${String(n+1).padStart(2,'0')}`,missionId,difficulty:n<5?'beginner':n<10?'intermediate':'advanced',skill:['Recall','Comprehension','Application','Interpretation','Reasoning'][n%5],question:{en:`In “${mission.title.en}”, ${form.en[0].toLowerCase()+form.en.slice(1)}`,te:`“${mission.title.te}”లో ${form.te}`},options:choices.map((x,i)=>({id:ids[i],text:{en:x.en,te:x.te}})),answer:ids[answerIndex],explanation:{en:explainEn,te:explainTe}});
+ }
+ return questions.sort(()=>Math.random()-.5);
 }
 function renderMcqMission(area,epic,m){
  const qs=attemptState.quizQuestions||[];
