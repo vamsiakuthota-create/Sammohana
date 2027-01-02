@@ -1,0 +1,42 @@
+SAMMOHANA – MAHABHARATA CODE REVIEW REPORT
+Date: 2027-01-02 (follow-up code review)
+
+SCOPE
+Reviewed the Mahabharata expansion and shared Itihasa Yatra runtime in itihasa-yatra.js. The follow-up fix narrows quiz distractors to the same activity family, so timeline questions draw from timeline facts, matching questions from character/association facts, and discover questions from scene clues. Ramayana content and the shared UI/progress mechanisms remain in the same file and were regression-tested.
+
+MISSION INVENTORY
+- 45 Mahabharata missions across all 18 Parvas.
+- 25 existing Mahabharata mission IDs preserved.
+- 20 new Mahabharata mission IDs added.
+- All 45 Mahabharata mission IDs are assigned to exactly one Parva.
+- No duplicate mission IDs, duplicate Parva assignments, missing mission assignments, or unknown assigned IDs found.
+- Existing Ramayana count remains 35; no Ramayana mission IDs were changed.
+
+PARVA ORDER
+1 Adi, 2 Sabha, 3 Vana, 4 Virata, 5 Udyoga, 6 Bhishma, 7 Drona, 8 Karna, 9 Shalya, 10 Sauptika, 11 Stri, 12 Shanti, 13 Anushasana, 14 Ashvamedhika, 15 Ashramavasika, 16 Mausala, 17 Mahaprasthanika, 18 Svargarohana.
+
+CONTENT CORRECTIONS RETAINED
+- Sabha Parva sequence narrowed to the Rajasuya/dice hall/exile events.
+- Vidura Niti placed in Udyoga Parva.
+- Bhima–Duryodhana mace duel placed in Shalya Parva.
+- Shanti Parva focuses on post-war instruction; Anushasana Parva has separate coverage.
+- Anugita is represented in Ashvamedhika Parva.
+- Dedicated missions cover Ashramavasika, Mausala, Mahaprasthanika and Svargarohana Parvas.
+
+FOLLOW-UP CODE FIX
+- Quiz distractors are now drawn from the same activity family within the same epic: timeline facts for timeline quizzes, pair/association facts for matching quizzes, and clue/hint facts for discovery quizzes. This avoids mixing unrelated activity types in the answer choices.
+
+AUTOMATED VALIDATION
+- node --check: passed.
+- Mission counts: Ramayana 35; Mahabharata 45.
+- Parva assignment audit: 45 assigned / 45 unique; no missing, duplicate or unknown IDs.
+- Previous 25 Mahabharata IDs preserved; all Ramayana IDs preserved.
+- Quiz generation: exactly 15 questions per mission; 5 beginner, 5 intermediate, 5 advanced.
+- Every question has four distinct English answer choices and a valid answer key.
+- English and Telugu question and explanation fields present.
+- 20 randomized quiz generations per mission across all 80 missions (1,600 generations): zero validation failures.
+- Existing progress keys unchanged: sammohana_itihasa_v1 and sammohana_itihasa_quiz_v1.
+- ZIP integrity tested after packaging.
+
+LIMITATIONS
+Automated checks validate syntax, data structure, mission grouping and quiz generation. They do not replace full browser/device QA, a human Telugu-language proofread, or source-by-source scholarly review. Please test the deployed GitHub Pages build on a phone before release.
