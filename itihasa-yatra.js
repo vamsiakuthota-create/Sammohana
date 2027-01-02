@@ -128,21 +128,34 @@ function renderMissions(){
   {name:{en:'Uttara Kanda',te:'ఉత్తరకాండ'},heading:{en:'The Later Journey',te:'తదనంతర ఘట్టాలు'},ids:['ram-extra-22']}
  ];
  const mahaGroups=[
-  {name:{en:'Adi Parva',te:'ఆదిపర్వం'},heading:{en:'The Beginning',te:'ఆరంభం'}},
-  {name:{en:'Sabha Parva',te:'సభాపర్వం'},heading:{en:'The Royal Assembly',te:'రాజసభ'}},
-  {name:{en:'Vana Parva',te:'వనపర్వం'},heading:{en:'The Forest Exile',te:'అరణ్యవాసం'}},
-  {name:{en:'Virata & Udyoga',te:'విరాట, ఉద్యోగ పర్వాలు'},heading:{en:'The Road to War',te:'యుద్ధానికి సన్నాహం'}},
-  {name:{en:'Bhishma to Svargarohana',te:'భీష్మం నుంచి స్వర్గారోహణం వరకు'},heading:{en:'The Great War and Beyond',te:'మహాయుద్ధం మరియు తదనంతరం'}}
+  {name:{en:'Adi Parva',te:'ఆదిపర్వం'},heading:{en:'The Kuru Lineage',te:'కురు వంశ ఆరంభం'},ids:['maha-extra-01','maha-extra-02','maha-extra-03','maha-extra-04']},
+  {name:{en:'Sabha Parva',te:'సభాపర్వం'},heading:{en:'The Royal Assembly',te:'రాజసభ'},ids:['maha-extra-05','maha-extra-06']},
+  {name:{en:'Vana Parva',te:'వనపర్వం'},heading:{en:'The Forest Exile',te:'అరణ్యవాసం'},ids:['maha-extra-07','maha-extra-08']},
+  {name:{en:'Virata Parva',te:'విరాటపర్వం'},heading:{en:'The Year in Disguise',te:'అజ్ఞాతవాసం'},ids:['maha-extra-09']},
+  {name:{en:'Udyoga Parva',te:'ఉద్యోగపర్వం'},heading:{en:'The Road to War',te:'యుద్ధానికి సన్నాహం'},ids:['maha-extra-10','maha-extra-11']},
+  {name:{en:'Bhishma Parva',te:'భీష్మపర్వం'},heading:{en:'The Gita and the First Commander',te:'గీతా ఉపదేశం మరియు తొలి సేనాధిపతి'},ids:['maha-extra-12','maha-extra-13']},
+  {name:{en:'Drona Parva',te:'ద్రోణపర్వం'},heading:{en:'The Battle Intensifies',te:'యుద్ధం ఉధృతం'},ids:['maha-extra-14']},
+  {name:{en:'Karna Parva',te:'కర్ణపర్వం'},heading:{en:'The Great Archer',te:'మహా ధనుర్ధారి'},ids:['maha-extra-15']},
+  {name:{en:'Shalya Parva',te:'శల్యపర్వం'},heading:{en:'The Final Day of Battle',te:'యుద్ధపు చివరి రోజు'},ids:['maha-extra-16']},
+  {name:{en:'Sauptika Parva',te:'సౌప్తికపర్వం'},heading:{en:'After the Night Attack',te:'రాత్రి దాడి అనంతరం'},ids:['maha-extra-17']},
+  {name:{en:'Stri Parva',te:'స్త్రీపర్వం'},heading:{en:'The Voices of Grief',te:'విషాద స్వరాలు'},ids:['maha-extra-18']},
+  {name:{en:'Shanti Parva',te:'శాంతిపర్వం'},heading:{en:'Wisdom After War',te:'యుద్ధానంతర జ్ఞానం'},ids:['maha-extra-19']},
+  {name:{en:'Anushasana Parva',te:'అనుశాసనపర్వం'},heading:{en:'Dharma and Guidance',te:'ధర్మం మరియు మార్గదర్శనం'},ids:['maha-extra-20']},
+  {name:{en:'Ashvamedhika Parva',te:'అశ్వమేధికపర్వం'},heading:{en:'The Ashvamedha Journey',te:'అశ్వమేధ యాగ యాత్ర'},ids:['maha-extra-21']},
+  {name:{en:'Ashramavasika Parva',te:'ఆశ్రమవాసికపర్వం'},heading:{en:'The Elders’ Forest Retreat',te:'పెద్దల వనప్రస్థం'},ids:['maha-extra-22']},
+  {name:{en:'Mausala Parva',te:'మౌసలపర్వం'},heading:{en:'The Yadava Aftermath',te:'యాదవ వంశ పరిణామం'},ids:['maha-order']},
+  {name:{en:'Mahaprasthanika Parva',te:'మహాప్రస్థానికపర్వం'},heading:{en:'The Great Departure',te:'మహాప్రస్థానం'},ids:['maha-match']},
+  {name:{en:'Svargarohana Parva',te:'స్వర్గారోహణపర్వం'},heading:{en:'The Final Ascent',te:'చివరి ఆరోహణం'},ids:['maha-find']}
  ];
  const groups=currentEpic==='ram'?ramGroups:mahaGroups;
  const chapter=groups[activeChapter]||groups[0];
- const items=currentEpic==='ram'?chapter.ids.map(id=>epic.missions.find(m=>m.id===id)).filter(Boolean):epic.missions.slice(activeChapter*5,activeChapter*5+5);
+ const items=chapter.ids.map(id=>epic.missions.find(m=>m.id===id)).filter(Boolean);
  const doneCount=state.completed.filter(id=>id.startsWith(currentEpic)).length;
  const firstOpen=items.find((m,i)=>!state.completed.includes(m.id)&&(i===0||state.completed.includes(items[i-1].id)))||items.find(m=>state.completed.includes(m.id))||items[0];
  if(!items.some(m=>m.id===selectedMissionId)) selectedMissionId=firstOpen?.id;
  const selected=items.find(m=>m.id===selectedMissionId)||firstOpen;
  const locked=(m,i)=>i>0&&!state.completed.includes(items[i-1].id);
- const missionNumber=m=>epic.missions.findIndex(x=>x.id===m.id)+1;
+ const missionNumber=m=>items.findIndex(x=>x.id===m.id)+1;
  area.innerHTML=`<div class="iy-map-head"><div><span class="sam-kicker">${t('missions')} · ${val(chapter.name)}</span><h2>${val(chapter.heading)}</h2><p>${lang==='en'?'Choose a trial to see its story and begin.':'ఒక మిషన్‌ను ఎంచుకుని కథను తెలుసుకొని ప్రారంభించండి.'}</p></div><div class="iy-total-progress"><b>${doneCount}/25</b><span>${lang==='en'?'completed':'పూర్తి'}</span></div></div>
  <nav class="iy-chapter-tabs ${currentEpic==='ram'?'iy-ram-kanda-tabs':''}" aria-label="${currentEpic==='ram'?'Ramayana Kandas':'Mahabharata Parvas'}">${groups.map((g,i)=>{const gItems=currentEpic==='ram'?g.ids.map(id=>epic.missions.find(m=>m.id===id)).filter(Boolean):epic.missions.slice(i*5,i*5+5);return `<button class="iy-chapter-tab ${activeChapter===i?'active':''} ${gItems.length&&gItems.every(m=>state.completed.includes(m.id))?'done':''}" data-chapter="${i}"><span>${i+1}</span><b>${val(g.name)}</b></button>`}).join('')}</nav>
  <section class="iy-compact-missions"><div class="iy-compact-title">${lang==='en'?'CHOOSE A MISSION':'మిషన్ ఎంచుకోండి'} · ${items.length}</div><div class="iy-mission-tiles">${items.map((m,i)=>{const done=state.completed.includes(m.id),isLocked=locked(m,i),isSelected=selected&&selected.id===m.id;return `<button class="iy-mission-tile ${done?'done':''} ${isLocked?'locked':''} ${isSelected?'selected':''}" data-pick="${m.id}" ${isLocked?'disabled':''}><span class="iy-tile-status">${done?'✓':isLocked?'🔒':missionNumber(m)}</span><b>${val(m.title)}</b><small>${done?(lang==='en'?'Completed':'పూర్తయింది'):isLocked?(lang==='en'?'Locked':'లాక్'):m.type==='timeline'?'Timeline':m.type==='match'?'Character Quest':'Hidden Clues'}</small></button>`}).join('')}</div>
